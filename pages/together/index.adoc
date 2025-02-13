@@ -1,0 +1,6 @@
+include::intro.adoc[leveloffset=+1]
+include::why.adoc[leveloffset=+1]
+include::inpractice.adoc[leveloffset=+1]
+include::badpractices.adoc[leveloffset=+1]
+include::compensation.adoc[leveloffset=+1]
+include::conclusion.adoc[leveloffset=+1]

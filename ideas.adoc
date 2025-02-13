@@ -1,0 +1,17 @@
+Quelques points à aborder :
+
+* Attention à ne pas confondre architecture flexible avec code défensif, en particulier des mauvaises usages
+** Une clean arch ou une hexa peut tenir dans un repertoire avec un jeu de fichier. C'est de la conception pas de la protection
+** Une approche modulaire, etc. tient de la protection du code de mauvais usage (mauvais dev)
+
+* Il n'y aucune structure de fichier imposé par aucune des deux architectures applicatives
+** Ce sont souvent des habitudes partagées
+** Mais çà une très forte implication :
+*** dans la compréhension du code
+*** la capacité de réutilisation
+*** modularisation du code
+*** stratégie de déploiement/màj
+*** testing
+*** protection
+
+

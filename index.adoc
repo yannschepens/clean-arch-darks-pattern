@@ -26,7 +26,10 @@ Yann Day : 9 juin 1987
 |===
 
 include::pages/start.adoc[leveloffset=+1]
-include::pages/sample.adoc[leveloffset=+1]
+include::pages/cleanarchi/index.adoc[]
+include::pages/cleanvshexa/index.adoc[]
+include::pages/together/index.adoc[]
+include::pages/conclusion/index.adoc[]
 include::pages/end.adoc[leveloffset=+1]
 
 
