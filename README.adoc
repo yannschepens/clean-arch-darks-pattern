@@ -1,0 +1,44 @@
+= Les effets indésirables de nos Clean Archis
+
+Ces dernières années, les pratiques de développement ont largement évoluées.
+De Clean Code aux outils issus du Domain Driven Design, l'organisation de nos applications s'est complexifiée, laissant sur le bord de la route un certain nombre de développeurs.
+
+D'un autre côté, les languages comme Java, les frameworks comme Spring ou certaines librairies de l'écosystème améliorent la prise en compte de ces grands principes "by design" pour nous permettre de les mettre en œuvre.
+Si vous êtes familier avec ces principes de Clean Architecture ou d'architecture hexagonale, il est probable que vos yeux saignent à la vue de bon nombre d'implémentations pour de multiples raisons !
+
+Nicolas, Thomas et Yann vous proposent de reparcourir les différents concepts de ces architectures et pratiques afin d'identifier les impacts sur notre code, et peut être aussi certains mélanges douteux.
+Enrichis d'exemples de pratiques douteuses, voire incomplètes, ils vous proposeront également de voir comment les éléments de l'écosystème Java/spring peuvent répondre à certains paradigmes de ces architectures en facilitant leur utilisations pour le plus grand nombre.
+
+== Argumentaire
+
+Au départ chacun de notre coté, nous avons pu mettre œuvre ce type d'architecture, ou récupérer des applications les implémentant.
+
+Ayant un peu souffert dans ces exercices, nous avons fini par échanger sur nos pratiques et nous rendre compte que nous avions pris pas mal de murs dans ces expériences.
+Riche de ces échanges, ces exemples et ces écueils, nous souhaitons proposer un dialogue illustré pour éviter à d'autre ces complications !
+
+== Plan
+
+* Introduction - 10 mins
+** Présentation de la démarche
+** Présentation des intervenants
+* Clean Archi : Pourquoi ? Comment ? - 40 min
+** La théorie
+** Mise en pratique
+** Mauvaises pratiques
+** Méthodes compensatoires
+** Synthèse
+* Clean vs Hexagonal - 40 min
+** La théorie
+** Mise en pratique
+** Mauvaises pratiques
+** Méthodes compensatoires
+** Synthèse
+* Pause - 20 mins
+* Le meilleur des deux mondes - 40 mins
+** Pour quoi faire ?
+** Mauvaises pratiques
+** Méthodes compensatoires
+** Synthèse
+** Conclusion - 20 mins
+* Synthèse
+** Pour aller plus loin
