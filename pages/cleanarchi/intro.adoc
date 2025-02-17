@@ -1,1 +1,12 @@
 = Clean architecture
+
+== Nous par rapport à la clean archi
+
+* Attention, on a pas lu le bouquin, on s'appuie sur nos lectures, applications et tests multiples.
+
+* https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html
+* http://www.plainionist.net/Implementing-Clean-Architecture/
+
+== Code pur théorique VS code défensive
+
+* Deux aspect

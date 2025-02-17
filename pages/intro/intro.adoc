@@ -21,11 +21,14 @@
 
 == Disclaimer avant de commencer
 
-* On va prendre notre temps
+* On va prendre notre temps*
+* Context développement web : On fait des API Rest, donc nos critiques sont applicables dans ce context
 * Deepdive avancé donc on considère que
 ** SOLID est maitrisé
 ** Les pattern généraux aussi
 ** Une bonne connaissance de la POO
+* On va éviter de passer trop de temps sur la théorie, y'a des conférences, des articles, des bouquins entiers dessus.
+** On va se concentrer sur la réalisation
 
 == Le déroulement du deepdive
 
@@ -47,6 +50,14 @@
 * Ratio code metier/glue
 * Nombre de classe implémenté (avec et sans tests)
 * ? Code modifié pour un changement de fonctionnalité
+* Code défensif vs organisation de code vs pur théorie
+
+== Organisation de code vs code défensif vs pur théorie
+
+* Il faudra distinguer la pur théorie
+* De l'organisation de code
+* Du code défensif contre les devs
+* Ca entraine beaucoup de mécompréhension de ces patterns d'implémentation
 
 == Rentrons dans le vif du sujet
 

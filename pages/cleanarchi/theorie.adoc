@@ -1,1 +1,56 @@
 = La théorie
+
+
+
+== La théorie générale
+
+* Les grands patterns
+
+* Hexagonal architecture / Onion architecture
+* Screaming architecture
+* DCI (Data, Context and Interaction)
+* BCE (Boundary, Control, Entity) [4]
+
+* Sources : https://marabesi.com/software-engineering/clean-architecture.html
+
+* => Diagramme de classe ciblé et un global pour brancher le tout
+
+== Revue des couches et de notre compréhension de chacune
+
+== Entreprises business rules
+
+== Application business rules
+
+== Interface adapters
+
+== Frameworks & Drivers
+
+
+
+
+== Revue du Flow de control
+
+* Visu global
+* Se situe entre la couche Interface Adapters et Application business rules
+* Sert à décorreler complèment le businns de l'app avec l'affichage et la liaison forte controller -> usecase
+* Dans l'idée : Permet de changer le core sans changer le framework et la couche externe
+
+== Use case input port
+
+* L'interface du Use case
+
+== Use case interactor
+
+* Ben le use case
+* C'est lui qui à le control complet
+
+== Presenter / Use case Output port : Yann
+
+* Revue du pattern Presenter
+* Avantage/inconvenient
+
+== Visu globale et métrique d'implementation
+
+== Rien sur la façon d'organiser le code
+
+* On l'a dit plus tôt, les patterns d'archi ne parlent pas d'organisation de code
