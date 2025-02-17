@@ -1,1 +1,44 @@
 = En pratique
+
+== On va appliquer la théorie tel quel
+
+== On reprend notre exemple
+
+== Stratégie de découpage
+
+* DDD
+
+== Application de la théorie
+
+* Clean arch pur
+* Schéma
+
+== Démo
+
+== Mise en place de l'organisation du code : Thomas/Nico
+
+* Organisation en module/package
+** Schéma
+
+== Démo
+
+== Code défensif : Nico
+
+* Sous découpage, limitation aux interfaces
+
+== Démo
+
+== Métriques
+
+== Prise de recul
+
+* On sort les mauvaises pratiques
+
+== Mauvaise pratique : Application de la théorie
+
+* Trop complexe
+* Sous exploiter le framework : Oui c'est le but, mais il y a un équilibre à trouver
+
+== Mauvaise pratique : Ne pas utiliser les services
+
+* Ajout d'un truc de chargement des services : un enfer
