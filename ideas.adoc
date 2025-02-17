@@ -1,7 +1,9 @@
 Quelques points à aborder :
 
+* Attention, on a pas lu le bouquin, on s'appuie sur nos lectures, applications et tests multiples.
+
 * Attention à ne pas confondre architecture flexible avec code défensif, en particulier des mauvaises usages
-** Une clean arch ou une hexa peut tenir dans un repertoire avec un jeu de fichier. C'est de la conception pas de la protection
+** Une clean arch ou une hexa peut tenir dans un repertoire avec un jeu de fichier voir un seul fichier. C'est de la conception pas de la protection
 ** Une approche modulaire, etc. tient de la protection du code de mauvais usage (mauvais dev)
 
 * Il n'y aucune structure de fichier imposé par aucune des deux architectures applicatives
@@ -15,3 +17,48 @@ Quelques points à aborder :
 *** protection
 
 
+Clean vs Hexa :
+* Pas incompatible en fait.
+* base commune l'onion, orienté Fonctionnelle par rapport à l'Hexa
+
+Inclure du DDD dans tout ça*
+Rappeler que faire du monolith modulaire c'est tout aussi bien voir mieux que du microservice.
+
+Fil conducteur : schéma qu'on fait évoluer.
+
+Idée pour les démos :
+
+* Avoir le schéma à côté pour montrer où on est.
+
+Sur les exemples :
+
+== Sur la partie clean arch
+
+* On garde un seul exemple qui sert de fil conducteur, qu'on fait évoluer.
+** On part du besoin métier avec plusieurs domaines métier
+** On implémente en MVC, puis en Clean : montrer l'évolution et le changement d'approche sur un des domaines
+** Implémentation "by the book" d'un des domaines : purement théorique, on pousse les potards à fond
+* Introduction d'un nouveau domaine
+** Mise en avant des questions et choix d'une implémentation : explication de la clean avec nos interpretations
+** TODO : Liste des trucs qu'on veut montrer et du déroulement des trucs qu'on veut respecter (SOLID, DDD, Clean, etc.)
+** Analyses des impacts
+** On fait tout dans les règles de l'art et on collecte et liste les trucs chiants et les merdes
+
+* On traite TOUS les trucs chiant après
+** => contre-mesures (TODO : à voir si on les présente tout de suite, ou si on fait une collecte et on les traite)
+
+* Montrer visuellement ce qui est de la glue et du code métier (rapport signal sur bruit), visu camembert
+** A maintenir au fil des exemples
+** Nombre de classes par besoin fonctionnel => Et les TU qui vont avec
+* Avoir une version sans le pattern et une avec
+
+== Sur la partie Clean VS Hexa
+
+* On peut repartir
+
+Référence à ajouter :
+
+* Robert C. Martin Evidemment
+* Arnaud Lemaire
+* Clean archigonale - conférence
+* Milan Jovanovic
