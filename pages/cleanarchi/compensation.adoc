@@ -1,1 +1,19 @@
 = Méthodes compensatoires
+
+== Garder les élements indispensables
+
+== Se permettre des débordements
+
+== Réfléchir avant de commencer la stack
+
+== Se permettre d'appliquer tel ou tel règles en fonction du domaine
+
+* Implique un approche projet
+
+== Mise en place d'ACL
+
+== Documenter
+
+== KISS
+
+== YAGNI

@@ -1,1 +1,54 @@
 = Mauvaises pratiques
+
+== Application de la théorie tel quel
+
+* Trop complexe
+* Sous exploiter le framework : Oui c'est le but, mais il y a un équilibre à trouver
+
+== Ne pas utiliser les services ou refaire ce que propose le framework
+
+* Ajout d'un truc de chargement des services : un enfer
+
+== Pattern presenter
+
+* Challenge du besoin dans notre cas
+
+== Mélanger les vocabulaires
+
+* Chaque couche doit être indépendante
+
+== Foutre des mappers partout
+
+* Peut-être pas nécessaire (du modèle vers la vue surtout)
+
+== Ne pas se proteger des débordements de couche
+
+* Blocage par module
+* et/ou ArchUnit
+
+== Attention à la gestion d'erreur : Nico/Yann
+
+== Tordre le framework
+
+* Ca va avec spring, mais sur d'autre framework, c'est plus compliqué
+
+== Se tromper de couche
+
+* Ex. controle de permission
+** Doit se faire dans le model et p-e dans les controller, mais les permissions, c'est une contrainte principalement métier
+
+== Avoir un standard clean arch
+
+* Incompatible avec l'approche fonctionnelle
+
+== Ne pas documenter
+
+* Vu la complexité et les choix à faire
+* La doc est l'élément clé !
+
+== Confondre code défensif et l'application du pattern : Yann/Nico/Thomas
+
+== Trop découpé le code
+
+
+== Attention avec le DDD et le niveau d'isolation : Yann

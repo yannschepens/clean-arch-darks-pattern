@@ -33,12 +33,4 @@
 == Prise de recul
 
 * On sort les mauvaises pratiques
-
-== Mauvaise pratique : Application de la théorie
-
-* Trop complexe
-* Sous exploiter le framework : Oui c'est le but, mais il y a un équilibre à trouver
-
-== Mauvaise pratique : Ne pas utiliser les services
-
-* Ajout d'un truc de chargement des services : un enfer
+* Globalement, les mauvaises pratiques sont surtout des applications à l'aveugle de la théorie => approche dogmatique
