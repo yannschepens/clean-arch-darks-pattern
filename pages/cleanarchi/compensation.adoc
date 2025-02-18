@@ -1,5 +1,7 @@
 = Méthodes compensatoires
 
+TODO : A integrer avec les bad practices
+
 == Garder les élements indispensables
 
 == Se permettre des débordements
