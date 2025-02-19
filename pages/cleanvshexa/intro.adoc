@@ -1,1 +1,18 @@
 = Clean archi VS Hexa
+
+== Une autre archi très utilisé
+
+* Archi hexa
+
+== Les mettre théoriquement en opposition
+
+* C'est faux
+* Pas incompatible
+* Bien au contraire
+
+== Mais : Dans l'usage et le choix oui
+
+* Approche technique VS approche fonctionnel
+* Moins complexe
+
+== Jetons un coup d'oeil au principe de base

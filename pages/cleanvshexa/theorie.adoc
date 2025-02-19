@@ -1,1 +1,73 @@
 = La théorie
+
+source : https://blog.octo.com/architecture-hexagonale-trois-principes-et-un-exemple-dimplementation
+
+== Archi hexagonale
+
+* C'est un classique
+* Résoud les problèmatiques principales du MVC
+* Suite logique en prenant en compte SOLID
+
+== Les principes de base
+
+* Schéma archi hexa
+
+== 3 couches
+
+* Business
+* User side (API)
+* Server side (SPI)
+
+== Couche business
+
+== API
+
+== SPI
+
+
+== Les patterns de base
+
+* Port adapter => Inversion de dépendance
+
+== Côté SPI
+
+* Logic
+* Pattern repositories
+
+== Côté API
+
+* Why ?
+* Pattern services
+
+== Implementation dans springboot
+
+
+
+
+== Les points commun avec la clean archi
+
+* Les flèches vers centre
+* Isolation du business
+* Inversion de dépendances partout
+* Testabilité simplifié
+* Pas de structure de projet imposé
+
+== Divergence
+
+* Pas de langage pur au coeur : on utilise le framework
+* Archi orienté technique et pas fonctionnel
+* Bien plus libre
+
+== Conclusion
+
+* La clean archi = hexa plus complexe et orienté fonctionnel
+
+* Schéma de transition de l'un à l'autre à faire
+
+== Explosion du business en deux
+
+== Création de la couche d'interface
+
+== Intégration du flow de control
+
+== Have fun !
