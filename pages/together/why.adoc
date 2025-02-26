@@ -1,1 +1,30 @@
 = Pour faire quoi ?
+
+== But d'une architecture
+
+* Pourquoi on fait de l'archi ?
+
+== Modularité / flexibilité
+
+== Compréhension du code
+
+== Compréhension des mécaniques
+
+== Rendre service aux utilisateurs
+
+== Rendre service aux développeurs
+
+* Build
+* Run
+
+== Code défensif
+
+== Testabilité
+
+== Non, la beauté du geste n'est pas un critère
+
+* Même si ça fait envie
+* "On l'a fait car on pouvait le faire" Connerie
+
+== Extraction des bonnes pratiques des deux côtés
+

@@ -1,1 +1,26 @@
 = En pratique
+
+== Spoiler : C'est une reflexion sur notre projet, pas une solution
+
+* Chaque projet devra faire comme c'est bon pour lui
+* On va répondre aux besoins de notre projet
+* Avec quelques éléments quand même récurrent entre les projets
+
+== On part de l'hexa comme structure de base
+
+* Plus flexible
+* On ajoute les principes clean petit à petit
+
+== Notion de use case
+
+* On remet le logiciel et le besoin utilisateur au centre
+
+== Entraine la notion de découpage par Domain
+
+* D'un point de vue applicatif
+* Seulement au coeur => Montrer l'exemple avec une découpe complète
+
+== Partie infra
+
+* Externalisation et centralisation des confs
+* Intro de la notion de twelve factor app

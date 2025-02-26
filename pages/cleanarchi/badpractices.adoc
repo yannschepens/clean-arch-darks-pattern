@@ -50,5 +50,6 @@
 
 == Trop découpé le code
 
-
 == Attention avec le DDD et le niveau d'isolation : Yann
+
+== Chaque erreur entraine une charge considérable de correction

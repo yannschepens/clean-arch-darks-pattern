@@ -1,1 +1,3 @@
 = Et ensemble ?
+
+* Reprenons un peu les mauvaises pratiques des deux pattern
