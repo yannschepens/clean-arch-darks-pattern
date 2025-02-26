@@ -1,1 +1,81 @@
 = Mauvaises pratiques
+
+Nico ?
+
+Proposition : on reprend les mauvaises pratiques des deux patterns et on voit si on les shoot bien.
+
+== Clean arch : Application de la théorie tel quel
+
+* Ce n'est plus le cas
+
+== Clean arch : Ne pas utiliser les services ou refaire ce que propose le framework
+
+* On utilise le framework, mais on réduit au maximum les liens
+
+== Clean arch : Pattern presenter
+
+* Inutile dans notre cas
+
+== Clean arch : Mélanger les vocabulaires
+
+* Risque amoindri
+
+== Clean arch : Foutre des mappers partout
+
+* Risque amoindri
+
+== Clean arch : Ne pas se proteger des débordements de couche
+
+* Avec la découpe modulaire : OK code défensif mais ça se fait
+
+== Clean arch : Attention à la gestion d'erreur : Nico/Yann
+
+* Pas traité, mais ça peut aider
+
+== Clean arch : Tordre le framework
+
+* Isolation du code coeur mais respect du framework
+
+== Clean arch : Se tromper de couche
+
+* Avec la découpe modulaire : OK code défensif mais ça se fait
+
+== Clean arch : Avoir un standard clean arch
+
+* Ce n'est plus le cas
+
+== Clean arch : Ne pas documenter
+
+* On ne l'a pas fait, mais code moins complexe
+
+== Clean arch : Confondre code défensif et l'application du pattern : Yann/Nico/Thomas
+
+* En commençant par le code de l'archi PUIS la découpe après, ça se fait bien
+
+== Clean arch : Trop découpé le code
+
+* On recherche un juste milieu
+
+== Clean arch : Attention avec le DDD et le niveau d'isolation : Yann
+
+* On fait en fonction des cibles futures de découpage et de manière intelligente
+
+== Clean arch : Chaque erreur entraine une charge considérable de correction
+
+* On réduit l'impact
+
+== Hexa : Pertes de la notion fonctionnelle
+
+* On réintroduit la notion de use case qui fait l'interaction entre le tech et le metier
+
+== Hexa : Lien avec le framework
+
+* On exoploite au maximum le framework
+
+== Hexa : Encore trop de mapper et de DTO
+
+* Reduit par l'usage des object core dans les autres couches
+
+== Hexa : Couche business mal isolé car orienté application et non métier
+
+* Réisolation avec le core business

@@ -1,1 +1,14 @@
 = Conclusion
+
+== Mélange de pattern ?
+
+* Pas vraiment
+
+== HERETIQUE !
+
+* Ben non en fait, on choisit les pattern en fonction de besoin
+* On en reparle plus tard
+
+== Ca marche plutôt pas mal
+
+* Complexité moyenne : adapté aux équipes mixtes en niveau

@@ -1,5 +1,7 @@
 = En pratique
 
+* On rajoute avec l'exemple en fil conducteur.
+
 == Spoiler : C'est une reflexion sur notre projet, pas une solution
 
 * Chaque projet devra faire comme c'est bon pour lui
@@ -10,6 +12,11 @@
 
 * Plus flexible
 * On ajoute les principes clean petit à petit
+
+== Conservation de la découpe business/app
+
+* Business en pure code
+* App avec les services du framework
 
 == Notion de use case
 
@@ -24,3 +31,7 @@
 
 * Externalisation et centralisation des confs
 * Intro de la notion de twelve factor app
+
+== Passage des object core vers API et SPI
+
+== Découpe modulaire => Nico avec challenge Yann
