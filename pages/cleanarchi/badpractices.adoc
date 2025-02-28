@@ -5,6 +5,14 @@
 * Trop complexe
 * Sous exploiter le framework : Oui c'est le but, mais il y a un équilibre à trouver
 
+== Utiliser un nommage technique et non fonctionnel
+
+* Ex.: Nommer tous les inputport : <UseCase>InputPort
+** C'est non screaming
+** Nommer en fonction de ce que fait la classe : ProductJsonPresenter
+** C'est la base du nommage mais c'est d'autant plus important ici
+** Sinon on se retrouve avec un bordel de classe qui porte le même nom
+
 == Ne pas utiliser les services ou refaire ce que propose le framework
 
 * Ajout d'un truc de chargement des services : un enfer
