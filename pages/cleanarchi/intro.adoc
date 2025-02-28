@@ -7,6 +7,15 @@
 * https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html
 * http://www.plainionist.net/Implementing-Clean-Architecture/
 
+== Historique rapide
+
+* Uncle Bob
+* Bouquin
+
 == Code pur théorique VS code défensive
 
-* Deux aspect
+* Deux aspects à bien différencier
+** La théorie pur
+** La mise en pratique
+
+== Prise en compte des compétences des équipes
