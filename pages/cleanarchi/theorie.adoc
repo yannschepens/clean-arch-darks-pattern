@@ -173,6 +173,85 @@ Explication du schéma en partant du front controller.
 Expliquer la partie inversion de dépendance avec la view qui peut permettre d'avoir plusieurs façon de présenter l'information. (ex. XML, JSON, HTML, Command, etc...)
 ====
 
+== Screaming archi
+
+"Your architectures should tell readers about the system, not about the frameworks you used in your system." Uncle Bob
+
+[NOTE.speaker]
+====
+* On nomme les choses pour comprendre de quoi il s'agit et ce qu'elles font
+
+source : https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html
+====
+
+== Screaming archi
+
+"Your architectures should tell readers about the system, not about the frameworks *and pattern* you used in your system." Uncle Bob & Yann Schepens
+
+[NOTE.speaker]
+====
+Le nommage doit être fonctionnel et adapté à la couche d'abstraction.
+====
+
+== !
+
+[plantuml]
+....
+@startuml
+package Naming {
+    interface ProductUseCaseInputPort
+    class ProductUseCaseInputPortImpl
+    ProductUseCaseInputPortImpl -up-|> ProductUseCaseInputPort
+}
+package ScreamingNaming {
+    interface ProductPresenter
+    class ProductJsonPresenter
+    ProductJsonPresenter -up-|> ProductPresenter
+}
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+On sait, ou on lit dans la doc, que c'est un pattern input port. A la limite, on peut suffixer. Mais en fait, ce que fait la classe c'est présenter l'information. Le fait que ce soit un inputport, c'est un aspect technique
+====
+
+== !
+
+[plantuml]
+....
+@startuml
+package Naming {
+    package Controller {}
+    package Business {}
+    package DataAccess {}
+    package NotificationServices {}
+
+    Controller --[hidden]> Business
+    Business --[hidden]> DataAccess
+    DataAccess -[hidden]> NotificationServices
+}
+
+package Screaming {
+    package ProductRestApi {}
+    package ProductManagementBusiness {}
+    package ProductStorage {}
+    package ProductNotificationProvider {}
+
+    ProductRestApi --[hidden]> ProductManagementBusiness
+    ProductManagementBusiness --[hidden]> ProductStorage
+    ProductStorage -[hidden]> ProductNotificationProvider
+}
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+Niveau organisation de fichier c'est pareil
+====
+
 == Revue des couches et de notre compréhension de chacune
 
 == Entreprises business rules

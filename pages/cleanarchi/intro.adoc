@@ -6,6 +6,7 @@
 
 * https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html
 * http://www.plainionist.net/Implementing-Clean-Architecture/
+* https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html
 
 == Historique rapide
 
