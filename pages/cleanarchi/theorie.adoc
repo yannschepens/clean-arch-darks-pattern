@@ -1,19 +1,177 @@
 = La théorie
+:imagesdir: assets/default/images/
 
+== !
 
+image::clean-archi.png[]
 
-== La théorie générale
+[NOTE.speaker]
+====
+Le schéma le plus connu. On va le reprendre en détails.
 
-* Les grands patterns
+Mais avant quelques il faut comprendre quelques patterns d'archi important sur lequels sont basé la clean archi.
+====
+
+== Les patterns généraux
+
+[NOTE.speaker]
+====
+Au nombre de 4
 
 * Hexagonal architecture / Onion architecture
 * Screaming architecture
 * DCI (Data, Context and Interaction)
-* BCE (Boundary, Control, Entity) [4]
+* BCE (Boundary, Control, Entity)
+
 
 * Sources : https://marabesi.com/software-engineering/clean-architecture.html
+====
 
-* => Diagramme de classe ciblé et un global pour brancher le tout
+== Hexagonal / Onion
+
+[NOTE.speaker]
+====
+On se penchera plus tard précisement sur l'architecture hexagonale.
+
+Mais globalement, on remet le code métier au centre.
+On s'appuie sur l'inversion de dépendance pour casser les liaisons fortes avec les couches techniques
+====
+
+== !
+
+[plantuml]
+....
+@startuml
+
+package ViewLayer {
+    class View
+}
+package ControllerLayer {
+    class FrontController
+    class Controller
+}
+package BusinessLayer {
+    class Service
+    class Model
+}
+package DataAccessLayer {
+    class Repository
+}
+
+Controller -> View: "Use to present"
+FrontController --> Controller: "Use to respond user request"
+Controller -> Service: "Use to manipulate model"
+Service ..> Model: "Manipulate model"
+Service -> Repository: "Use to store data"
+
+@enduml
+....
+
+
+[NOTE.speaker]
+====
+On passe de ça !
+Explication du schéma et des liaisons fortes.
+C'est un model MVC concret et globalement utilisé. Pas le MVC d'école
+
+Explication du schema en partant du front controller à base de "dépend de l'implementation de"
+====
+
+== !
+
+[plantuml]
+....
+@startuml
+
+package Controller {}
+
+package Business {}
+package View {}
+package DataAccess {}
+
+Controller -> View: depends on
+Controller -> Business: depends on
+Business -> DataAccess: depends on
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+Si on suit la suite des dépendances, on voit que tout dépend de l'implémentation du DataAccess (les ORM globalement).
+
+On va chercher à remettre le business au centre (pour plein de bonne raison qu'on ne devrait pas avoir à expliquer dans cette conf')
+====
+
+== !
+
+[plantuml]
+....
+@startuml
+package Entrypoints {}
+package BusinessLayer {
+    interface DataAccessInterface
+}
+package DataAccess {}
+
+Entrypoints -> BusinessLayer
+DataAccess -|> DataAccessInterface
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+Par inversion de dépendances, on arrive à recentrer et à casser la dépendance avec l'access aux données.
+====
+
+== !
+
+[plantuml]
+....
+@startuml
+
+package Entrypoints {
+    package ControllerLayer {
+        class FrontController
+        class Controller
+        interface ViewInterface
+    }
+    package ViewLayer {
+        class View
+    }
+}
+package BusinessLayer {
+    class Service
+    class Model
+    interface DataAccessInterface
+}
+package DataAccess {
+    package DataAccessLayer {
+        class Repository
+    }
+}
+
+Repository --|> DataAccessInterface
+View --|> ViewInterface
+
+FrontController --> Controller: "Use to respond user request"
+Controller -> Service: "Use to manipulate model"
+Service ..> Model: "Manipulate model"
+Service -> DataAccessInterface: "Use to store data"
+Controller -> ViewInterface: "Use to present"
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+Concrètement, ça donne ça, on voit qu'on pose de l'inversion de dépendances entre les couches.
+
+Explication du schéma en partant du front controller.
+
+Expliquer la partie inversion de dépendance avec la view qui peut permettre d'avoir plusieurs façon de présenter l'information. (ex. XML, JSON, HTML, Command, etc...)
+====
 
 == Revue des couches et de notre compréhension de chacune
 
