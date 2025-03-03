@@ -6,3 +6,7 @@ services:
     volumes:
     - .:/usr/app
     command: "npm run watch"
+  plantuml:
+    image: plantuml/plantuml-server:latest
+    ports:
+      - 8080:8080
