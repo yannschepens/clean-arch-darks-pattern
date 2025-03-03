@@ -51,10 +51,10 @@ source : https://blog.octo.com/architecture-hexagonale-trois-principes-et-un-exe
 * Inversion de dépendances partout
 * Testabilité simplifié
 * Pas de structure de projet imposé
+* Pas de framework au core
 
 == Divergence
 
-* Pas de langage pur au coeur : on utilise le framework
 * Archi orienté technique et pas fonctionnel
 * Bien plus libre
 
@@ -64,7 +64,7 @@ source : https://blog.octo.com/architecture-hexagonale-trois-principes-et-un-exe
 
 * Schéma de transition de l'un à l'autre à faire
 
-== Explosion du business en deux
+== Explosion du business en deux (transition vers clean arch)
 
 == Création de la couche d'interface
 

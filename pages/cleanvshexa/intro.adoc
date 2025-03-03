@@ -14,5 +14,6 @@
 
 * Approche technique VS approche fonctionnel
 * Moins complexe
+* Adapté à du mono context (au sens DDD)
 
 == Jetons un coup d'oeil au principe de base

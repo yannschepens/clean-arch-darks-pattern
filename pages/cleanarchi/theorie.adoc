@@ -1,6 +1,6 @@
 = La théorie
 :imagesdir: assets/default/images/
-
+:toc:
 == !
 
 image::clean-archi.png[]

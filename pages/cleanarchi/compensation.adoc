@@ -19,3 +19,6 @@ TODO : A integrer avec les bad practices
 == KISS
 
 == YAGNI
+
+== S'appuyer sur les outils (dont framwork)
+

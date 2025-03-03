@@ -16,6 +16,8 @@
 == Ne pas utiliser les services ou refaire ce que propose le framework
 
 * Ajout d'un truc de chargement des services : un enfer
+* Les mecanismes d'injection de dépendances
+* Value Object et optional
 
 == Pattern presenter
 
@@ -28,6 +30,7 @@
 == Foutre des mappers partout
 
 * Peut-être pas nécessaire (du modèle vers la vue surtout)
+* Utiliser une lib de mapper
 
 == Ne pas se proteger des débordements de couche
 
@@ -48,6 +51,7 @@
 == Avoir un standard clean arch
 
 * Incompatible avec l'approche fonctionnelle
+* Une archi est au service d'un besoin
 
 == Ne pas documenter
 
@@ -60,4 +64,11 @@
 
 == Attention avec le DDD et le niveau d'isolation : Yann
 
+== Plus globalement => Le mélange de pattern d'architecture ou d'implementation
+
+* Trop de pattern tue le pattern
+
+
 == Chaque erreur entraine une charge considérable de correction
+
+
