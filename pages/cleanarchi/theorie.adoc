@@ -1,7 +1,9 @@
 = La théorie
 :imagesdir: assets/default/images/
 :toc:
-== !
+
+[%notitle]
+== Clean archi
 
 image::clean-archi.png[]
 
@@ -37,7 +39,8 @@ Mais globalement, on remet le code métier au centre.
 On s'appuie sur l'inversion de dépendance pour casser les liaisons fortes avec les couches techniques
 ====
 
-== !
+[%title]
+== Onion class diagram
 
 [plantuml]
 ....
@@ -77,7 +80,8 @@ C'est un model MVC concret et globalement utilisé. Pas le MVC d'école
 Explication du schema en partant du front controller à base de "dépend de l'implementation de"
 ====
 
-== !
+[%notitle]
+== Onion dependency view
 
 [plantuml]
 ....
@@ -103,7 +107,8 @@ Si on suit la suite des dépendances, on voit que tout dépend de l'implémentat
 On va chercher à remettre le business au centre (pour plein de bonne raison qu'on ne devrait pas avoir à expliquer dans cette conf')
 ====
 
-== !
+[%notitle]
+== Clean archi dependencies view
 
 [plantuml]
 ....
@@ -125,7 +130,8 @@ DataAccess -|> DataAccessInterface
 Par inversion de dépendances, on arrive à recentrer et à casser la dépendance avec l'access aux données.
 ====
 
-== !
+[%notitle]
+== Clean archi class diagram
 
 [plantuml]
 ....
@@ -193,7 +199,8 @@ source : https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture
 Le nommage doit être fonctionnel et adapté à la couche d'abstraction.
 ====
 
-== !
+[%notitle]
+== Screaming naming class
 
 [plantuml]
 ....
@@ -217,7 +224,8 @@ package ScreamingNaming {
 On sait, ou on lit dans la doc, que c'est un pattern input port. A la limite, on peut suffixer. Mais en fait, ce que fait la classe c'est présenter l'information. Le fait que ce soit un inputport, c'est un aspect technique
 ====
 
-== !
+[%notitle]
+== Screaming package naming
 
 [plantuml]
 ....
