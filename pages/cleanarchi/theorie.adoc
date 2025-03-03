@@ -514,13 +514,41 @@ Bref, on commence à voir le bordel que ça peut être
 
 == DCI Paradigm : Interaction
 
-* Element central du paradigm
-* Un objet a/peut avoir un role dans un context données
-* Ex.:
+* "Ce que le system fait"
+* Voir clairement ce que fait le system
 
+[NOTE.speaker]
+====
+* De ma compréhension, c'est l'approche Use case
+====
 
+[%notitle]
+== DCI Paradigm : Interaction sample
 
+[plantuml]
+....
+@startuml
 
+package Services {
+    class ProductCopier {
+        public void copyProductData(SourceProduct, TargetProduct);
+    }
+}
+
+package Interaction {
+    class CopyProductToAnotherUseCase {
+        public void invoke(SourceProduct, TargetProduct);
+    }
+}
+
+Services ..> Interaction: On donne un "sens" au service
+....
+
+[NOTE.speaker]
+====
+* On indique les interactions entre les objects
+* On doit même pouvoir virer le nom des méthodes
+====
 
 
 == BCE (Boundary, Control, Entity)
