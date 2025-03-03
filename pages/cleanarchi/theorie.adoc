@@ -40,7 +40,7 @@ On s'appuie sur l'inversion de dépendance pour casser les liaisons fortes avec 
 ====
 
 [%title]
-== Onion class diagram
+== Onion : From MVC
 
 [plantuml]
 ....
@@ -81,7 +81,7 @@ Explication du schema en partant du front controller à base de "dépend de l'im
 ====
 
 [%notitle]
-== Onion dependency view
+== Onion : From MVC - dependency view
 
 [plantuml]
 ....
@@ -108,7 +108,7 @@ On va chercher à remettre le business au centre (pour plein de bonne raison qu'
 ====
 
 [%notitle]
-== Clean archi dependencies view
+== Onion : dependencies view
 
 [plantuml]
 ....
@@ -131,7 +131,7 @@ Par inversion de dépendances, on arrive à recentrer et à casser la dépendanc
 ====
 
 [%notitle]
-== Clean archi class diagram
+== Onion : class diagram
 
 [plantuml]
 ....
