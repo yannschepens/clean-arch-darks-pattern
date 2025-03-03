@@ -257,8 +257,273 @@ package Screaming {
 
 [NOTE.speaker]
 ====
-Niveau organisation de fichier c'est pareil
+Niveau organisation de fichier c'est pareil.
 ====
+
+== DCI Paradigm
+
+* Data : Domain model
+* Context : Use cases
+* Interaction : Roles thats objects play
+** Roles : Roles oriented programming
+
+[NOTE.speaker]
+====
+Data, context and interaction
+
+* To improve the readability of object-oriented code by giving system behavior first-class status;
+* To cleanly separate code for rapidly changing system behavior (what a system does) versus slowly changing domain knowledge (what a system is), instead of combining both in one class interface;
+* To help software developers reason about system-level state and behavior instead of only object state and behavior;
+* To support an object style of thinking that is close to programmers' mental models, rather than the class style of thinking that overshadowed object thinking early in the history of object-oriented programming languages.
+
+Source : https://en.wikipedia.org/wiki/Data,_context_and_interaction
+
+====
+
+== DCI Paradigm : Role oriented programming
+
+* Digression importante
+
+[NOTE.speaker]
+====
+* On va réflechir notre nommage en fonction du role d'un élément dans une action précise
+* Qui intéragisse les uns avec les autres
+* De ma compréhension, c'est surtout une logique de nommage
+* On peut pousser la logique jusqu'à la ségrégation d'interface de SOLID et les principes de séparation of concern
+
+* Source : https://en.wikipedia.org/wiki/Role-oriented_programming
+====
+
+[%notitle]
+== DCI Paradigm : Role oriented programming classical
+
+[plantuml]
+....
+@startuml
+
+interface ProductRepository {
+    public void modifyProduct(Product product)
+}
+
+class Product {}
+
+ProductRepository ..> Product: manipulate
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+* Exemple avec un côté repository
+* Généralement,
+====
+
+[%notitle]
+== DCI Paradigm : Role oriented programming Step 1
+
+[plantuml]
+....
+@startuml
+
+interface ProductRepository {
+    public void modifyProduct(ProductToModify product)
+}
+
+class ProductToModify {}
+
+ProductRepository ..> ProductToModify: manipulate
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+* Approche role based : On spécifie le role du produit dans ce contexte
+====
+
+[%notitle]
+== DCI Paradigm : Role oriented programming Step 2
+
+[plantuml]
+....
+@startuml
+
+interface ProductRepository {
+    public void modifyProduct(UpdatableProduct product)
+}
+
+
+interface UpdatableProduct {}
+class Product {}
+
+ProductRepository .> UpdatableProduct: manipulate
+Product --|> UpdatableProduct
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+* En poussant le bouchon un peu loin. On peut mettre poser des interfaces en pur contract based development
+
+* Fin de la digression, revenons au DCI
+====
+
+== DCI Paradigm : In french
+
+[NOTE.speaker]
+====
+* Théorisation du nommage contextuelle
+* Mise en relation de ce que fais un object dans tel ou tel contexte
+* Transition de nommage entre l'aspect fonctionnel de l'application et du modèle de données
+====
+
+== DCI Paradigm : Data
+
+* Data : Modèle de données et business rules
+* Ex.: Product
+
+== DCI Paradigm : Context
+
+* Context : Un ou plusieurs use cases
+* Contiennent des algorithmes qui utilise des objects avec un certain role
+* Un object peut avoir plusieurs roles
+* Exemple
+
+[%notitle]
+== DCI Paradigm : Exemple
+
+[plantuml]
+....
+@startuml
+
+class ProductCopier {
+    public void copyProductData(Product sourceProduct, Product targetProduct);
+}
+
+class Product {}
+
+ProductCopier ..> Product: Product with role : source
+ProductCopier ..> Product: Product with role : target
+
+@enduml
+....
+
+[%notitle]
+== DCI Paradigm : Poussons le bouchon
+
+[plantuml]
+....
+@startuml
+
+class ProductCopier {
+    public void copyProductData(SourceProduct sourceProduct, TargetProduct targetProduct);
+}
+
+class Product {}
+
+interface SourceProduct {}
+interface TargetProduct {}
+
+Product --|> SourceProduct
+Product --|> TargetProduct
+
+ProductCopier ..> SourceProduct: Product with role : source
+ProductCopier ..> TargetProduct: Product with role : target
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+On oriente role avec interface comme contract
+Mais ça entraine un souci de sens de dépendances.
+====
+
+== DCI Paradigm : conflict with dependencies
+
+[plantuml]
+....
+@startuml
+
+package Services {
+    class ProductCopier {
+        public void copyProductData(SourceProduct sourceProduct, TargetProduct targetProduct);
+    }
+    interface SourceProduct {}
+    interface TargetProduct {}
+
+}
+
+package Model {
+    class Product {}
+}
+
+
+Product --|> SourceProduct
+Product --|> TargetProduct
+
+ProductCopier ..> SourceProduct: Product with role : source
+ProductCopier ..> TargetProduct: Product with role : target
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+Les flèches/dépendances vont dans le mauvais sens
+====
+
+== DCI Paradigm : conflict with dependencies
+
+[plantuml]
+....
+@startuml
+
+package Services {
+    class ProductCopier {
+        public void copyProductData(SourceProduct sourceProduct, TargetProduct targetProduct);
+    }
+    interface SourceProduct {}
+    interface TargetProduct {}
+    class ProductProxy {}
+}
+
+package Model {
+    class Product {}
+}
+
+ProductProxy -> Product
+ProductProxy -|> Product
+
+ProductProxy --|> SourceProduct
+ProductProxy --|> TargetProduct
+
+ProductCopier ..> SourceProduct: Product with role : source
+ProductCopier ..> TargetProduct: Product with role : target
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+On peut mettre un proxy pour gérer. Soit en composition, soit en héritage
+
+Bref, on commence à voir le bordel que ça peut être
+====
+
+== DCI Paradigm : Interaction
+
+* Element central du paradigm
+* Un objet a/peut avoir un role dans un context données
+* Ex.:
+
+
+
+
+
+
+== BCE (Boundary, Control, Entity)
 
 == Revue des couches et de notre compréhension de chacune
 
