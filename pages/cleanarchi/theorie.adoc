@@ -39,7 +39,7 @@ Mais globalement, on remet le code métier au centre.
 On s'appuie sur l'inversion de dépendance pour casser les liaisons fortes avec les couches techniques
 ====
 
-[%title]
+[%notitle]
 == Onion : From MVC
 
 [plantuml]
@@ -552,6 +552,12 @@ Services ..> Interaction: On donne un "sens" au service
 
 
 == BCE (Boundary, Control, Entity)
+
+[NOTE.speaker]
+====
+
+https://fr.wikipedia.org/wiki/Entity-control-boundary
+====
 
 == Revue des couches et de notre compréhension de chacune
 
