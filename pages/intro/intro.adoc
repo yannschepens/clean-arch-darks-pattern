@@ -21,7 +21,7 @@
 
 == Disclaimer avant de commencer
 
-* On va prendre notre temps*
+* On va prendre notre temps
 * Context développement web : On fait des API Rest, donc nos critiques sont applicables dans ce context
 * Deepdive avancé donc on considère que
 ** SOLID est maitrisé
@@ -29,6 +29,7 @@
 ** Une bonne connaissance de la POO
 * On va éviter de passer trop de temps sur la théorie, y'a des conférences, des articles, des bouquins entiers dessus.
 ** On va se concentrer sur la réalisation
+** On parle de clean archi et PAS de clean code
 
 == Le déroulement du deepdive
 

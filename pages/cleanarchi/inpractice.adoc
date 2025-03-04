@@ -4,16 +4,20 @@
 
 == On reprend notre exemple
 
-== Stratégie de découpage
-
-* DDD
-
 == Application de la théorie
 
 * Clean arch pur
 * Schéma
 
-== Démo
+== Démo sans découpage domaine
+
+* Organisation "au doigt mouillé" des fichiers en package
+
+== Stratégie de découpage
+
+* DDD
+
+== Démo découpage domaine
 
 == Mise en place de l'organisation du code : Thomas/Nico
 

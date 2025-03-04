@@ -7,14 +7,12 @@
 }
 
 .reveal section img {
-    padding: 25px;
     background: none;
     border: none;
     box-shadow: none;
 }
 
 .reveal section.no-img-background img {
-    padding: 25px;
     background: none;
     border: none;
     box-shadow: none;

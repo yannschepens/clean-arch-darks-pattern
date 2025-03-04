@@ -18,13 +18,12 @@ Mais avant quelques il faut comprendre quelques patterns d'archi important sur l
 
 [NOTE.speaker]
 ====
-Au nombre de 4
+Au nombre de 4, les inspirations principales
 
 * Hexagonal architecture / Onion architecture
 * Screaming architecture
 * DCI (Data, Context and Interaction)
 * BCE (Boundary, Control, Entity)
-
 
 * Sources : https://marabesi.com/software-engineering/clean-architecture.html
 ====
@@ -557,6 +556,13 @@ Services ..> Interaction: On donne un "sens" au service
 ====
 
 https://fr.wikipedia.org/wiki/Entity-control-boundary
+====
+
+== DDD : Petit pas de côté
+
+[NOTE.speaker]
+====
+L'implication de DDD est sur l'approche théorique pas pratique.
 ====
 
 == Revue des couches et de notre compréhension de chacune
