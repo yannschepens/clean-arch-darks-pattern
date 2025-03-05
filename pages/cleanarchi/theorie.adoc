@@ -552,10 +552,143 @@ Services ..> Interaction: On donne un "sens" au service
 
 == BCE (Boundary, Control, Entity)
 
+[%steps]
+* "Structuration des classes selon leur responsabilité leur rôle dans la réalisation de cas d'utilisation"
+* **B**oundary - **C**ontrol - **E**ntity
+
 [NOTE.speaker]
 ====
-
 https://fr.wikipedia.org/wiki/Entity-control-boundary
+====
+
+== BCE : Les 3 types de roles
+
+* Entité : information de longues durées
+** Le domaine
+** Souvent persisté
+* Frontière (Boundary) : encapsulation de l'interaction avec les acteurs externes
+** Humain
+** Système externe
+* Controle :
+** Traitement pour l'execution du cas d'utilisation
+** Coordination des interactions entre les autres objects
+
+[NOTE.speaker]
+====
+Définition et explication wikipedia : qui est très bien
+"
+Dans un premier temps, les classes ECB sont identifiées lors de l'analyse des cas d'utilisation :
+
+* Chaque cas d'utilisation est représenté par une classe de contrôle;
+* Chaque relation distincte entre un cas d'utilisation et un acteur est représentée par une classe de frontière;
+* les entités sont dérivées du récit narratif du cas d'utilisation.
+
+Les classes sont ensuite affinées et restructurées ou réorganisées selon les besoins de la conception, par exemple:
+
+* en factorisant les comportements communs à plusieurs contrôles;
+* en définissant une classe frontière centrale pour chaque type d'acteur humain et pour chaque système externe afin de fournir au monde extérieur une interface cohérente et homogène.
+"
+====
+
+== BCE : les contraintes de robustesse
+
+[plantuml]
+....
+@startuml
+
+cloud Cloud
+
+actor Actor
+boundary Boundary
+control Control
+entity Entity
+
+Actor -> Boundary
+Boundary -> Control
+Control -> Boundary
+Control -> Entity
+Entity -> Control
+
+@enduml
+....
+
+[plantuml]
+....
+@startuml
+
+class Actor
+class Boundary
+class Control
+class Entity
+
+Actor <-> Boundary: communicate
+Boundary <-> Control: communicate
+Control <-> Entity: communicate
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+Diagramme de type déploiement pour la réprésentation officielle du pattern
+
+Note : chaque élément peut communiquer tout ou partie des autres éléments avec le même roles.
+
+"
+Les contraintes de robustesse suivantes s'appliquent:
+
+* Les acteurs connaissent uniquement les frontières avec lesquelles ils peuvent communiquer;
+* Les frontières ne peuvent communiquer qu'avec les acteurs et les contrôles.
+* Les contrôles peuvent se référer à et communiquer avec les frontières, les entités et, si nécessaire, d'autres contrôles;
+* Les entités peuvent se référer à d'autres entités. Les entités peuvent communiquer entre elles et avec les contrôles;
+
+En principe, il n'y a pas de relation navigable des entités vers les frontières et les contrôles. Cependant, dans la pratique, certaines variantes du patron ECB permettent aux entités, aux frontières et aux contrôles de s’abonner en tant qu’observateur à une entité."
+====
+
+== BCE : Un EXEMPLE, Un EXEMPLE !
+
+Besoin fonctionnel simple : Récuperer un produit
+
+[plantuml]
+....
+@startuml
+
+class Actor
+
+package Boundary {
+    class ProductRestController
+}
+
+package Control {
+    class GetProduct
+}
+
+package Entity {
+    class Product
+}
+
+Actor -> ProductRestController
+ProductRestController -> GetProduct
+GetProduct -> Product
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+J'utilise volontairement le terme UseCase provenant de la DCI et de toute façon sous-entendu par le pattern BCE. Puis bon arretons de tourner autour du pot.
+
+"Vous la voyez la structure de la clean archi ?"
+
+====
+
+== BCE : Le rapport avec la clean archi
+
+La structure et le découpage des différentes couches de la clean archi découle directement de ce pattern.
+
+[NOTE.speaker]
+====
+On y est presque.
 ====
 
 == DDD : Petit pas de côté
@@ -567,11 +700,24 @@ L'implication de DDD est sur l'approche théorique pas pratique.
 
 == Revue des couches et de notre compréhension de chacune
 
+* Approche globale : onion/hexagonale
+* Nombre de couche et roles : BCE
+* Approche use case : DCI
+* Nommage et orga : Screaming
+* Découpage du coeur et global : DDD
+
 == Entreprises business rules
+
+Role BCE : Entity
 
 == Application business rules
 
+Role BCE : Control
+Approche pur DCI
+
 == Interface adapters
+
+Role BCE : Boundary
 
 == Frameworks & Drivers
 
@@ -579,6 +725,8 @@ L'implication de DDD est sur l'approche théorique pas pratique.
 
 
 == Revue du Flow de control
+
+Role BCE : Boundary
 
 * Visu global
 * Se situe entre la couche Interface Adapters et Application business rules
