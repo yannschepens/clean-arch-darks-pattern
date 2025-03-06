@@ -691,40 +691,232 @@ La structure et le découpage des différentes couches de la clean archi découl
 On y est presque.
 ====
 
-== DDD : Petit pas de côté
+== DDD : Petit pas de côté TODO
 
 [NOTE.speaker]
 ====
 L'implication de DDD est sur l'approche théorique pas pratique.
 ====
 
+== Retour sur la clean archi
+
+[NOTE.speaker]
+====
+Avec une compréhension des pattern sous-jacents, le role de chaque couche est beaucoup plus clair.
+====
+
 == Revue des couches et de notre compréhension de chacune
 
+TODO : Schéma qui évolue en fonction des couches
+
+[%steps]
 * Approche globale : onion/hexagonale
 * Nombre de couche et roles : BCE
 * Approche use case : DCI
 * Nommage et orga : Screaming
 * Découpage du coeur et global : DDD
 
+[NOTE.speaker]
+====
+
+On peut reconstruire le schéma à partir des patterns
+
+====
+
+== Exemple sous jacents pour les explications
+
+* Les données d'un produit qu'on peut copier dans un autre et qu'on peut persister
+* On mettra des packages pour la clarté de lecture, mais à aucun moment vous n'avez besoin de ça.
+
 == Entreprises business rules
 
-Role BCE : Entity
+TODO : Schéma évolutif, layer business
+
+[NOTE.speaker]
+====
+* Role BCE : Entity
+* On va retrouver le code metier pur
+* Détaché du framework, language pur
+* On comprend les notions de Business Rules (règles métier)
+====
+
+[%notitle]
+== Entreprises business rules: exemple
+
+[plantuml]
+....
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+
+    class ProductDataCopier {
+        public void copyProductData(Product sourceProduct, Product targetProduct);
+    }
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ProductDataCopier .> Product: handle
+    Product<.. ProductRepository: handle
+}
+....
+
+[NOTE.speaker]
+====
+Il faut oublier tout ce qui va être après et se concentrer sur le code metier
+
+On va prendre un cas métier simple, un product qui peut être copier et un système qui fait la copie du produit.
+
+ATTENTION : Ici, on est dans la partie métier, le DataCopier contient les règles métier de copie de l'object, pas du use.
+
+On pourrait d'ailleurs se poser la question d'application des règles DCI (avec le nommage et le contract d'interface, mais on est dans le core. Donc ça se n'applique pas forcement. Rien de vous empèche de le faire, mais vous rajouterez des couches.
+
+On pose un pattern repository, normalement vous le connaissez tous, on va pas passer trois plombes dessus.
+====
 
 == Application business rules
 
+TODO : Schéma évolutif, layer application
+
+[NOTE.speaker]
+====
 Role BCE : Control
 Approche pur DCI
 
+Ici, on retrouve l'expression de besoin de l'application, ce qu'elle fait. Dans nos cas copier les données d'un produit dans un autre.
+====
+
+[%notitle]
+== Application business rules : Exemple
+
+[plantuml]
+....
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public copyProductDataToAnother(Product sourceProduct, Product targetProduct)
+    }
+}
+
+....
+
+[NOTE.speaker]
+====
+On retrouve nos besoins métier
+
+Maintenant, on va le brancher.
+====
+
+[%notitle]
+== Application business rules : Exemple
+
+[plantuml]
+....
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+
+    class ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ProductDataCopier .> Product: handle
+    Product<.. ProductRepository: handle
+}
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public copyProductDataToAnother(Product, Product)
+    }
+    CopyDataFromProductToAnotherUseCase --> ProductDataCopier
+}
+....
+
+[NOTE.speaker]
+====
+On commence à voir les couches se dessiner.
+
+Rappel : les packages sont seulement à destination visuel, ce ne sont pas des "vrai" package, on verra ça après.
+
+Mais quitte à être dans un deepdive, on va pousser le concept sur l'aspect DCI
+====
+
+== Application business rules : Exemple
+
+[plantuml]
+....
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+
+    class ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ProductDataCopier .> Product: handle
+    Product<.. ProductRepository: handle
+}
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(SourceProduct, TargetProduct)
+    }
+    class ProductProxy {}
+    interface SourceProduct {}
+    interface TargetProduct {}
+    CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
+    CopyDataFromProductToAnotherUseCase --> ProductRepository: use
+    ProductProxy --|> Product
+    SourceProduct <|-- ProductProxy
+    TargetProduct <|-- ProductProxy
+}
+....
+
+[NOTE.speaker]
+====
+On remet l'abstraction fonctionnel.
+
+Ici, ça marche parce que le productProxy implemente Source et Target, donc c'est bon pour le usecase.
+
+Et parce qu'il implémente Product pour le ProductDataCopier.
+
+Ca pique un peu.
+====
+
 == Interface adapters
 
+TODO : Schéma évolutif, layer adapter
+
+[NOTE.speaker]
+====
 Role BCE : Boundary
+====
 
 == Frameworks & Drivers
 
+TODO : Schéma évolutif, layer framework
 
+[NOTE.speaker]
+====
 
+====
 
 == Revue du Flow de control
+
+TODO : Schéma évolutif, layer flow de control
+
+[NOTE.speaker]
+====
 
 Role BCE : Boundary
 
@@ -732,6 +924,7 @@ Role BCE : Boundary
 * Se situe entre la couche Interface Adapters et Application business rules
 * Sert à décorreler complèment le businns de l'app avec l'affichage et la liaison forte controller -> usecase
 * Dans l'idée : Permet de changer le core sans changer le framework et la couche externe
+====
 
 == Use case input port
 
