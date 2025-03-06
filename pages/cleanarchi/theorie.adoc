@@ -860,7 +860,6 @@ package business {
         public void copyProductData(Product, Product);
     }
 
-
     interface ProductRepository {
         public persist(Product)
     }
