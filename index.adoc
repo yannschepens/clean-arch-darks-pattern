@@ -7,6 +7,7 @@
 :customcss: ./styles/yannschepens/stylesheets/style.css
 :revealjsdir: ./node_modules/reveal.js
 :revealjs_defaultTiming: 40
+:docinfo: private
 
 [.intro-block]
 [cols="1,2",frame=none,grid=none]
@@ -26,6 +27,7 @@ Yann Day : 9 juin 1987
 |===
 
 include::pages/start.adoc[leveloffset=+1]
+include::pages/intro/index.adoc[]
 include::pages/cleanarchi/index.adoc[]
 include::pages/cleanvshexa/index.adoc[]
 include::pages/together/index.adoc[]
