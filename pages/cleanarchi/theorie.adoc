@@ -899,7 +899,370 @@ TODO : Schéma évolutif, layer adapter
 [NOTE.speaker]
 ====
 Role BCE : Boundary
+
+C'est ici qu'on va se brancher avec l'exterieur :
+
+* Accueil des requètes
+* Format d'entrée/sortie
+* Connexion avec les systèmes exterieur
+* Si on parle hexa : API / SPI
+* Connexion avec le reel
+* Usage des frameworks
+
+Ici, on va avoir deux approches, une onion et une hexa.
 ====
+
+== Interface adapters
+
+* Deux façons de copier
+** Via appel HTTP
+** Via ligne de commande
+
+* Une solution de stockage
+** Un ORM
+
+[NOTE.speaker]
+====
+Pour l'exemple, on va avoir deux points d'entrée et un point de sortie.
+====
+
+[%notitle]
+== Interface adapters : Exemple Onion
+
+[plantuml]
+....
+@startuml
+
+package interfaceadapters {
+    class ProductHTTPController {
+        public void copy(ProductIdentifier src, ProductIdentifier tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(ProductIdentifier src, ProductIdentifier tgt)
+    }
+
+    class ProductIdentifier {}
+
+    class ProductORMRepository {}
+}
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+Un controller pour accueillir les requètes.
+Une commande pour les lignes de commandes.
+Un repo pour le stockage.
+Tout dans la même couche.
+
+Le nommage des paramètres est naze mais sinon le schéma est illisible.
+
+On peut avoir une autre approche.
+====
+
+== Interface adapters : Exemple Hexa
+
+[plantuml]
+....
+@startuml
+
+package api {
+    class ProductHTTPController {
+        public void copy(ProductIdentifier src, ProductIdentifier tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(ProductIdentifier src, ProductIdentifier tgt)
+    }
+
+
+    class ProductIdentifier {}
+}
+
+package spi {
+
+    class ProductORMRepository {
+
+    }
+}
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+On sépare la partie input et output.
+
+Pour la suite, on va garder l'approche hexa pour faire plaisir à Nicolas Giraud et on va utiliser des string comme identifier de produit. Mais on exclu pas l'usage de value object, avec de l'autoconversion ou de l'héritage.
+====
+
+== Interface adapters : Exemple pour la suite
+
+[plantuml]
+....
+@startuml
+
+package api {
+    class ProductHTTPController {
+        public void copy(String src, String tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(String src, String tgt)
+    }
+}
+
+package spi {
+    class ProductORMRepository {
+
+    }
+}
+
+@enduml
+....
+
+== Interface adapters : Branchement avec la couche adapters
+
+[plantuml]
+....
+@startuml
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+
+    class ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ProductDataCopier .> Product: handle
+    Product<.. ProductRepository: handle
+}
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(SourceProduct, TargetProduct)
+    }
+    class ProductProxy {}
+    interface SourceProduct {}
+    interface TargetProduct {}
+    CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
+    CopyDataFromProductToAnotherUseCase --> ProductRepository: use
+    ProductProxy --|> Product
+    SourceProduct <|-- ProductProxy
+    TargetProduct <|-- ProductProxy
+}
+package api {
+    class ProductHTTPController {
+        public void copy(String src, String tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(String src, String tgt)
+    }
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCase
+    ProductCommandController --> CopyDataFromProductToAnotherUseCase
+}
+
+package spi {
+    class ProductORMRepository {
+
+    }
+    ProductRepository <|-- ProductORMRepository
+}
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+Voila voila.
+
+Les controllers attaquent les use cases, et on a bien une dependences vers le centre.
+
+Par contre, on voit un truc bizarre ici.
+
+====
+
+[%notitle]
+== Interface adapters : Le point de blocage/discorde/questionnement
+
+[plantuml]
+....
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(SourceProduct, TargetProduct)
+    }
+}
+package api {
+    class ProductHTTPController {
+        public void copy(String src, String tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(String src, String tgt)
+    }
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCase
+    ProductCommandController --> CopyDataFromProductToAnotherUseCase
+
+}
+package business {
+    interface ProductRepository {
+        public persist(Product)
+    }
+}
+CopyDataFromProductToAnotherUseCase --> ProductRepository: use
+....
+
+[NOTE.speaker]
+====
+* Une question reste ouverte ici
+** On a une incompabitilité de signature et de logique.
+** Le controller a des string et le use case attend des objects
+** On fait quoi ?
+====
+
+[%notitle]
+== Interface adapters : Repo use by api
+
+[plantuml]
+....
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(SourceProduct, TargetProduct)
+    }
+}
+package api {
+    class ProductHTTPController {
+        public void copy(String src, String tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(String src, String tgt)
+    }
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCase
+    ProductCommandController --> CopyDataFromProductToAnotherUseCase
+
+}
+package business {
+    interface ProductRepository {
+        public fetchByIdentifier(String)
+        public persist(Product)
+    }
+}
+CopyDataFromProductToAnotherUseCase --> ProductRepository: use to persist
+ProductHTTPController --> ProductRepository: use to fetch by String
+ProductCommandController --> ProductRepository: use to fetch by String
+....
+
+[NOTE.speaker]
+====
+Soit on laisse les controllers attaquer les repos. D'un point de vue pattern, on a complètement le nom ... en Onion.  Mais pas en hexa (TODO : à confirmer)
+====
+
+[%notitle]
+== Interface adapters : Modification du use case
+
+[plantuml]
+....
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(String, String)
+    }
+}
+package api {
+    class ProductHTTPController {
+        public void copy(String src, String tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(String src, String tgt)
+    }
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCase
+    ProductCommandController --> CopyDataFromProductToAnotherUseCase
+
+}
+package business {
+    interface ProductRepository {
+        public fetchByIdentifier(String)
+        public persist(Product)
+    }
+}
+CopyDataFromProductToAnotherUseCase --> ProductRepository: use to persist
+CopyDataFromProductToAnotherUseCase --> ProductRepository: use to fetch by String
+....
+
+[NOTE.speaker]
+====
+* Moins de traverse de class, mais ça veut dire qu'on perd la notion d'object. C'est très moche ....
+* On pourrait encore rajouter une couche avec du mapping et un ACL, mais c'est bien assez compliquer comme çà.
+* On va rester sur la première approche.
+====
+
+[%notitle]
+== Interface adapters : Final approach
+
+
+[plantuml]
+....
+@startuml
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+
+    class ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ProductDataCopier .> Product: handle
+    Product<.. ProductRepository: handle
+}
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(SourceProduct, TargetProduct)
+    }
+    class ProductProxy {}
+    interface SourceProduct {}
+    interface TargetProduct {}
+    CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
+    CopyDataFromProductToAnotherUseCase --> ProductRepository: use
+    ProductProxy --|> Product
+    SourceProduct <|-- ProductProxy
+    TargetProduct <|-- ProductProxy
+}
+package api {
+    class ProductHTTPController {
+        public void copy(String src, String tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(String src, String tgt)
+    }
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCase
+    ProductCommandController --> CopyDataFromProductToAnotherUseCase
+    ProductHTTPController --> ProductRepository: use to fetch by String
+    ProductCommandController --> ProductRepository: use to fetch by String
+}
+
+package spi {
+    class ProductORMRepository {
+
+    }
+    ProductRepository <|-- ProductORMRepository
+}
+
+@enduml
+....
 
 == Frameworks & Drivers
 
