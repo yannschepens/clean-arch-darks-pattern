@@ -1495,6 +1495,10 @@ Sinon, on ne va pas s'en sortir.
 * Mais il manque la gestion du flow de control
 * Qui va encore apporter des modifs (et des nouvelles classes)
 
+== Flow de control
+
+* On oublie souvent ce petit schéma
+
 == Revue du Flow de control
 
 TODO : Schéma évolutif, layer flow de control
@@ -1514,15 +1518,241 @@ Role BCE : Boundary
 
 * L'interface du Use case
 
+[plantuml]
+....
+@startuml
+package before {
+    package application {
+        class CopyDataFromProductToAnotherUseCase {}
+    }
+
+    package api {
+        class ProductHTTPController {}
+        class ProductCommandController {}
+        ProductHTTPController --> CopyDataFromProductToAnotherUseCase
+        ProductCommandController --> CopyDataFromProductToAnotherUseCase
+    }
+}
+
+package after {
+    package application {
+        class CopyDataFromProductToAnotherUseCase {}
+        interface CopyDataFromProductToAnotherUseCaseInputPort {}
+
+        CopyDataFromProductToAnotherUseCaseInputPort <|-- CopyDataFromProductToAnotherUseCase
+    }
+
+    package api {
+        class ProductHTTPController {}
+        class ProductCommandController {}
+        ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
+        ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
+    }
+}
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+Avant : ce qu'on a jusqu'à  maintenant
+
+Après :
+On va appliquer tel quel le pattern port adapter pour décorreler les deux couches.
+
+Honnetement, hormis l'aspect décorrelation et abstraction, j'ai toujours du mal avec l'interet de briser cette relation forte.
+
+C'est comme si on voulait permettre de modifier le core sans modifier l'exterieur. Ca peut se tenir mais c'est vraiment rare.
+====
+
 == Use case interactor
 
-* Ben le use case
-* C'est lui qui à le control complet
+[plantuml]
+....
+@startuml
+    package application {
+        class CopyDataFromProductToAnotherUseCase {}
+        interface CopyDataFromProductToAnotherUseCaseInputPort {
+            public CopyData...InputPort(CopyPresenter presenter)
+        }
+
+        CopyDataFromProductToAnotherUseCaseInputPort <|-- CopyDataFromProductToAnotherUseCase
+    }
+@enduml
+....
+
+[NOTE.speaker]
+====
+* C'est l'implémentation du use case
+* Changement de paradigme par rapport à nos habitudes.
+** C'est lui qui est responsable de renvoyer les informations
+** En tout cas, déclencher l'affichage ou le renvoie, etc.
+** Alors que d'habitude, on laisse nos controllers le faire.
+** On remet la responsabilité à l'application et plus au framework/adapters
+** Ca ne veut pas dire qu'on sait comment à ça va être présenté/renvoyé
+====
+
+== Use case interactor : changement d'approche
+
+[cols=2]
+|===
+a|[plantuml]
+....
+@startuml
+
+Controller -> "Use Case": call
+"Use Case" -> "Use Case": do job
+"Use Case" --> Controller: return data
+
+@enduml
+....
+a|[plantuml]
+....
+@startuml
+
+Controller -> "Use Case": call
+"Use Case" -> "Use Case": do job
+"Use Case" -> Presenter: present
+
+@enduml
+....
+|===
+
+
+[NOTE.speaker]
+====
+* Globalement, on applique le pattern presenter.
+====
 
 == Presenter / Use case Output port : Yann
 
-* Revue du pattern Presenter
-* Avantage/inconvenient
+* Zoom sur le pattern Presenter
+
+[NOTE.speaker]
+====
+La pattern presenter permet de décorreler la données de son affichage et la façon dont elle est affiché/distribuer.
+====
+
+== Presenter : exemple technique
+
+[plantuml]
+....
+interface DataPresenter {
+    public presentData()
+}
+class JSONPresenter {}
+class HTMLPresenter {}
+class InMessageQueuePresenter {}
+
+DataPresenter <|-- JSONPresenter
+DataPresenter <|-- HTMLPresenter
+DataPresenter <|-- InBrokerPresenter
+....
+
+[NOTE.speaker]
+====
+On utilise ce pattern pour avoir plusieurs formats de sortie
+Mais aussi sur des moyens de sortie différents, why not ?!
+On peut s'appuyer sur le mimetype par exemple pour changer le presenter
+====
+
+== Presenter : exemple fonctionnel
+
+[plantuml]
+....
+interface DataPresenter {
+    public presentData()
+}
+class JSONFullDataPresenter {}
+class JSONLightDataPresenter {}
+class JSONOnlyIdsDataPresenter {}
+
+DataPresenter <|-- JSONFullDataPresenter
+DataPresenter <|-- JSONLightDataPresenter
+DataPresenter <|-- JSONOnlyIdsDataPresenter
+....
+
+[NOTE.speaker]
+====
+On peut aussi l'utiliser pour modifier les données qui sortent en fonction des demandes.
+
+On peut s'appuyer sur les filter dans les appels par exemple (query string fields par exemple).
+====
+
+== Presenter : avantage/inconvenient
+
+* + Découplage data/affichage
+* + Découplage avec le comportement standard du framework
+* - Lourd à porter si généralisé
+* - Voir inutile dans la plupart des cas
+
+== Output port : Mise en place
+
+[plantuml]
+....
+package application {
+    class CopyDataFromProductToAnotherUseCase {}
+    interface CopyDataFromProductToAnotherUseCaseInputPort {}
+    interface CopyDataPresenter {
+        public void presentCopy()
+    }
+    CopyDataFromProductToAnotherUseCase -> CopyDataPresenter
+    CopyDataFromProductToAnotherUseCaseInputPort <|-- CopyDataFromProductToAnotherUseCase
+}
+
+package api {
+    class ProductHTTPController {}
+    class ProductCommandController {}
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
+    ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
+}
+....
+
+[NOTE.speaker]
+====
+Attention, selon le schéma le presenter est lié à l'implémentation, pas à l'interface.
+
+On sous-entend qu'on a pas forcement de presenter de la donnée en fonction de l'implémentation. Ce qui peut être logique, bizarre mais possible.
+
+====
+
+== Output port : mise en application
+
+[plantuml]
+....
+package application {
+    class CopyDataFromProductToAnotherUseCase {}
+    interface CopyDataFromProductToAnotherUseCaseInputPort {}
+    interface CopyDataPresenter {
+        public void presentCopy()
+    }
+    CopyDataFromProductToAnotherUseCase -> CopyDataPresenter
+    CopyDataFromProductToAnotherUseCaseInputPort <|-- CopyDataFromProductToAnotherUseCase
+}
+
+package api {
+    class ProductHTTPController {}
+    class ProductCommandController {}
+    class JSONPresenter {}
+    class CommandLinePresenter {}
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
+    ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
+    ProductHTTPController -> JSONPresenter
+    ProductCommandController -> CommandLinePresenter
+    JSONPresenter --|> CopyDataPresenter
+    CommandLinePresenter --|> CopyDataPresenter
+}
+....
+
+[NOTE.speaker]
+====
+Attention, selon le schéma le presenter est lié à l'implémentation (classe), pas à l'interface du use case.
+
+On sous-entend qu'on a pas forcement de presenter de la donnée en fonction de l'implémentation. Ce qui peut être logique, bizarre mais possible.
+
+====
+
+
 
 == Visu globale et métrique d'implementation
 
