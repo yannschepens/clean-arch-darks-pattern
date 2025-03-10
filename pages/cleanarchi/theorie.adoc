@@ -1630,7 +1630,7 @@ Controller -> "Use Case": call
 
 [NOTE.speaker]
 ====
-La pattern presenter permet de décorreler la données de son affichage et la façon dont elle est affiché/distribuer.
+La pattern presenter permet de décorreler la donnée de son affichage et la façon dont elle est affiché/distribuer.
 ====
 
 == Presenter : exemple technique
@@ -1710,7 +1710,7 @@ package api {
 
 [NOTE.speaker]
 ====
-Attention, selon le schéma le presenter est lié à l'implémentation, pas à l'interface.
+Attention, selon le schéma le presenter est lié à l'implémentation (au sens classe), pas à l'interface.
 
 On sous-entend qu'on a pas forcement de presenter de la donnée en fonction de l'implémentation. Ce qui peut être logique, bizarre mais possible.
 
@@ -1752,9 +1752,114 @@ On sous-entend qu'on a pas forcement de presenter de la donnée en fonction de l
 
 ====
 
+== Visu globale
+
+[plantuml]
+....
+@startuml
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+
+    class ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ProductDataCopier .> Product: handle
+    Product<.. ProductRepository: handle
+}
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(SourceProduct, TargetProduct)
+    }
+    interface CopyDataFromProductToAnotherUseCaseInputPort {
+        public CopyData...InputPort(CopyPresenter presenter)
+        public invoke(SourceProduct, TargetProduct)
+    }
+    interface CopyDataPresenter {}
+
+    CopyDataFromProductToAnotherUseCaseInputPort <|-- CopyDataFromProductToAnotherUseCase
+    class ProductProxy {}
+    interface SourceProduct {}
+    interface TargetProduct {}
+    CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
+    CopyDataFromProductToAnotherUseCase --> ProductRepository: use
+    ProductProxy --|> Product
+    SourceProduct <|-- ProductProxy
+    TargetProduct <|-- ProductProxy
+}
+package api {
+    class ProductHTTPController {
+        public void copy(String src, String tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(String src, String tgt)
+    }
+    class JSONPresenter {}
+    class CommandLinePresenter {}
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
+    ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
+    ProductHTTPController --> ProductRepository: use to fetch by String
+    ProductCommandController --> ProductRepository: use to fetch by String
+    JSONPresenter --|> CopyDataPresenter
+    CommandLinePresenter --|> CopyDataPresenter
+}
+
+package spi {
+    class ProductDBRepository {}
+    interface DBInteractor {}
+    ProductRepository <|-- ProductDBRepository
+    ProductDBRepository -> DBInteractor: use
+}
 
 
-== Visu globale et métrique d'implementation
+package infrastructure-spi {
+    class DBClient {}
+    DBInteractor <|-- DBClient : implement
+}
+
+package infrastructure-api {
+    class HttpRouter {}
+    class CommandLineClient {}
+    HttpRouter --> ProductHTTPController
+    CommandLineClient --> ProductCommandController
+}
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+Honnetement, ce schéma est inexploitable. Je l'affiche juste pour montrer la complexité applicative lié à un appel REST et une ligne de commande.
+
+Par contre, si on le prend en petit bout et surtout sur les transitions intercouches, c'est complètement logique.
+
+Ce que montre ce schéma, c'est surtout que cette architecture, prise par petit bout, est logique et justifié. Mais  chercher à avoir la vision globale d'un point de vue Diagramme de classe est juste perturbant et n'aide pas à la compréhension.
+====
+
+== Rappel du besoin
+
+* Les données d’un produit qu’on peut copier dans un autre et qu’on peut persister
+* Via une ligne de commande et un appel REST
+
+== Métrique d'implémentation
+
+* 12 classes
+* 6 interfaces
+* 4/5 couches
+
+[NOTE.speaker]
+====
+Imaginez avec les tests unitaires !
+
+Et il manque des classes, pour "AMELIORER" la lisibilité !
+====
 
 == Rien sur la façon d'organiser le code
 
