@@ -11,14 +11,20 @@ image::clean-archi.png[]
 ====
 Le schéma le plus connu. On va le reprendre en détails.
 
-Mais avant quelques il faut comprendre quelques patterns d'archi important sur lequels sont basé la clean archi.
+Mais avant, il faut comprendre quelques patterns d'archi important sur lequels sont basé la clean archi.
 ====
 
 == Les patterns généraux
 
+[%steps]
+* Hexagonal architecture / Onion architecture
+* Screaming architecture
+* DCI (Data, Context and Interaction)
+* BCE (Boundary, Control, Entity)
+
 [NOTE.speaker]
 ====
-Au nombre de 4, les inspirations principales
+Au nombre de 4, les inspirations principales pour le développement, la création et compréhension de la clean archi
 
 * Hexagonal architecture / Onion architecture
 * Screaming architecture
@@ -28,9 +34,13 @@ Au nombre de 4, les inspirations principales
 * Sources :
 ** Principalement : https://marabesi.com/software-engineering/clean-architecture.html
 ** https://kahere.academy/tutorial/comprendre-la-clean-architecture
+
+Transition : commençons par l'onion/hexa
 ====
 
 == Hexagonal / Onion
+
+TODO : Schema Hexa/Onion
 
 [NOTE.speaker]
 ====
@@ -38,6 +48,8 @@ On se penchera plus tard précisement sur l'architecture hexagonale.
 
 Mais globalement, on remet le code métier au centre.
 On s'appuie sur l'inversion de dépendance pour casser les liaisons fortes avec les couches techniques
+
+Transition : Par contre, on va en profiter pour revoir l'architecture en onions, et pour ça, on va partir d'un modèle MVC
 ====
 
 [%notitle]
@@ -74,11 +86,18 @@ Service -> Repository: "Use to store data"
 
 [NOTE.speaker]
 ====
-On passe de ça !
-Explication du schéma et des liaisons fortes.
 C'est un model MVC concret et globalement utilisé. Pas le MVC d'école
 
-Explication du schema en partant du front controller à base de "dépend de l'implementation de"
+Explication du schema en partant du front controller à base de "dépend de l'implementation de".
+
+Focus sur la partie dataaccesslayer :
+
+* La dépendence va de la vue vers la dataaccesslayer, donc :
+* si la DataAccessLayer changent, tout peut potentielle changer, View incluse : liaisons fortes
+
+Globalement, le core immuable ici, c'est la partie stockage
+
+Transition : D'un point de vue plus globale, ça donne ça.
 ====
 
 [%notitle]
@@ -106,6 +125,8 @@ Business -> DataAccess: depends on
 Si on suit la suite des dépendances, on voit que tout dépend de l'implémentation du DataAccess (les ORM globalement).
 
 On va chercher à remettre le business au centre (pour plein de bonne raison qu'on ne devrait pas avoir à expliquer dans cette conf')
+
+Transition : C'est une des origines de l'architecture en onion
 ====
 
 [%notitle]
@@ -128,7 +149,11 @@ DataAccess -|> DataAccessInterface
 
 [NOTE.speaker]
 ====
-Par inversion de dépendances, on arrive à recentrer et à casser la dépendance avec l'access aux données.
+Voici globalement l'approche de l'architecture en onion.
+
+On va s'appuyer sur l'inversion de dépendances pour casser la dépendance du coeur vers l'access aux données.
+
+Transition : si on reprend notre diagramme de classe ça donne ça.
 ====
 
 [%notitle]
@@ -177,7 +202,9 @@ Concrètement, ça donne ça, on voit qu'on pose de l'inversion de dépendances 
 
 Explication du schéma en partant du front controller.
 
-Expliquer la partie inversion de dépendance avec la view qui peut permettre d'avoir plusieurs façon de présenter l'information. (ex. XML, JSON, HTML, Command, etc...)
+Expliquer la partie inversion de dépendance avec la view qui peut permettre d'avoir plusieurs façons de présenter l'information. (ex. XML, JSON, HTML, Command, etc...)
+
+Transition : bon l'architecture en onion vous devriez connaitre, passons sur un des 4 patterns un peu moins connu.
 ====
 
 == Screaming archi
@@ -189,6 +216,8 @@ Expliquer la partie inversion de dépendance avec la view qui peut permettre d'a
 * On nomme les choses pour comprendre de quoi il s'agit et ce qu'elles font
 
 source : https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html
+
+Transition : je rajouterai même un élément supplémentaire
 ====
 
 == Screaming archi
@@ -197,7 +226,9 @@ source : https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture
 
 [NOTE.speaker]
 ====
-Le nommage doit être fonctionnel et adapté à la couche d'abstraction.
+Le nommage doit être fonctionnel et adapté à la couche d'abstraction. Si vous avez besoin d'être technique, c'est que ce n'est pas clair ou que ça doit aller dans la documentation.
+
+Transition : l'aspect screaming peut s'appliquer dans au moins 2 aspects du code
 ====
 
 [%notitle]
@@ -206,7 +237,7 @@ Le nommage doit être fonctionnel et adapté à la couche d'abstraction.
 [plantuml]
 ....
 @startuml
-package Naming {
+package BasicNaming {
     interface ProductUseCaseInputPort
     class ProductUseCaseInputPortImpl
     ProductUseCaseInputPortImpl -up-|> ProductUseCaseInputPort
@@ -222,7 +253,11 @@ package ScreamingNaming {
 
 [NOTE.speaker]
 ====
-On sait, ou on lit dans la doc, que c'est un pattern input port. A la limite, on peut suffixer. Mais en fait, ce que fait la classe c'est présenter l'information. Le fait que ce soit un inputport, c'est un aspect technique
+D'abord dans le nommage des classes.
+
+Ici : On sait, ou on lit dans la doc, que c'est un pattern input port. A la limite, on peut suffixer. Mais en fait, ce que fait la classe c'est présenter l'information. Le fait que ce soit un inputport, c'est un aspect technique
+
+Transition : mais ça s'applique aussi au niveau de l'organisation du code et du nommage des packages
 ====
 
 [%notitle]
@@ -231,7 +266,7 @@ On sait, ou on lit dans la doc, que c'est un pattern input port. A la limite, on
 [plantuml]
 ....
 @startuml
-package Naming {
+package BasicNaming {
     package Controller {}
     package Business {}
     package DataAccess {}
@@ -242,7 +277,7 @@ package Naming {
     DataAccess -[hidden]> NotificationServices
 }
 
-package Screaming {
+package ScreamingNaming {
     package ProductRestApi {}
     package ProductManagementBusiness {}
     package ProductStorage {}
@@ -258,7 +293,13 @@ package Screaming {
 
 [NOTE.speaker]
 ====
-Niveau organisation de fichier c'est pareil.
+Ici, on va essayer de donner du sens fonctionnel à nos packages. L'idée est de savoir, sans ouvrir le code de quoi traite ce qu'il y a dedans.
+
+Au lieu de controller, qui veut tout est rien dire, on va privilegier ProductRestApi qui annonce bien que c'est ici qu'on gère les points d'entrée de l'API Rest pour les produit.
+
+Idem pour le business, etc...
+
+Transition : Le screaming, c'est hyper compliqué, comme tout challenge autour du nommage. Passons au pattern suivant.
 ====
 
 == DCI Paradigm
