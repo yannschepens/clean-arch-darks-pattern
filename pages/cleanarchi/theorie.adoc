@@ -16,7 +16,7 @@ Mais avant, il faut comprendre quelques patterns d'archi important sur lequels s
 
 == Les patterns généraux
 
-[%steps]
+[%step]
 * Hexagonal architecture / Onion architecture
 * Screaming architecture
 * DCI (Data, Context and Interaction)
@@ -209,7 +209,7 @@ Transition : bon l'architecture en onion vous devriez connaitre, passons sur un 
 
 == Screaming archi
 
-"Your architectures should tell readers about the system, not about the frameworks you used in your system." Uncle Bob
+__"Your architectures should tell readers about the system, not about the frameworks you used in your system."__ Uncle Bob
 
 [NOTE.speaker]
 ====
@@ -222,7 +222,7 @@ Transition : je rajouterai même un élément supplémentaire
 
 == Screaming archi
 
-"Your architectures should tell readers about the system, not about the frameworks *and pattern* you used in your system." Uncle Bob & Yann Schepens
+__"Your architectures should tell readers about the system, not about the frameworks *and pattern* you used in your system."__ Uncle Bob & Yann Schepens
 
 [NOTE.speaker]
 ====
@@ -325,9 +325,7 @@ Source : https://en.wikipedia.org/wiki/Data,_context_and_interaction
 Transition : Donc un des aspects les plus important dans ce paradygm ce sont les roles, et on va faire une digression assez importante nécessaire pour la compréhension de la clean archi.
 ====
 
-== DCI Paradigm : Role oriented programming
-
-* Digression importante
+== Role oriented programming
 
 [NOTE.speaker]
 ====
@@ -420,7 +418,7 @@ Product --|> UpdatableProduct
 [NOTE.speaker]
 ====
 * En poussant le bouchon un peu loin. On peut mettre poser des interfaces.
-* On arrive à paradygm ou le contract based development est orienté role/action. Donc sur un aspect vraiment fonctionnel et qui défini exactement à quoi, ou ce qu'est l'object et à quoi il sert dans ce contexte.
+* On arrive à paradygm où le contract based development est orienté role/action. Donc sur un aspect vraiment fonctionnel et qui défini exactement à quoi, ou ce qu'est l'object et à quoi il sert dans ce contexte.
 
 Transition : Fin de la digression, revenons au DCI
 ====
@@ -433,7 +431,7 @@ Globalement, ce qu'on en comprend :
 
 * Théorisation du nommage contextuelle
 * Mise en relation de ce que fais un object dans tel ou tel contexte
-* Transition de nommage entre l'aspect fonctionnel de l'application et du modèle de données
+* Transition de nommage du modèle de données vers l'aspect fonctionnel de l'application
 
 Transition : DCI comprend 3 concepts, Data, Context et Interaction, commençons par le plus simple
 ====
@@ -441,12 +439,11 @@ Transition : DCI comprend 3 concepts, Data, Context et Interaction, commençons 
 == DCI Paradigm : Data
 
 * Data : Modèle de données et business rules
-* Ex.: Product
 
 [NOTE.speaker]
 ====
 
-* C'est globalement le métier pur avec sa modélisation (au sens conceptuelle) de la réalité. Avec ses entités et ses algorithmes métiers.
+* La partie data :c'est globalement le métier pur avec sa modélisation (au sens conceptuelle) de la réalité. Avec ses entités et ses algorithmes métiers.
 
 * On en reparlera un peu plus tard
 
@@ -528,6 +525,7 @@ ProductCopier ..> TargetProduct: Product with role : target
 Transition : par contre, ça entraine un souci de sens de dépendances.
 ====
 
+[%notitle]
 == DCI Paradigm : conflict with dependencies
 
 [plantuml]
@@ -566,6 +564,7 @@ ProductCopier ..> TargetProduct: Product with role : target
 Transition : mais on peut regler ça
 ====
 
+[%notitle]
 == DCI Paradigm : conflict with dependencies
 
 [plantuml]
@@ -614,7 +613,7 @@ Transition : Bref, on commence à voir le bordel que ça peut être. Mais passon
 [NOTE.speaker]
 ====
 * De ma compréhension, c'est l'approche Use case.
-* On reste sur nommage à première
+* On reste sur nommage à première vue
 
 Transition : mais prenons encore un exemple pour voir les implications.
 ====
@@ -658,19 +657,20 @@ Transition : Bref, on a en a fini avec la DCI, pour récapituler
 
 == DCI Paradigm : Context
 
-
 * Context : Un ou plusieurs use cases
 * Contiennent des algorithmes qui utilise des objects avec un certain role
 * Un object peut avoir plusieurs roles
 
 [NOTE.speaker]
 ====
-Normalement, c'est plus clair maintenant, passons au suivant. Qui personnellement (Yann), m'a déclenché une épiphanie sur la compréhension de la clean archi.
+Lire les slides
+
+Transition : Normalement, c'est plus clair maintenant, passons au suivant. Le pattern suivent m'a personnellement (Yann), m'a déclenché une épiphanie sur la compréhension de la clean archi.
 ====
 
 == BCE (Boundary, Control, Entity)
 
-[%steps]
+[%step]
 * "Structuration des classes selon leur responsabilité leur rôle dans la réalisation de cas d'utilisation"
 * **B**oundary - **C**ontrol - **E**ntity
 
@@ -684,12 +684,8 @@ Transition : Dans la définition, on parle de role regardons les
 
 == BCE : Les 3 types de roles
 
-* Entité : information de longues durées
-** Le domaine
-** Souvent persisté
-* Frontière (Boundary) : encapsulation de l'interaction avec les acteurs externes
-** Humain
-** Système externe
+* Entité : information de longues durées (Le domaine, souvent persisté)
+* Frontière (Boundary) : encapsulation de l'interaction avec les acteurs externes (Humain, Système externe)
 * Controle :
 ** Traitement pour l'exécution du cas d'utilisation
 ** Coordination des interactions entre les autres objects
@@ -844,9 +840,7 @@ Transition : reprenons les couches une par une avec cette nouvelle compréhensio
 
 == Revue des couches et de notre compréhension de chacune
 
-TODO : Schéma qui évolue en fonction des couches
-
-[%steps]
+[%step]
 * Approche globale : onion/hexagonale
 * Nombre de couche et roles : BCE
 * Approche use case : DCI
@@ -879,7 +873,7 @@ Transition : Comme on va chercher à vraiment concevoir un programme, on va part
 
 == Entreprises business rules
 
-TODO : Schéma évolutif, layer business
+image::clean-archi/clean-archi-layered-step-1.png[]
 
 [NOTE.speaker]
 ====
@@ -937,7 +931,8 @@ Transition : Passons au code qui défini la raison d'exister de notre applicatio
 
 == Application business rules
 
-TODO : Schéma évolutif, layer application
+image::clean-archi/clean-archi-layered-step-2.png[]
+
 
 [NOTE.speaker]
 ====
@@ -1009,6 +1004,7 @@ Rappel : les packages sont seulement à destination visuel, ce ne sont pas des "
 Transition : Mais quitte à être dans un deepdive, on va pousser le concept sur l'aspect DCI
 ====
 
+[%notitle]
 == Application business rules : Exemple
 
 [plantuml]
@@ -1057,7 +1053,7 @@ Transition : On va prendre quelques minutes pour bien détailler la différence 
 
 == Le code métier : Business Layer ou Application Layer
 
-[%steps]
+[%step]
 * Business Layer ou Application layer
 * Code pur business ou code relatif à l'application
 
@@ -1070,21 +1066,20 @@ A appliquer, c'est une autre paire de manche. Et on vous en parle car on a pass�
 Transition : on va reprendre l'exemple puis un autre pour être clair
 ====
 
-== Dans l'exemple : pourquoi le data copier dans la partie business
+== Dans l'exemple : pourquoi le ProductDataCopier dans la partie business
 
+[NOTE.speaker]
+====
 * ProductDataCopier :
+
 ** une classe permettant de copier les données d'un produit à un autre en respectant les règles de l'entreprise
 ** C'est un algorithme métier critique, immuable, peu importe l'application
 ** Si on le faisait sur papier, ce serait la même chose
 
-[NOTE.speaker]
-====
-On lit tel quel les explications
-
 Transition : Et le use case alors, juste un passe plat ?
 ====
 
-== Dans l'exemple : les pratiques préconisées dans le business
+== Les pratiques préconisées dans la couche business
 
 * Les entités portent la logique métier
 * B de BCE : Business rules
@@ -1116,8 +1111,10 @@ Mon exemple (Yann) n'est pas ouf, car peu représentatif.
 Transition : Et le use case alors, juste un passe plat ?
 ====
 
-== Dans l'exemple : et le use case dans ce cas
+== Et le use case dans ce cas ?
 
+[NOTE.speaker]
+====
 * C de BCE :
 ** Traitement pour l'exécution du cas d'utilisation
 ** Coordination des interactions entre les autres objects
@@ -1126,8 +1123,6 @@ Transition : Et le use case alors, juste un passe plat ?
 ** Il va orchestrer la copie
 ** Il appelle l'algorithme métier puis demande une persistance
 
-[NOTE.speaker]
-====
 Oui, c'est presque un passe plat dans ce cas. Mais en vue de ce qu'on a dit précédemment, ça devrait plus clair.
 Pour rappel, son role est d'orchestrer les différents objects pour résoudre le besoin du use case.
 
@@ -1136,7 +1131,7 @@ On peut très bien avoir des use cases qui font appel à plusieurs classes méti
 Transition : On va prendre rapidement un autre exemple.
 ====
 
-== Exemple tiré du livre tiré d'un site
+== Exemple tiré du livre
 
 [plantuml]
 ....
@@ -1152,6 +1147,8 @@ class Loan {
 
 [NOTE.speaker]
 ====
+En réalité tiré d'un site qui cite le livre
+
 Traduction à peu de chose près
 
 Entities
@@ -1164,7 +1161,7 @@ https://pusher.com/tutorials/clean-architecture-introduction/#use-cases
 Transition : Et concernant le use case
 ====
 
-== Exemple tiré du livre tiré d'un site
+== Exemple tiré du livre
 
 [source, shellscript]
 ....
@@ -1190,7 +1187,7 @@ Transition : En esperant que ce soit plus clair, reprenons le cours de nos couch
 
 == Interface adapters
 
-TODO : Schéma évolutif, layer adapter
+image::clean-archi/clean-archi-layered-step-3.png[]
 
 [NOTE.speaker]
 ====
@@ -1299,6 +1296,7 @@ Pour la suite, on va garder l'approche hexa pour faire plaisir à Nicolas Giraud
 Transition : Pour la suite, on va juste virer l'identifier
 ====
 
+[%notitle]
 == Interface adapters : Exemple pour la suite
 
 [plantuml]
@@ -1382,7 +1380,7 @@ package spi {
     class ProductDBRepository {
 
     }
-    ProductRepository <|-- ProductDBRepository
+    ProductRepository <|- ProductDBRepository
 }
 
 @enduml
@@ -1471,7 +1469,7 @@ ProductCommandController --> ProductRepository: use to fetch by String
 
 [NOTE.speaker]
 ====
-Soit on laisse les controllers attaquer les repos. D'un point de vue pattern, on a complètement le droit, les dépendances vont vers le bas, en tout cas en Onion.  Mais pas en hexa (TODO : à confirmer).
+Soit on laisse les controllers attaquer les repos pour récuperer des objects. D'un point de vue pattern, on a complètement le droit, les dépendances vont vers le bas, en tout cas en Onion.  Mais pas en hexa (TODO : à confirmer).
 
 Transition : Soit on peut avoir une approche
 ====
@@ -1587,7 +1585,7 @@ Transition : Ok, l'application, au sens Clean Archi, est prête, maintenant bran
 
 == Frameworks & Drivers
 
-TODO : Schéma évolutif, layer framework
+image::clean-archi/clean-archi-layered-step-4.png[]
 
 [NOTE.speaker]
 ====
@@ -1604,7 +1602,7 @@ Par exemple :
 Transition : un petit disclaimer sur la partie framework et drivers
 ====
 
-== Framework & Drivers : interpretation ?
+== Framework & Drivers : interpretation
 
 [NOTE.speaker]
 ====
@@ -1615,6 +1613,7 @@ Typiquement, sur la partie repository et son positionnement dans les couches, so
 Transition : on a une proposition à faire, mais allons voir les exemples.
 ====
 
+[%notitle]
 == Framework & Drivers : quelques exemples
 
 [plantuml]
@@ -1807,14 +1806,14 @@ package spi {
 
 package infrastructure-spi {
     class DBClient {}
-    DBInteractor <|-- DBClient : implement
+    DBInteractor <|- DBClient : implement
 }
 
 package infrastructure-api {
     class HttpRouter {}
     class CommandLineClient {}
-    HttpRouter --> ProductHTTPController
-    CommandLineClient --> ProductCommandController
+    HttpRouter -> ProductHTTPController
+    CommandLineClient -> ProductCommandController
 }
 
 @enduml
@@ -1833,9 +1832,9 @@ Transition : Voila
 
 == C'est fini ?
 
-[%steps]
+[%step]
 * On a fait les quatres couches
-* Souvent l'approche employée
+* C'est souvent l'approche employée
 * Mais il manque la gestion du flow de control
 * Qui va encore apporter des modifs (et des nouvelles classes)
 
@@ -1852,7 +1851,7 @@ Transition : dans les steps
 
 == Revue du Flow de control
 
-TODO : Schéma évolutif, layer flow de control
+image::clean-archi/clean-archi-layered-step-5.png[]
 
 [NOTE.speaker]
 ====
@@ -1867,6 +1866,7 @@ Globalement :
 Transition : commençons le use case input port
 ====
 
+[%notitle]
 == Use case input port : l'interface du Use case
 
 [plantuml]
@@ -1906,6 +1906,8 @@ package after {
 
 [NOTE.speaker]
 ====
+Use case input port : l'interface du Use case
+
 Avant : ce qu'on a jusqu'à maintenant
 
 Après :
@@ -1981,15 +1983,15 @@ Lire les deux schémas avec un avant/après
 
 * Globalement, on applique le pattern presenter.
 
-Transition : maintenant qu'on a
+Transition : maintenant qu'on a vu l'interactor, il est temps de se pencher sur ce fameux presenter
 ====
 
 == Presenter / Use case Output port
 
-* Zoom sur le pattern Presenter
-
 [NOTE.speaker]
 ====
+C'est globalement le pattern presenter, prenons le temps de regarder ce qu'il fait.
+
 La pattern presenter permet de décorreler la donnée de son affichage et la façon dont elle est affiché/distribuer.
 
 Transition : prenons un exemple plutôt technique
@@ -2010,6 +2012,7 @@ class InMessageQueuePresenter {}
 DataPresenter <|-- JSONPresenter
 DataPresenter <|-- HTMLPresenter
 DataPresenter <|-- InBrokerPresenter
+DataPresenter <|-- InMessageQueuePresenter
 ....
 
 [NOTE.speaker]
@@ -2052,7 +2055,7 @@ Transition : et donc ce pattern presenter ?
 * + Découplage data/affichage
 * + Découplage avec le comportement standard du framework
 * - Lourd à porter si généralisé
-* - Voir inutile dans la plupart des cas
+* - Inutile dans la plupart de nos cas
 
 [NOTE.speaker]
 ====
@@ -2090,7 +2093,7 @@ On voit bien sur le schéma que la presentation est du rôle de de l'application
 
 Attention, selon le schéma le presenter est lié à l'implémentation (au sens classe), pas à l'interface.
 
-On sous-entend qu'on a pas forcement de presenteur en fonction de l'implémentation. Ce qui peut être logique, bizarre mais possible.
+On sous-entend qu'on a pas forcement de presenteur en fonction de l'implémentation du use case. Ce qui peut être logique, bizarre mais possible.
 
 Transition : c'est bien les interface, mais on rajoute les vrais présenter, ça donne quoi ?
 ====
@@ -2133,6 +2136,7 @@ Pour le coup, le presenter a du sens ici.
 Transition : maintenant ce flow de control mis en place, branchons le avec le reste.
 ====
 
+[%notitle]
 == Visu globale
 
 [plantuml]
@@ -2202,7 +2206,7 @@ package spi {
 
 package infrastructure-spi {
     class DBClient {}
-    DBInteractor <|-- DBClient : implement
+    DBInteractor <|- DBClient : implement
 }
 
 package infrastructure-api {
