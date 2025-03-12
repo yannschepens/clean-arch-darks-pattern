@@ -311,6 +311,8 @@ Transition : Le screaming, c'est hyper compliqué, comme tout challenge autour d
 
 [NOTE.speaker]
 ====
+DCI, c'est pas vraiment un pattern, c'est plutôt un paradygm, une façon d'aborder la conception
+
 Data, context and interaction
 
 * To improve the readability of object-oriented code by giving system behavior first-class status;
@@ -320,6 +322,7 @@ Data, context and interaction
 
 Source : https://en.wikipedia.org/wiki/Data,_context_and_interaction
 
+Transition : Donc un des aspects les plus important dans ce paradygm ce sont les roles, et on va faire une digression assez importante nécessaire pour la compréhension de la clean archi.
 ====
 
 == DCI Paradigm : Role oriented programming
@@ -334,6 +337,8 @@ Source : https://en.wikipedia.org/wiki/Data,_context_and_interaction
 * On peut pousser la logique jusqu'à la ségrégation d'interface de SOLID et les principes de séparation of concern
 
 * Source : https://en.wikipedia.org/wiki/Role-oriented_programming
+
+Transition : Voyons comment appliquer cette approche sur un exemple
 ====
 
 [%notitle]
@@ -357,7 +362,11 @@ ProductRepository ..> Product: manipulate
 [NOTE.speaker]
 ====
 * Exemple avec un côté repository
-* Généralement,
+** Un object domaine et le repo qui va avec pour la persistence
+
+* Généralement, on modélise, nomme de cette façon.
+
+Transition : Essyons d'apporter la notion de role là dedans.
 ====
 
 [%notitle]
@@ -380,7 +389,11 @@ ProductRepository ..> ProductToModify: manipulate
 
 [NOTE.speaker]
 ====
+* On va donner un role à notre produit, un sens dans le contexte de la persistence
 * Approche role based : On spécifie le role du produit dans ce contexte
+* Ce n'est plus juste un produit, c'est un produit qui doit/peut être modifier, son rôle c'est d'être modifier dans ce contexte.
+
+Transition : on peut même aller un peu loin en poussant le pattern
 ====
 
 [%notitle]
@@ -406,18 +419,23 @@ Product --|> UpdatableProduct
 
 [NOTE.speaker]
 ====
-* En poussant le bouchon un peu loin. On peut mettre poser des interfaces en pur contract based development
+* En poussant le bouchon un peu loin. On peut mettre poser des interfaces.
+* On arrive à paradygm ou le contract based development est orienté role/action. Donc sur un aspect vraiment fonctionnel et qui défini exactement à quoi, ou ce qu'est l'object et à quoi il sert dans ce contexte.
 
-* Fin de la digression, revenons au DCI
+Transition : Fin de la digression, revenons au DCI
 ====
 
 == DCI Paradigm : In french
 
 [NOTE.speaker]
 ====
+Globalement, ce qu'on en comprend :
+
 * Théorisation du nommage contextuelle
 * Mise en relation de ce que fais un object dans tel ou tel contexte
 * Transition de nommage entre l'aspect fonctionnel de l'application et du modèle de données
+
+Transition : DCI comprend 3 concepts, Data, Context et Interaction, commençons par le plus simple
 ====
 
 == DCI Paradigm : Data
@@ -425,12 +443,29 @@ Product --|> UpdatableProduct
 * Data : Modèle de données et business rules
 * Ex.: Product
 
+[NOTE.speaker]
+====
+
+* C'est globalement le métier pur avec sa modélisation (au sens conceptuelle) de la réalité. Avec ses entités et ses algorithmes métiers.
+
+* On en reparlera un peu plus tard
+
+Transition : On va plutôt se concentrer sur les deux autres éléments, dont le Contexte
+====
+
 == DCI Paradigm : Context
+
+
+[NOTE.speaker]
+====
+Le paradygm est assez clair cette partie :
 
 * Context : Un ou plusieurs use cases
 * Contiennent des algorithmes qui utilise des objects avec un certain role
 * Un object peut avoir plusieurs roles
-* Exemple
+
+Transition : mais prenons un exemple quand même
+====
 
 [%notitle]
 == DCI Paradigm : Exemple
@@ -450,6 +485,15 @@ ProductCopier ..> Product: Product with role : target
 
 @enduml
 ....
+
+[NOTE.speaker]
+====
+Ici, on a un classe qui copie les données d'un produit dans un autre.
+
+Dans ce cas, on va surtout jouer avec le nommage des variables pour leur données un role. C'est assez classique, mais ça pose des mots/théorie sur nos pratiques.
+
+Transition : mais on peut aller plus loin
+====
 
 [%notitle]
 == DCI Paradigm : Poussons le bouchon
@@ -478,8 +522,10 @@ ProductCopier ..> TargetProduct: Product with role : target
 
 [NOTE.speaker]
 ====
-On oriente role avec interface comme contract
-Mais ça entraine un souci de sens de dépendances.
+* En plus du nommage, on peut orienter la conception avec le concept de role en utilisant des interfaces comme contract
+* On passe du nommage simple avec un vrai contract
+
+Transition : par contre, ça entraine un souci de sens de dépendances.
 ====
 
 == DCI Paradigm : conflict with dependencies
@@ -513,7 +559,11 @@ ProductCopier ..> TargetProduct: Product with role : target
 
 [NOTE.speaker]
 ====
-Les flèches/dépendances vont dans le mauvais sens
+* Si on reprend les principes de l'onion : Les flèches/dépendances vont dans le mauvais sens. Le coeur devient dépendant des services .
+
+* de l'interieur vers l'exterieur de l'onion, c'est interdit. Donc on a un problème
+
+Transition : mais on peut regler ça
 ====
 
 == DCI Paradigm : conflict with dependencies
@@ -549,9 +599,11 @@ ProductCopier ..> TargetProduct: Product with role : target
 
 [NOTE.speaker]
 ====
-On peut mettre un proxy pour gérer. Soit en composition, soit en héritage
+* On peut mettre un proxy pour gérer. Soit en composition, soit en héritage.
 
-Bref, on commence à voir le bordel que ça peut être
+* Ca remet les dépendances dans le bon, et pour le coup, l'ensemble de la notion de role est recentralisé dans la partie service, donc dans le contexte et ne déborde plus sur le modèle.
+
+Transition : Bref, on commence à voir le bordel que ça peut être. Mais passons au dernier concept de la DCI
 ====
 
 == DCI Paradigm : Interaction
@@ -561,7 +613,10 @@ Bref, on commence à voir le bordel que ça peut être
 
 [NOTE.speaker]
 ====
-* De ma compréhension, c'est l'approche Use case
+* De ma compréhension, c'est l'approche Use case.
+* On reste sur nommage à première
+
+Transition : mais prenons encore un exemple pour voir les implications.
 ====
 
 [%notitle]
@@ -588,10 +643,30 @@ Services ..> Interaction: On donne un "sens" au service
 
 [NOTE.speaker]
 ====
+On reprend notre exemple des données d'un produit qu'on peut copier vers sur un autre.
+
+* On passe d'un package service classique avec une classe plutôt orienté algorithme niveae nommage
+* A un approche "interaction" qui indique ce qu'il va se passer, on donne une "intention" à la class
+
+En gros :
+
 * On indique les interactions entre les objects
-* On doit même pouvoir virer le nom des méthodes
+* Et on doit même pouvoir virer le nom des méthodes, sans perdre le sens
+
+Transition : Bref, on a en a fini avec la DCI, pour récapituler
 ====
 
+== DCI Paradigm : Context
+
+
+* Context : Un ou plusieurs use cases
+* Contiennent des algorithmes qui utilise des objects avec un certain role
+* Un object peut avoir plusieurs roles
+
+[NOTE.speaker]
+====
+Normalement, c'est plus clair maintenant, passons au suivant. Qui personnellement (Yann), m'a déclenché une épiphanie sur la compréhension de la clean archi.
+====
 
 == BCE (Boundary, Control, Entity)
 
@@ -601,7 +676,10 @@ Services ..> Interaction: On donne un "sens" au service
 
 [NOTE.speaker]
 ====
-https://fr.wikipedia.org/wiki/Entity-control-boundary
+* "On déroule les steps du slide"
+* Source https://fr.wikipedia.org/wiki/Entity-control-boundary
+
+Transition : Dans la définition, on parle de role regardons les
 ====
 
 == BCE : Les 3 types de roles
@@ -613,12 +691,13 @@ https://fr.wikipedia.org/wiki/Entity-control-boundary
 ** Humain
 ** Système externe
 * Controle :
-** Traitement pour l'execution du cas d'utilisation
+** Traitement pour l'exécution du cas d'utilisation
 ** Coordination des interactions entre les autres objects
 
 [NOTE.speaker]
 ====
-Définition et explication wikipedia : qui est très bien
+* Définition et explication wikipedia : qui est très bien donc on va la lire tel quel
+
 "
 Dans un premier temps, les classes ECB sont identifiées lors de l'analyse des cas d'utilisation :
 
@@ -631,6 +710,8 @@ Les classes sont ensuite affinées et restructurées ou réorganisées selon les
 * en factorisant les comportements communs à plusieurs contrôles;
 * en définissant une classe frontière centrale pour chaque type d'acteur humain et pour chaque système externe afin de fournir au monde extérieur une interface cohérente et homogène.
 "
+
+Transition : Le BCE amène aussi la notion de contrainte de robustesse, schématisons-ça de deux manières différentes
 ====
 
 == BCE : les contraintes de robustesse
@@ -673,10 +754,11 @@ Control <-> Entity: communicate
 
 [NOTE.speaker]
 ====
-Diagramme de type déploiement pour la réprésentation officielle du pattern
+* Diagramme de type déploiement pour la réprésentation officielle du pattern (on utilise les idéogrammes officiels de la doc)
+* Diagramme de type classe pour voir explicitement ce que ça donne
+* Note : chaque élément peut communiquer tout ou partie des autres éléments avec le même roles.
 
-Note : chaque élément peut communiquer tout ou partie des autres éléments avec le même roles.
-
+A lire tel quel :
 "
 Les contraintes de robustesse suivantes s'appliquent:
 
@@ -686,11 +768,14 @@ Les contraintes de robustesse suivantes s'appliquent:
 * Les entités peuvent se référer à d'autres entités. Les entités peuvent communiquer entre elles et avec les contrôles;
 
 En principe, il n'y a pas de relation navigable des entités vers les frontières et les contrôles. Cependant, dans la pratique, certaines variantes du patron ECB permettent aux entités, aux frontières et aux contrôles de s’abonner en tant qu’observateur à une entité."
+
+Transition : bon, c'est sympa la théorie, mais on a rien compris, comment on applique ça.
 ====
 
+[%notitle]
 == BCE : Un EXEMPLE, Un EXEMPLE !
 
-Besoin fonctionnel simple : Récuperer un produit
+Besoin fonctionnel simple : Récupérer un produit
 
 [plantuml]
 ....
@@ -719,10 +804,13 @@ GetProduct -> Product
 
 [NOTE.speaker]
 ====
-J'utilise volontairement le terme UseCase provenant de la DCI et de toute façon sous-entendu par le pattern BCE. Puis bon arretons de tourner autour du pot.
+* Décrire chaque élément en fonction de son role.
 
-"Vous la voyez la structure de la clean archi ?"
+* J'utilise volontairement le terme UseCase provenant de la DCI et de toute façon sous-entendu par le pattern BCE. Puis bon arretons de tourner autour du pot.
 
+* Mon épiphanie : "Vous la voyez la structure de la clean archi ?"
+
+Transition : Si non, voici le lien entre BCE en la clean archi en une phrase
 ====
 
 == BCE : Le rapport avec la clean archi
@@ -731,10 +819,11 @@ La structure et le découpage des différentes couches de la clean archi découl
 
 [NOTE.speaker]
 ====
-On y est presque.
+* Lire le texte
+* On a presque fini de revoir les pattern principaux, on y est presque, mais d'abord un petit pas de côté.
 ====
 
-== DDD : Petit pas de côté TODO
+== DDD : Petit pas de côté TODO Thomas
 
 [NOTE.speaker]
 ====
@@ -743,9 +832,15 @@ L'implication de DDD est sur l'approche théorique pas pratique.
 
 == Retour sur la clean archi
 
+image::clean-archi.png[]
+
 [NOTE.speaker]
 ====
-Avec une compréhension des pattern sous-jacents, le role de chaque couche est beaucoup plus clair.
+
+* Onion, Screaming, DCI, BCE, DDD
+* Avec une compréhension des pattern sous-jacents, normalement le role de chaque couche est beaucoup plus clair du schéma doit être plus clair
+
+Transition : reprenons les couches une par une avec cette nouvelle compréhension
 ====
 
 == Revue des couches et de notre compréhension de chacune
