@@ -488,9 +488,9 @@ ProductCopier ..> Product: Product with role : target
 
 [NOTE.speaker]
 ====
-Ici, on a un classe qui copie les données d'un produit dans un autre.
+Ici, on a un classe qui copie les données d'un produit dans un autre avec des règles métier spécifique
 
-Dans ce cas, on va surtout jouer avec le nommage des variables pour leur données un role. C'est assez classique, mais ça pose des mots/théorie sur nos pratiques.
+Dans ce cas, on va surtout jouer avec le nommage des variables pour leur donnée un role. C'est assez classique, mais ça pose des mots/théorie sur nos pratiques.
 
 Transition : mais on peut aller plus loin
 ====
@@ -920,11 +920,11 @@ package business {
 ====
 Pour bien aborder cette couche : il faut oublier tout ce qui va être après et se concentrer sur le code metier
 
-Attention : Le copier pourrait tout simplement être une méthode de classe.
 
 On va prendre un cas métier simple, un product qui peut être copier et un système qui fait la copie du produit.
 
-ATTENTION : Ici, on est dans la partie métier, le DataCopier contient les règles métier de copie de l'object, tel que le controle de possibilité de le faire ou de la conversion, pas du usecase ni d'orchestration de l'action.
+Attention : Le copier pourrait tout simplement être une méthode de classe.
+ATTENTION : Ici, on est dans la partie métier, le DataCopier contient les règles métier de copie de l'object, tel que le controle de possibilité de le faire, de la conversion, pas du usecase ni d'orchestration de l'action. C'est de la pure règle métier, on fera un point de détails sur cette partie.
 
 On pourrait d'ailleurs se poser la question d'application des règles DCI (avec le nommage et le contract d'interface, mais on est dans le core. Donc ça se n'applique pas forcement. Rien de vous empèche de le faire, mais vous rajouterez des couches).
 
@@ -942,9 +942,13 @@ TODO : Schéma évolutif, layer application
 [NOTE.speaker]
 ====
 Role BCE : Control
+
+** Traitement pour l'exécution du cas d'utilisation
+** Coordination des interactions entre les autres objects
+
 Approche pur DCI
 
-Ici, on retrouve l'expression de besoin de l'application, ce qu'elle fait. Dans nos cas copier les données d'un produit dans un autre.
+Ici, on retrouve l'expression de besoin de l'application, ce qu'elle fait. Orchestrer la copie des données d'un produit dans un autre.
 ====
 
 [%notitle]
@@ -1048,7 +1052,140 @@ Ici, ça marche parce que le ProductProxy implemente Source et Target, donc c'es
 
 On voit que ça pique un peu déjà.
 
-Transition : on va pas s'attarder sur la couche application. voyons la couche suivante.
+Transition : On va prendre quelques minutes pour bien détailler la différence entre application layer et business layer. Principalement sur ce qu'on entend par code métier.
+====
+
+== Le code métier : Business Layer ou Application Layer
+
+[%steps]
+* Business Layer ou Application layer
+* Code pur business ou code relatif à l'application
+
+[NOTE.speaker]
+====
+Alors, le principe est simple, le code lié à l'application dans l'application layer et le code lié au métier dans la partie business.
+
+A appliquer, c'est une autre paire de manche. Et on vous en parle car on a passé des heures de débat d'expert à savoir si du code était du business ou de l'application.
+
+Transition : on va reprendre l'exemple puis un autre pour être clair
+====
+
+== Dans l'exemple : pourquoi le data copier dans la partie business
+
+* ProductDataCopier :
+** une classe permettant de copier les données d'un produit à un autre en respectant les règles de l'entreprise
+** C'est un algorithme métier critique, immuable, peu importe l'application
+** Si on le faisait sur papier, ce serait la même chose
+
+[NOTE.speaker]
+====
+On lit tel quel les explications
+
+Transition : Et le use case alors, juste un passe plat ?
+====
+
+== Dans l'exemple : les pratiques préconisées dans le business
+
+* Les entités portent la logique métier
+* B de BCE : Business rules
+
+[plantuml]
+....
+class Product {
+    public Product();
+    public bool canBeCopied();
+    public void copyDataFromAnotherProduct(Product);
+}
+....
+
+[NOTE.speaker]
+====
+Généralement, vu qu'on est dans de la programmation pur POO, les entités ne sont pas juste des porteuses d'informations, elles portent aussi la logique métier => comme indiqué dans l'exemple.
+
+Transition : Pourquoi tu cherches à nous perdre alors ?
+====
+
+== La couche business : ça peut être des algorithmes
+
+[NOTE.speaker]
+====
+Ce qu'on cherche à faire comprendre ici, c'est que la couche business peut aussi contenir des algorithmes, des process, mais aussi de la gestion de droits, etc.
+
+Mon exemple (Yann) n'est pas ouf, car peu représentatif.
+
+Transition : Et le use case alors, juste un passe plat ?
+====
+
+== Dans l'exemple : et le use case dans ce cas
+
+* C de BCE :
+** Traitement pour l'exécution du cas d'utilisation
+** Coordination des interactions entre les autres objects
+
+* CopyDataFromProductToAnotherUseCase :
+** Il va orchestrer la copie
+** Il appelle l'algorithme métier puis demande une persistance
+
+[NOTE.speaker]
+====
+Oui, c'est presque un passe plat dans ce cas. Mais en vue de ce qu'on a dit précédemment, ça devrait plus clair.
+Pour rappel, son role est d'orchestrer les différents objects pour résoudre le besoin du use case.
+
+On peut très bien avoir des use cases qui font appel à plusieurs classes métier, envoyer des notifications, etc.
+
+Transition : On va prendre rapidement un autre exemple.
+====
+
+== Exemple tiré du livre tiré d'un site
+
+[plantuml]
+....
+class Loan {
+    principle
+    rate
+    period
+    makePayment()
+    applyInterest()
+    chargeLateFee()
+}
+....
+
+[NOTE.speaker]
+====
+Traduction à peu de chose près
+
+Entities
+Les entités sont un ensemble de règles metier critique pour l'application. En POO, les entités vont contenir les méthodes métier dans les class. Même s'il n'y a pas d'application, ces règles existent.
+
+Par exemple : un prêt avec un taux de 10%. Qu'il soit calculer sur papier ou sur une appli, c'est pareil.
+
+https://pusher.com/tutorials/clean-architecture-introduction/#use-cases
+
+Transition : Et concernant le use case
+====
+
+== Exemple tiré du livre tiré d'un site
+
+[source, shellscript]
+....
+Gather Info for New Loan
+
+    Input:  Name, Address, Birthdate, etc.
+    Output: Same info + credit score
+
+    Rules:
+      1. Validate name
+      2. Validate address, etc.
+      3. Get credit score
+      4. If credit score < 500 activate Denial
+      5. Else create Customer (entity) and activate Loan Estimation
+....
+
+[NOTE.speaker]
+====
+Les uses case sont les règles métier POUR une application SPECIFIQUE, elle nous disent comment orchestrer le système et determiner le comportement de l'application.
+
+Transition : En esperant que ce soit plus clair, reprenons le cours de nos couches
 ====
 
 == Interface adapters
