@@ -820,7 +820,7 @@ La structure et le découpage des différentes couches de la clean archi découl
 [NOTE.speaker]
 ====
 * Lire le texte
-* On a presque fini de revoir les pattern principaux, on y est presque, mais d'abord un petit pas de côté.
+* Transition : on a presque fini de revoir les pattern principaux, on y est presque, mais d'abord un petit pas de côté.
 ====
 
 == DDD : Petit pas de côté TODO Thomas
