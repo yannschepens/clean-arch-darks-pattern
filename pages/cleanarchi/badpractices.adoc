@@ -1,11 +1,222 @@
 = Mauvaises pratiques
 
-== Application de la théorie tel quel
+[NOTE.speaker]
+====
+Que ce soit dans la complexité de la théorie ou dans sa mise en application, on voit que les pièges sont nombreux.
+
+L'architecture et tout ces concepts sont très complexes et implique beaucoup de couche d'abstraction. Il est facile de s'y perdre.
+
+On a essayé de recenser au fil de nos experiences les différentes erreurs/mauvaise pratiques/dark pattern relatifs à la clean arch
+
+Transition : on a essayé de les catégoriser en 5
+====
+
+== Catégories de mauvaises pratiques
+
+[%step]
+* Les dogmes
+* Les erreurs de compréhension/conception
+* Les erreurs d'application
+* Fight with framework
+* Les oublis tragiques
+
+[NOTE.speaker]
+====
+Dérouler les steps
+
+On va aborder ces catégories une par une
+====
+
+== Les dogmes
+
+TODO : image de secte
+
+== 1. Application de la théorie tel quel
+
+[plantuml]
+....
+@startuml
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+
+    class ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ProductDataCopier .> Product: handle
+    Product<.. ProductRepository: handle
+}
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(SourceProduct, TargetProduct)
+    }
+    interface CopyDataFromProductToAnotherUseCaseInputPort {
+        public CopyData...InputPort(CopyPresenter presenter)
+        public invoke(SourceProduct, TargetProduct)
+    }
+    interface CopyDataPresenter {}
+
+    CopyDataFromProductToAnotherUseCaseInputPort <|-- CopyDataFromProductToAnotherUseCase
+    class ProductProxy {}
+    interface SourceProduct {}
+    interface TargetProduct {}
+    CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
+    CopyDataFromProductToAnotherUseCase --> ProductRepository: use
+    ProductProxy --|> Product
+    SourceProduct <|-- ProductProxy
+    TargetProduct <|-- ProductProxy
+}
+package api {
+    class ProductHTTPController {
+        public void copy(String src, String tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(String src, String tgt)
+    }
+    class JSONPresenter {}
+    class CommandLinePresenter {}
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
+    ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
+    ProductHTTPController --> ProductRepository: use to fetch by String
+    ProductCommandController --> ProductRepository: use to fetch by String
+    JSONPresenter --|> CopyDataPresenter
+    CommandLinePresenter --|> CopyDataPresenter
+}
+
+package spi {
+    class ProductDBRepository {}
+    interface DBInteractor {}
+    ProductRepository <|-- ProductDBRepository
+    ProductDBRepository -> DBInteractor: use
+}
+
+
+package infrastructure-spi {
+    class DBClient {}
+    DBInteractor <|- DBClient : implement
+}
+
+package infrastructure-api {
+    class HttpRouter {}
+    class CommandLineClient {}
+    HttpRouter --> ProductHTTPController
+    CommandLineClient --> ProductCommandController
+}
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+Comme tout pattern, il a des cas d'usages. Vous avez pu constater la complexité de sa mise en oeuvre,imaginez la maintenance avec une équipe mal formée.
+
+Honnêtement, dans nos cas d'utilisation c'est souvent :
 
 * Trop complexe
-* Sous exploiter le framework : Oui c'est le but, mais il y a un équilibre à trouver
 
-== Utiliser un nommage technique et non fonctionnel
+Et ça implique souvent de :
+
+* Sous exploiter le framework : d'une certaine façon c'est le but, mais il y a un équilibre à trouver
+====
+
+== 2. Appliquer la clean arch par défaut
+
+[NOTE.speaker]
+====
+Si votre besoin, c'est un CRUD REST pour un micro/macro services, faites du MVC. Aucun interet d'utiliser une archi aussi compliqué.
+
+Vous allez pourrir votre parc applicatif en mettant de la clean arch partout.
+====
+
+== 3. Pattern presenter et le flow de control
+
+[NOTE.speaker]
+====
+Le pattern presenter est hyper interessant, mais globalement si vous n'avez besoin de faire plusieurs types/format de retours. Appuyez-vous sur vos framework !
+
+* Donc : challenge du besoin avant de partir sur ces principes
+====
+
+== 4. Foutre des mappers partout
+
+TODO logo de mapstruct
+
+[NOTE.speaker]
+====
+* Ca c'est un truc de développeur springboot : foutre des mappers et des DTOs partout.
+* Vous allez rajouter une couche supplémentaire à tout ça
+* Peut-être pas nécessaire (du modèle vers la vue surtout)
+* Faites de la POO bordel !
+====
+
+== 5. N'utilisez que des entités anémiques
+
+TODO : illustration anémique
+
+[NOTE.speaker]
+====
+Les entités anémiques, c'est très bien quand il y a des DTO ou des transferts intercouche, mais faite de l'objet en fait ! VOs entités métiers peuvent et doivent porter leur logique et algorithmes métiers.
+====
+
+== 6. Trop découper le code
+
+TODO : illustration jackson pollock
+
+[NOTE.speaker]
+====
+C'est un défi pour tout archi applicatif, mais ici, la clean archi est déjà assez complexe comme ça. Evitez les excès de zèle dans la découpe. Garder YAGNI et KISS en tête.
+====
+
+== 7. Plus globalement => Le mélange de pattern d'architecture ou d'implementation
+
+TODO : illustration maxiburger avec trop de truc
+
+[NOTE.speaker]
+====
+J'adore les patterns, mais pour des POCs, dans la réalité mélanger les patterns ça ne marche pas toujours.
+
+* On a tenté de mélanger DDD et Clean, faut pas se tromper
+* Trop de pattern tue le pattern
+====
+
+== Les erreurs de compréhension
+
+== 1. Se tromper de couche
+
+
+
+[NOTE.speaker]
+====
+* Par ex.: le controle de permission
+** Doit se faire dans le model et p-e dans les controller, mais les permissions, c'est une contrainte principalement métier, donc elle doit être à minima dans le coeur.
+====
+
+== 2. Avoir un standard clean arch
+
+
+
+[NOTE.speaker]
+====
+* Incompatible avec l'approche fonctionnelle et le côté role based/screaming
+* Une archi est au service d'un besoin et pas l'inverse
+====
+
+== 3. Attention à la gestion d'erreur : Nico/Yann
+
+== 4. Confondre code défensif et l'application du pattern : Yann/Nico/Thomas
+
+== 5. Attention avec le DDD et le niveau d'isolation : Yann
+
+== Les erreurs d'application
+
+== 1. Utiliser un nommage technique et non fonctionnel
 
 * Ex.: Nommer tous les inputport : <UseCase>InputPort
 ** C'est non screaming
@@ -13,62 +224,38 @@
 ** C'est la base du nommage mais c'est d'autant plus important ici
 ** Sinon on se retrouve avec un bordel de classe qui porte le même nom
 
-== Ne pas utiliser les services ou refaire ce que propose le framework
+== 2. Appliquer les patterns à moitié
+
+== 3. Mélanger les vocabulaires
+
+* Chaque couche doit être indépendante
+
+== 4. Ne pas se proteger des débordements de couche
+
+* Blocage par module
+* et/ou ArchUnit
+
+== 5. Chaque erreur entraine une charge considérable de correction
+
+== Fight with framework
+
+== 1. Ne pas utiliser les services ou refaire ce que propose le framework
 
 * Ajout d'un truc de chargement des services : un enfer
 * Les mecanismes d'injection de dépendances
 * Value Object et optional
 
-== Pattern presenter
-
-* Challenge du besoin dans notre cas
-
-== Mélanger les vocabulaires
-
-* Chaque couche doit être indépendante
-
-== Foutre des mappers partout
-
-* Peut-être pas nécessaire (du modèle vers la vue surtout)
-* Utiliser une lib de mapper
-
-== Ne pas se proteger des débordements de couche
-
-* Blocage par module
-* et/ou ArchUnit
-
-== Attention à la gestion d'erreur : Nico/Yann
-
-== Tordre le framework
+== 2. Tordre le framework
 
 * Ca va avec spring, mais sur d'autre framework, c'est plus compliqué
 
-== Se tromper de couche
+== Les oublis tragiques
 
-* Ex. controle de permission
-** Doit se faire dans le model et p-e dans les controller, mais les permissions, c'est une contrainte principalement métier
+== 1. Le temps de réalisation
 
-== Avoir un standard clean arch
-
-* Incompatible avec l'approche fonctionnelle
-* Une archi est au service d'un besoin
-
-== Ne pas documenter
+== 2. Ne pas documenter
 
 * Vu la complexité et les choix à faire
 * La doc est l'élément clé !
 
-== Confondre code défensif et l'application du pattern : Yann/Nico/Thomas
-
-== Trop découpé le code
-
-== Attention avec le DDD et le niveau d'isolation : Yann
-
-== Plus globalement => Le mélange de pattern d'architecture ou d'implementation
-
-* Trop de pattern tue le pattern
-
-
-== Chaque erreur entraine une charge considérable de correction
-
-
+== 3. Les compétences de vos équipes
