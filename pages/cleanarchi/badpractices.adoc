@@ -4,11 +4,11 @@
 ====
 Que ce soit dans la complexité de la théorie ou dans sa mise en application, on voit que les pièges sont nombreux.
 
-L'architecture et tout ces concepts sont très complexes et implique beaucoup de couche d'abstraction. Il est facile de s'y perdre.
+L'architecture et tout ces concepts sont très complexes et impliquent beaucoup de couche d'abstraction. Il est facile de s'y perdre.
 
 On a essayé de recenser au fil de nos experiences les différentes erreurs/mauvaise pratiques/dark pattern relatifs à la clean arch
 
-Transition : on a essayé de les catégoriser en 5
+Transition : on a essayé de les catégoriser en 5 types
 ====
 
 == Catégories de mauvaises pratiques
@@ -210,52 +210,244 @@ J'adore les patterns, mais pour des POCs, dans la réalité mélanger les patter
 
 == 3. Attention à la gestion d'erreur : Nico/Yann
 
+[NOTE.speaker]
+====
+* Qui dit 3000 mille couches dit 3000 gestion d'erreur, et oui, chaque couche a son propre jeu d'erreur à gérer.
+* Si vous avez l'habitude d'utiliser des exceptions, même fonctionnel, faites gaffe à bien choisir entre les exceptions et les runtime exceptions. La gestion des try catch peut être funky dans le premier cas et la perte de la connaissance des runtimeexceptions au travers des couches peut aussi poser problème.
+* D'autant plus si vous utilisez le pattern presenter.
+* Si vous utilisez le pattern Result, vous allez devoir aussi être vigilent à ne pas mélanger les vocabulaires entre les couches
+* Pour conclure, peu importe la technique employée (le débat entre sur la bonne manière de faire n'est pas le but de ce talk), pensez la dès la conception
+* De toute façon, vous allez avoir un paquet de code en plus à gérer et le découpage en niveau d'abstration des jeux d'erreurs est aussi, voir plus, complexe que le code en lui même.
+====
+
 == 4. Confondre code défensif et l'application du pattern : Yann/Nico/Thomas
+
+[NOTE.speaker]
+====
+* Un des plus gros sujet de débat entre Nico et Yann.
+
+* Il y a le pattern d'un côté et comment se prémunir des erreurs de l'autre.
+* Le fait d'avoir plusieurs packages avec contrôle de débordement de couche, c'est du code défensif, ce n'est pas du ressort de l'architecture.
+====
 
 == 5. Attention avec le DDD et le niveau d'isolation : Yann
 
+
+[plantuml]
+.Component
+----
+@startuml
+!include <C4/C4_Container>
+
+Container_Boundary(domain, "fr.gouv.diplomatie.forge.referential.<domain>") {
+    Container_Boundary(core, "core") {
+        Container(usecase, "Usecase")
+        Container(entity, "Entity")
+    }
+    Container_Boundary(restapi, "restapi") {
+        Container(controler, "Controler")
+    }
+    Container_Boundary(storage, "storage") {
+        Container(repository, "Repository")
+        Container(client, "External system clients")
+    }
+}
+@enduml
+----
+
+[plantuml]
+.ACL de communication inter domaine
+----
+@startuml
+package product.storage {
+    interface EmployeeDataSource
+    class ExternalEmployeeRepository
+}
+
+package person.usecase {
+    class GetPersonsUseCase
+}
+
+package api.productacl {
+    class  PersonEmployeeDataSource
+}
+
+ExternalEmployeeRepository -> EmployeeDataSource: uses
+PersonEmployeeDataSource -|> EmployeeDataSource
+PersonEmployeeDataSource -> GetPersonsUseCase: uses
+
+@enduml
+----
+
+[NOTE.speaker]
+====
+* On reparlera de mélange de pattern d'architecture, mais un cas sympa.
+
+* J'ai essayé de faire du DDD "complet", c'est à dire de séparer en domaine la totalité du code pour 3 domaine dans un appli (pour les rendre le plus autonome possible).
+
+* Ca me fait 3 trois clean archi à implémenter en m'interdisant de mettre de la dépendances entre les domaines, franchement, c'est fun à faire .... au début.
+* 2 aspects complexes :
+** La communication inter domaine : Je me suis retrouvé à faire des packages d'ACL avec de l'inversion de dépendances franchement tiré par les cheveux pour ne perdre de sens dans mon nommage et ne pas mettre de relation forte
+** La configuration générale : Idem, inversion de dépendances sur des trucs simple dans les 3 domaines pour pouvoir être implémenter par le code commun, c'était horrible.
+
+* Un conseil : appliquez une séparation sur les couches application et business, mais pas sur les interfaces adapters ni le framework. C'est joli mais rarement utile.
+====
+
 == Les erreurs d'application
+
+[NOTE.speaker]
+====
+On va surtout parler d'erreur d'application de l'architecture, plutôt sur les aspects applications des patterns et une mécompréhension globale de l'archi.
+====
 
 == 1. Utiliser un nommage technique et non fonctionnel
 
+[source, shellscript]
+....
+|- project
+|--- infrastructure
+|    - impl
+|    - exception
+|--- interfaceadapter
+|    - in
+|    - out
+|--- application
+|    - in
+|    - mapper
+|--- domain
+|    - entities
+....
+
+[NOTE.speaker]
+====
+* Ca : non merci
 * Ex.: Nommer tous les inputport : <UseCase>InputPort
 ** C'est non screaming
 ** Nommer en fonction de ce que fait la classe : ProductJsonPresenter
 ** C'est la base du nommage mais c'est d'autant plus important ici
-** Sinon on se retrouve avec un bordel de classe qui porte le même nom
+** Sinon on se retrouve avec un bordel de classe et packages qui porte le même nom
+====
 
-== 2. Appliquer les patterns à moitié
+== 2. Appliquer les patterns à moitié ou en inter couche
 
-== 3. Mélanger les vocabulaires
+[%step]
+* Les entités avec les annotations dans le domaine
+* Les use case qui utilise en direct les impl de repo
+* Les exceptions qui transitent du storage au controller
+* Les controllers qui font des actions
 
-* Chaque couche doit être indépendante
+[NOTE.speaker]
+====
+* Rien de pire qu'un pattern à moitié appliqué. Ca va, à coup sur induire tout le monde en erreur, et globalement, ça va encore rajouter du bordel car on ne sait pas en fait si les patterns sont bien respecté.
+* Vaut mieux ne pas les appliquer et faire un truc maison.
+====
 
-== 4. Ne pas se proteger des débordements de couche
+== 3. Ne pas se protéger des débordements de couche
 
+[%step]
 * Blocage par module
-* et/ou ArchUnit
+* ArchUnit
+
+[NOTE.speaker]
+====
+* Vu la complexité de l'architecture, prevenez les débordements de couche
+* Même si vous êtes un EXPERT, arrivez à un moment vous vous perdrez, surtout avec l'autocomplétion
+* Pour ça deux solutions : dérouler les steps
+** Blocage concret au build
+** Ou des outils de tests d'architecture
+====
 
 == 5. Chaque erreur entraine une charge considérable de correction
 
+[NOTE.speaker]
+====
+* Concevez bien avant de commencer à développer, prenez le temps de challenger.
+* Vu la quantité de couche, chaque erreur d'architecture ou de positionnement peut impacter une quantité considérable de classe et de code.
+* Exemples classiques : Partir sur des Exception au lieu des runtimes, mettre des DTOs et mapper partout et oublier un élément du modèle.
+====
+
 == Fight with framework
+
+[NOTE.speaker]
+====
+* Pour rappel, la clean archi n'est pas une archi dédié au web, c'est une approche du génie logiciel général.
+* Et globalement, nos frameworks web sont spécialisés dans les MVC et dans la gestion d'échanges synchrones en mode client serveur (donc requètes <-> réponses), c'est un cas particulier dans le monde du développement logiciel.
+
+====
 
 == 1. Ne pas utiliser les services ou refaire ce que propose le framework
 
 * Ajout d'un truc de chargement des services : un enfer
-* Les mecanismes d'injection de dépendances
+* Les mécanismes d'injection de dépendances
 * Value Object et optional
+
+[NOTE.speaker]
+====
+* Dans la théorie, les layers interface adapters, application et domaine ne doivent pas être dépendant du framework mais peut exploiter le langage à fond.
+* Ce qui sous-entendu : Pas d'annotations framework dans les classes, et je répère framework, on peut s'appuyer sur le langage.
+* Donc, si on veut bénéficier d'injection de dépendances, etc, il faut le faire sur la couche extérieure (.i.e. framework).
+====
 
 == 2. Tordre le framework
 
-* Ca va avec spring, mais sur d'autre framework, c'est plus compliqué
+[NOTE.speaker]
+====
+* Avec spring, ça va, même si, avec l'application du pattern presenter, on ressort des trucs couches basses du framework, alors qu'on a pas trop l'habitude et qu'on sort des cas d'usage habituelle.
+====
 
 == Les oublis tragiques
 
+[NOTE.speaker]
+====
+* Parfois oublier des trucs, c'est pas bien grave, ou ça peut être fait à posteriori.
+* Dans le cas, de la clean, ces oublis sont exacerbés
+* Deux trois élements important en plus de ce qu'on a dis avant.
+====
+
 == 1. Le temps de réalisation
+
+x 30000
+
+[NOTE.speaker]
+====
+* Que ce soit avec l'approche théorique ou avec l'exemple
+* Que ce soit d'un point de vue réalisation, conception ou tests
+* Il y beaucoup beaucoup beaucoup de code à écrire et de question à se poser
+* Ca va être bien plus long à développer
+* Même si la maintenabilité, à terme, sera meilleure
+* Le cout de mise en place et d'onboarding est très important
+
+Transition : ce qui m'emmène sur le point suivant
+====
 
 == 2. Ne pas documenter
 
 * Vu la complexité et les choix à faire
 * La doc est l'élément clé !
 
+[NOTE.speaker]
+====
+* Si vous arrivez dans un projet en clean archi, même si vous connaissez les patterns, vous allez vous retrouver au milieu de dizaines voir centaines de classes qui intéragissent les unes avec les autres.
+* Le code, même si bien écrit, compréhensible et structurer, ne suffira pas.
+* Documenter les patterns et paradygm principaux, histoire de comprendre la logique sous-jacente
+* FAITES DES SCHEMAS !
+====
+
 == 3. Les compétences de vos équipes
+
+[NOTE.speaker]
+====
+The last but not least.
+
+* Posez-vous la question : "Mon équipe va t'elle saisir, comprendre et surtout être capable d'appliquer correctement cette architecture ?"
+* La quantité de connaissance théorique à avoir est assez importante, et partir avec une équipe pas assez mature, c'est aller dans le mur.
+====
+
+== Bon, on fait quoi mainteant ?
+
+[NOTE.speaker]
+====
+* Malgré tout ça, on peut mettre en place quelques contremesures et ou protection pour éviter le drame.
+
+Transition : allons parler de méthode compensatoire.
+====
