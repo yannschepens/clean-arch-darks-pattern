@@ -1,33 +1,277 @@
 = La théorie
 
-source : https://blog.octo.com/architecture-hexagonale-trois-principes-et-un-exemple-dimplementation
+Source principale : https://blog.octo.com/architecture-hexagonale-trois-principes-et-un-exemple-dimplementation
+
+[NOTE.speaker]
+====
+Dans nos habitudes de travail, on utilise plus facilement un autre pattern d'architecture. Il est assez plébiscité et globalement plus simple à apréhender. Et il est inclus dans la clean archi.
+
+Transition : Il s'agit de ....
+====
 
 == Archi hexagonale
 
-* C'est un classique
+[NOTE.speaker]
+====
+Pensé et exposer en 2005 par Alistair Cockburn.
+
 * Résoud les problèmatiques principales du MVC
 * Suite logique en prenant en compte SOLID
+====
+
+== L'intention originel
+
+__"Allow an application to equally be driven by users, programs, automated test or batch scripts, and to be developed and tested in isolation from its eventual run-time devices and databases."__ Alister Cockburn
+
+[NOTE.speaker]
+====
+"Permettre à une application d’être pilotée aussi bien par des utilisateurs que par des programmes, des tests automatisés ou des scripts batchs, et d’être développée et testée en isolation de ses éventuels systèmes d’exécution et bases de données."
+
+Transition : pour mettre en oeuvre ce principe, l'architecture hexagonale, se modélise de la façon suivante.
+
+NOTE : Rassurez-vous, on ne pas passer autant de temps que sur la clean archi.
+====
 
 == Les principes de base
 
-* Schéma archi hexa
+[plantuml]
+....
+
+
+package businesslogic {
+    interface BusinessUserSideInterface {}
+    class Business {}
+    interface BusinessServerSideInterface {}
+    BusinessUserSideInterface <|-- Business
+    Business -> BusinessServerSideInterface
+}
+package userside {
+    class UserClass {}
+    BusinessUserSideInterface <-up- UserClass : use
+}
+package serverside {
+    class ServerClass {}
+    BusinessServerSideInterface <|- ServerClass: implement
+}
+
+....
+
+[NOTE.speaker]
+====
+Globalement, pas de pattern sous jacents compliqué, on sépare le code en 3 parties et plus en 4. Et on va voir ça a une importance.
+
+Une couche de point d'entrée, une couche métier et une couche pour les communications sortante.
+
+
+Transition : Donc, ces trois couches
+====
 
 == 3 couches
 
+[%step]
 * Business
 * User side (API)
 * Server side (SPI)
 
+[NOTE.speaker]
+====
+Ici, on se retrouve donc une séparation en trois partie. Généralement, on les nomme de la façon suivante .
+
+* Step 1 : Le business ben le business
+* Step 2 : la partie UserSide, qu'on va appelait API : Application Programming Interface
+* Step 3: et enfin la partie server side qu'on appelle souvent : Service Provider Interface
+
+Transition : Regardons un peu chaque couche en reprenant mon exemple
+====
+
 == Couche business
+
+* Les données d’un produit qu’on peut copier dans un autre et qu’on peut persister
+* Via une ligne de commande et un appel REST
+
+[NOTE.speaker]
+====
+On va reprendre mon exemple.
+
+-> Lire le slide
+
+Transition : ça donnerait quoi en hexa ?
+====
+
+[%notitle]
+== Couche business : Exemple
+
+[plantuml]
+....
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+    interface ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    class ConcreteProductDataCopier {}
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ConcreteProductDataCopier ..> Product: handle
+    ConcreteProductDataCopier -left-|> ProductDataCopier
+    ConcreteProductDataCopier -down-> ProductRepository: use to store product
+    Product<. ProductRepository: handle
+}
+....
+
+[NOTE.speaker]
+====
+On a donc notre produit "Product", une classe de service métier "le datacopier" et nos deux interfaces :
+
+* ProductDataCopier : Qui sert de port pour l'usage du business
+* ProductRepository : Qui sert de port pour le stockage
+
+On voit aussi que le copier utilise directement le repository, c'est une classe de service métier.
+
+Transition : très bien, notre metier est prêt, commençons par brancher la partie ServerSide, partie SPI
+====
+
+== SPI
+
+[plantuml]
+....
+package spi {
+    class DBProductRepository{}
+}
+....
+
+[NOTE.speaker]
+====
+Côté SPI, on va pouvoir utiliser directement une implémentation du repo, même si driver par un ORM.
+
+Transition : si on branche ça avec le business, ça donne quoi.
+====
+
+[%notitle]
+== SPI : Exemple
+
+[plantuml]
+....
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+    interface ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    class ConcreteProductDataCopier {}
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ConcreteProductDataCopier ..> Product: handle
+    ConcreteProductDataCopier -left-|> ProductDataCopier
+    ConcreteProductDataCopier -down-> ProductRepository: use to store product
+    Product<. ProductRepository: handle
+}
+package spi {
+    class DBProductRepository{}
+    DBProductRepository -|> ProductRepository
+}
+....
+
+[NOTE.speaker]
+====
+Le branchement est relativement simple, on pose fait implémenter l'interface par la classe. Et au pire, si ce n'est pas simple, on peut poser un adapter, une facade ou autre.
+
+Transition : ça donnerait quelque chose, comme ça
+====
+
+[%notitle]
+== SPI : Exemple with adapter
+
+[plantuml]
+....
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+    interface ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    class ConcreteProductDataCopier {}
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ConcreteProductDataCopier ..> Product: handle
+    ConcreteProductDataCopier -left-|> ProductDataCopier
+    ConcreteProductDataCopier -down-> ProductRepository: use to store product
+    Product<. ProductRepository: handle
+}
+package spi {
+    class DBProductRepositoryFacade{}
+    class ORMProductRepository{}
+    DBProductRepositoryFacade -|> ProductRepository
+    DBProductRepositoryFacade --> ORMProductRepository : use
+}
+....
+
+[NOTE.speaker]
+====
+On rajoute une classe intermédiaire, ça fait du boilerplate et de la copie de fonction mais bon tant pis.
+
+C'est d'ailleurs ce qu'on va souvent retrouver et d'autant plus dans du code défensif mais Nico vous en dira plus.
+
+Transition : Côté SPI et server side, c'est bon. Passons à la couche API
+====
 
 == API
 
-== SPI
+* Deux points d'entrée :
+** HTTP
+** CommandLine
+
+[NOTE.speaker]
+====
+On a donc deux points d'entrée possible vers le business.
+
+Transition : on va donc faire deux API
+====
+
+[%notitle]
+== API : Exemple
+
+
+[plantuml]
+....
+package httpapi {
+    class ProductHttpController {}
+}
+package commandlineapi {
+    class ProductCommandLine {}
+}
+....
+
+
 
 
 == Les patterns de base
 
-* Port adapter => Inversion de dépendance
+* Port adapter
+
+[NOTE.speaker]
+====
+On appelle aussi cette architecture, l'architecture port-adapter. C'est le principe de base des communications entre les couches, c'est un pattern plutôt simple mais avec un sens métaphoriquement interessant.
+
+Le business propose des ports (les interfaces) que les autres couches peuvent, s'il le souhaite, utiliser. Et il peuvent se brancher dessus avec des adapters.
+
+Des classes qui utilisent les ports côté API et des classes qui implémentent les ports (les adaptes) côté SPI.
+====
 
 == Côté SPI
 

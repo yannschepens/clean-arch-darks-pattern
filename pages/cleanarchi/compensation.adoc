@@ -2,7 +2,13 @@
 
 TODO : A integrer avec les bad practices
 
+== Concevoir son API en CQRS
+
 == Garder les élements indispensables
+
+== Ne rajouter pas de couche/pattern non nécessaire
+
+Ex.: DTO+Mapper entre chaque couche
 
 == Se permettre des débordements
 
