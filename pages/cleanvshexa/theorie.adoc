@@ -246,19 +246,75 @@ Transition : on va donc faire deux API
 [%notitle]
 == API : Exemple
 
-
 [plantuml]
 ....
 package httpapi {
     class ProductHttpController {}
 }
 package commandlineapi {
-    class ProductCommandLine {}
+    class ProductCommandLineController {}
 }
 ....
 
+[NOTE.speaker]
+====
+On va donc monter deux controllers qui gèreront les accès via HTTP et les accès par la ligne de commande.
 
+Transition : Et si on branche le tout ensemble
+====
 
+[%notitle]
+== API : Branchement avec le tout
+
+[plantuml]
+....
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+    interface ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    class ConcreteProductDataCopier {}
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ConcreteProductDataCopier ..> Product: handle
+    ConcreteProductDataCopier -left-|> ProductDataCopier
+    ConcreteProductDataCopier -down-> ProductRepository: use to store product
+    Product<. ProductRepository: handle
+}
+package spi {
+    class DBProductRepositoryFacade{}
+    class ORMProductRepository{}
+    DBProductRepositoryFacade -|> ProductRepository
+    DBProductRepositoryFacade --> ORMProductRepository : use
+}
+package httpapi {
+    class ProductHttpController {}
+    ProductHttpController --> ProductDataCopier
+}
+package commandlineapi {
+    class ProductCommandLineController {}
+    ProductCommandLineController --> ProductDataCopier
+}
+....
+
+[NOTE.speaker]
+====
+Plantuml n'aide pas beaucoup, mais vous pouvez visualiser un hexagone ^^.
+
+Globalement, voici à quoi l'architecture ressemblerait.
+
+On a bien nos couches d'API qui attaque l'interface du business et la SPI qui implémente/adapte la partie stockage.
+
+Et c'est tout.
+
+Toute la partie usage du framework est dans la partie SPI et API. Seul le business reste "framework free".
+====
 
 == Les patterns de base
 
@@ -268,24 +324,138 @@ package commandlineapi {
 ====
 On appelle aussi cette architecture, l'architecture port-adapter. C'est le principe de base des communications entre les couches, c'est un pattern plutôt simple mais avec un sens métaphoriquement interessant.
 
-Le business propose des ports (les interfaces) que les autres couches peuvent, s'il le souhaite, utiliser. Et il peuvent se brancher dessus avec des adapters.
+Le business propose des ports (les interfaces) que les autres couches peuvent, s'il le souhaite, utiliser. Et ils peuvent se brancher dessus avec des adapters.
 
 Des classes qui utilisent les ports côté API et des classes qui implémentent les ports (les adaptes) côté SPI.
+
+source : un très bon article sur le pattern : https://medium.com/wearewaes/ports-and-adapters-as-they-should-be-6aa5da8893b
 ====
 
-== Côté SPI
+== SPI / Secondary Drivers
 
-* Logic
-* Pattern repositories
+[cols="2"]
+|===
+a|
+[plantuml]
+....
+package business {
+    interface Port {}
+}
+package spi {
+    class Adapter {}
+    Adapter -l\|> Port
+}
+....
+a|
+[plantuml]
+....
+package business {
+    interface ObjectRepository {}
+}
+package spi {
+    class ConcreteRepository {}
+    ConcreteRepository -l\|> ObjectRepository
+}
+....
+|===
 
-== Côté API
+[NOTE.speaker]
+====
+* Implémentation franche avec une implémentation Logic, Le port est une interface et on l'implémente avec tout l'outillage technique
+* Aussi appelé Secondary Drivers
+* Exemple classique : Pattern repositories
+* Globalement tout ce qui attrait à la communication sortante vers des systèmes externes
 
-* Why ?
-* Pattern services
+Transition : Et l'autre côté maintenant
+====
+
+== API / Primary Drivers
+
+[cols="2"]
+|===
+a|
+[plantuml]
+....
+package business {
+    interface Port {}
+}
+package api {
+    class Adapter {}
+    Adapter -> Port
+}
+....
+a|
+[plantuml]
+....
+package business {
+    interface Service {}
+}
+package api {
+    class HTTPController {}
+    HTTPController -> Service
+}
+....
+|===
+
+
+[NOTE.speaker]
+====
+* Moins naturel, les ports servent d'interface de communication avec le business.
+
+* Usage direct de port.
+* Aussi appelé primary drivers
+
+Transition : une petite vue globale avant de passer à la suite
+====
+
+== Vue globale
+
+[cols="2"]
+|===
+a|
+[plantuml]
+....
+package business {
+    interface SPIPort {}
+    interface APIPort {}
+}
+package api {
+    class Adapter {}
+    Adapter --> APIPort
+}
+package spi {
+    class Adapter {}
+    Adapter -l\|> SPIPort
+}
+....
+a|
+[plantuml]
+....
+package business {
+    interface Service {}
+    interface ObjectRepository {}
+}
+package spi {
+    class ConcreteRepository {}
+    ConcreteRepository -l\|> ObjectRepository
+}
+package api {
+    class HTTPController {}
+    HTTPController --> Service
+}
+....
+|===
+
+[NOTE.speaker]
+====
+Globalement, la logique est là, et l'exemple représente une bonne partie de ce qu'on fait.
+
+Transition : voyons un peu comment faire pour implémenter ça avec springboot.
+====
 
 == Implementation dans springboot
 
-
+TODO : Nico
 
 
 == Les points commun avec la clean archi
