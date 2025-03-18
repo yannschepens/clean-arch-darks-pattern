@@ -457,8 +457,132 @@ Transition : voyons un peu comment faire pour implémenter ça avec springboot.
 
 TODO : Nico
 
-
 == Les points commun avec la clean archi
+
+[cols=2]
+|===
+a|
+[plantuml]
+....
+@startuml
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+
+    class ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ProductDataCopier .> Product: handle
+    Product<.. ProductRepository: handle
+}
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(SourceProduct, TargetProduct)
+    }
+    interface CopyDataFromProductToAnotherUseCaseInputPort {
+        public CopyData...InputPort(CopyPresenter presenter)
+        public invoke(SourceProduct, TargetProduct)
+    }
+    interface CopyDataPresenter {}
+
+    CopyDataFromProductToAnotherUseCaseInputPort <\|-- CopyDataFromProductToAnotherUseCase
+    class ProductProxy {}
+    interface SourceProduct {}
+    interface TargetProduct {}
+    CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
+    CopyDataFromProductToAnotherUseCase --> ProductRepository: use
+    ProductProxy --\|> Product
+    SourceProduct <\|-- ProductProxy
+    TargetProduct <\|-- ProductProxy
+}
+package api {
+    class ProductHTTPController {
+        public void copy(String src, String tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(String src, String tgt)
+    }
+    class JSONPresenter {}
+    class CommandLinePresenter {}
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
+    ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
+    ProductHTTPController --> ProductRepository: use to fetch by String
+    ProductCommandController --> ProductRepository: use to fetch by String
+    JSONPresenter --\|> CopyDataPresenter
+    CommandLinePresenter --\|> CopyDataPresenter
+}
+
+package spi {
+    class ProductDBRepository {}
+    interface DBInteractor {}
+    ProductRepository <\|-- ProductDBRepository
+    ProductDBRepository -> DBInteractor: use
+}
+
+
+package infrastructure-spi {
+    class DBClient {}
+    DBInteractor <\|- DBClient : implement
+}
+
+package infrastructure-api {
+    class HttpRouter {}
+    class CommandLineClient {}
+    HttpRouter --> ProductHTTPController
+    CommandLineClient --> ProductCommandController
+}
+
+@enduml
+....
+a|
+[plantuml]
+....
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+    interface ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    class ConcreteProductDataCopier {}
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ConcreteProductDataCopier ..> Product: handle
+    ConcreteProductDataCopier -left-\|> ProductDataCopier
+    ConcreteProductDataCopier -down-> ProductRepository: use to store product
+    Product<. ProductRepository: handle
+}
+package spi {
+    class DBProductRepositoryFacade{}
+    class ORMProductRepository{}
+    DBProductRepositoryFacade -\|> ProductRepository
+    DBProductRepositoryFacade --> ORMProductRepository : use
+}
+package httpapi {
+    class ProductHttpController {}
+    ProductHttpController --> ProductDataCopier
+}
+package commandlineapi {
+    class ProductCommandLineController {}
+    ProductCommandLineController --> ProductDataCopier
+}
+....
+|===
+
+[NOTE.speaker]
+====
+Bon déjà, on distingue bien les couches entre les deux archi.
 
 * Les flèches vers centre
 * Isolation du business
@@ -467,21 +591,30 @@ TODO : Nico
 * Pas de structure de projet imposé
 * Pas de framework au core
 
+Transition : Et niveau divergence alors ?
+====
+
 == Divergence
 
+[%step]
 * Archi orienté technique et pas fonctionnel
 * Bien plus libre
 
+[NOTE.speaker]
+====
+On voit surtout une approche beaucoup plus technique sur le découpage. La disparation des use cases et du pattern presenter simplifie énormement l'architecture. Mais on perd le fonctionnel.
+
+L'architecture n'est plus opionated !
+
+On est beaucoup libre. Ce sont des patterns de découpage, plus une philosophie d'architecture.
+====
+
 == Conclusion
 
+[NOTE.speaker]
+====
+* C'est quand même vachement plus court que la clean archi.
+* On est pas du tout sur les même paradygm.
+* La clean arch, c'est pas juste une hexa avec des couches en plus.
 * La clean archi = hexa plus complexe et orienté fonctionnel
-
-* Schéma de transition de l'un à l'autre à faire
-
-== Explosion du business en deux (transition vers clean arch)
-
-== Création de la couche d'interface
-
-== Intégration du flow de control
-
-== Have fun !
+====
