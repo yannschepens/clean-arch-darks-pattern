@@ -1,10 +1,10 @@
 [.entrypoint]
 = !
 :source-highlighter: highlightjs
-:revealjs_theme: black
+:revealjs_theme: white
 :revealjs_progress: true
 :revealjs_history: true
-:customcss: ./styles/yannschepens/stylesheets/style.css
+:customcss: ./styles/etech/stylesheets/style.css
 :revealjsdir: ./node_modules/reveal.js
 :revealjs_defaultTiming: 40
 :docinfo: private
@@ -13,12 +13,14 @@
 [cols="1,2",frame=none,grid=none]
 |===
 a|[.yann-intro]
-image::styles/yannschepens/images/yann-square.png[yann]
+image::styles/etech/images/yann-square.png[yann]
 [.yann-name]
 Yann Schepens
 [.yann-role]
 Tech Lead +
 @onepoint
+[.etech-logo]
+image::styles/etech/images/e-tech-loop.svg[etech]
 a|[.yann-intro-title]
 Les effets indésirables de nos Clean Archis
 

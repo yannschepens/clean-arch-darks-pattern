@@ -1,9 +1,21 @@
+:root {
+    --primary: #005F85;
+    --onepoint: #009EDC;
+    --violet: #720085;
+    --black: #0C1113;
+    --white: #ffffff;
+    --text: var(--black);
+    --background: var(--white);
+    --title: var(--violet);
+}
+
 .reveal.slide {
-    background-image: url("../images/onepoint-white.png"), url("../images/skull.png"), url("../images/bisounours.png"), url("../images/nantes-white.png");
-    background-size: 200px, 100px, 100px, auto;
-    background-position:  bottom left, top left, top right, bottom;
-    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
-    color: #EFEFEF;
+    background-image: url("../images/onepoint-black.png"), url("../images/e-tech-full.svg");
+    background-size: 200px, 200px;
+    background-position:  bottom left, bottom center;
+    background-repeat: no-repeat, no-repeat;
+    color: var(--text);
+    background-color: var(--background);
 }
 
 .reveal section img {
@@ -20,7 +32,7 @@
 
 .reveal h2, .reveal h3 {
     text-transform: none;
-    color: #EFEFEF;
+    color: var(--title);
 }
 
 .reveal h3 {
@@ -32,11 +44,11 @@ code {
 }
 
 .reveal .controls {
-    color: #EFEFEF;
+    color: var(--text);
 }
 
 .reveal .progress {
-    color: #EFEFEF;
+    color: var(--text);
 }
 
 /* First page design */
