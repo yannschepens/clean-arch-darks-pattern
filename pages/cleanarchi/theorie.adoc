@@ -1128,62 +1128,9 @@ Pour rappel, son role est d'orchestrer les différents objects pour résoudre le
 
 On peut très bien avoir des use cases qui font appel à plusieurs classes métier, envoyer des notifications, etc.
 
-Transition : On va prendre rapidement un autre exemple.
+Transition : Passons à la couche suivante
 ====
 
-== Exemple tiré du livre
-
-[plantuml]
-....
-class Loan {
-    principle
-    rate
-    period
-    makePayment()
-    applyInterest()
-    chargeLateFee()
-}
-....
-
-[NOTE.speaker]
-====
-En réalité tiré d'un site qui cite le livre
-
-Traduction à peu de chose près
-
-Entities
-Les entités sont un ensemble de règles metier critique pour l'application. En POO, les entités vont contenir les méthodes métier dans les class. Même s'il n'y a pas d'application, ces règles existent.
-
-Par exemple : un prêt avec un taux de 10%. Qu'il soit calculer sur papier ou sur une appli, c'est pareil.
-
-https://pusher.com/tutorials/clean-architecture-introduction/#use-cases
-
-Transition : Et concernant le use case
-====
-
-== Exemple tiré du livre
-
-[source, shellscript]
-....
-Gather Info for New Loan
-
-    Input:  Name, Address, Birthdate, etc.
-    Output: Same info + credit score
-
-    Rules:
-      1. Validate name
-      2. Validate address, etc.
-      3. Get credit score
-      4. If credit score < 500 activate Denial
-      5. Else create Customer (entity) and activate Loan Estimation
-....
-
-[NOTE.speaker]
-====
-Les uses case sont les règles métier POUR une application SPECIFIQUE, elle nous disent comment orchestrer le système et determiner le comportement de l'application.
-
-Transition : En esperant que ce soit plus clair, reprenons le cours de nos couches
-====
 
 == Interface adapters
 
@@ -1230,14 +1177,12 @@ Transition : et pour l'exemple, on le concevoir deux façons différentes, en on
 
 package interfaceadapters {
     class ProductHTTPController {
-        public void copy(ProductIdentifier src, ProductIdentifier tgt)
+        public void copy(String src, String tgt)
     }
 
     class ProductCommandController {
-        public void copy(ProductIdentifier src, ProductIdentifier tgt)
+        public void copy(String src, String tgt)
     }
-
-    class ProductIdentifier {}
 
     class ProductDBRepository {}
 }
@@ -1248,8 +1193,11 @@ package interfaceadapters {
 [NOTE.speaker]
 ====
 Un controller pour accueillir les requètes.
+
 Une commande pour les lignes de commandes.
+
 Un repo pour le stockage.
+
 Tout dans la même couche.
 
 Le nommage des paramètres est naze mais sinon le schéma est illisible.
@@ -1266,15 +1214,12 @@ Transition : Et regardons côté Hexa
 
 package api {
     class ProductHTTPController {
-        public void copy(ProductIdentifier src, ProductIdentifier tgt)
+        public void copy(String src, String tgt)
     }
 
     class ProductCommandController {
-        public void copy(ProductIdentifier src, ProductIdentifier tgt)
+        public void copy(String src, String tgt)
     }
-
-
-    class ProductIdentifier {}
 }
 
 package spi {
@@ -1291,9 +1236,11 @@ package spi {
 ====
 On sépare la partie input et output.
 
-Pour la suite, on va garder l'approche hexa pour faire plaisir à Nicolas Giraud et on va utiliser des strings comme identifier de produit. Mais on exclu pas l'usage de value object, avec de l'autoconversion ou de l'héritage.
+Et on rajoute un product Identifier comme valueobject. Ca nous évitera de manipuler des types primaires pour assurer l'openclosed principle.
 
-Transition : Pour la suite, on va juste virer l'identifier
+Pour la suite, on va garder l'approche hexa pour faire plaisir à Nicolas Giraud et on va utiliser des strings comme identifier de produit.
+
+Transition : Voyons ce que ça donne
 ====
 
 [%notitle]
@@ -1305,12 +1252,17 @@ Transition : Pour la suite, on va juste virer l'identifier
 
 package api {
     class ProductHTTPController {
-        public void copy(String src, String tgt)
+        public void copy(ProductIdentifier src, ProductIdentifier tgt)
     }
 
     class ProductCommandController {
-        public void copy(String src, String tgt)
+        public void copy(ProductIdentifier src, ProductIdentifier tgt)
     }
+
+
+    class ProductIdentifier {}
+    ProductHTTPController .> ProductIdentifier: use
+    ProductCommandController .> ProductIdentifier: use
 }
 
 package spi {
@@ -1366,12 +1318,17 @@ package application {
 }
 package api {
     class ProductHTTPController {
-        public void copy(String src, String tgt)
+        public void copy(ProductIdentifier src, ProductIdentifier tgt)
     }
 
     class ProductCommandController {
-        public void copy(String src, String tgt)
+        public void copy(ProductIdentifier src, ProductIdentifier tgt)
     }
+
+
+    class ProductIdentifier {}
+    ProductHTTPController .> ProductIdentifier: use
+    ProductCommandController .> ProductIdentifier: use
     ProductHTTPController --> CopyDataFromProductToAnotherUseCase
     ProductCommandController --> CopyDataFromProductToAnotherUseCase
 }
@@ -1404,17 +1361,24 @@ package application {
     class CopyDataFromProductToAnotherUseCase {
         public invoke(SourceProduct, TargetProduct)
     }
+    interface SourceProduct {}
+    interface TargetProduct {}
 }
 package api {
     class ProductHTTPController {
-        public void copy(String src, String tgt)
+        public void copy(ProductIdentifier src, ProductIdentifier tgt)
     }
 
     class ProductCommandController {
-        public void copy(String src, String tgt)
+        public void copy(ProductIdentifier src, ProductIdentifier tgt)
     }
+
+
+    class ProductIdentifier {}
     ProductHTTPController --> CopyDataFromProductToAnotherUseCase
     ProductCommandController --> CopyDataFromProductToAnotherUseCase
+    ProductHTTPController .> ProductIdentifier: use
+    ProductCommandController .> ProductIdentifier: use
 
 }
 package business {
@@ -1429,7 +1393,7 @@ CopyDataFromProductToAnotherUseCase --> ProductRepository: use
 ====
 * Une question reste ouverte ici
 ** On a une incompabitilité de signature et de logique.
-** Le controller a des string et le use case attend des objects
+** Le controller a des value objects et le use case attend des objects
 
 Transition : On fait quoi ?
 ====
@@ -1443,15 +1407,22 @@ package application {
     class CopyDataFromProductToAnotherUseCase {
         public invoke(SourceProduct, TargetProduct)
     }
+    interface SourceProduct {}
+    interface TargetProduct {}
 }
 package api {
     class ProductHTTPController {
-        public void copy(String src, String tgt)
+        public void copy(ProductIdentifier src, ProductIdentifier tgt)
     }
 
     class ProductCommandController {
-        public void copy(String src, String tgt)
+        public void copy(ProductIdentifier src, ProductIdentifier tgt)
     }
+
+
+    class ProductIdentifier {}
+    ProductHTTPController .> ProductIdentifier: use
+    ProductCommandController .> ProductIdentifier: use
     ProductHTTPController --> CopyDataFromProductToAnotherUseCase
     ProductCommandController --> CopyDataFromProductToAnotherUseCase
 
@@ -1469,9 +1440,9 @@ ProductCommandController --> ProductRepository: use to fetch by String
 
 [NOTE.speaker]
 ====
-Soit on laisse les controllers attaquer les repos pour récuperer des objects. D'un point de vue pattern, on a complètement le droit, les dépendances vont vers le bas, en tout cas en Onion.  Mais pas en hexa (TODO : à confirmer).
+On pourrait laisser les controllers attaquer les repos pour récuperer des objects. Mais les règles de robustesse BCE nous interdit de traverser des couches, donc non.
 
-Transition : Soit on peut avoir une approche
+Transition : Mais on peut avoir une approche en modifiant le use case
 ====
 
 [%notitle]
@@ -1480,20 +1451,32 @@ Transition : Soit on peut avoir une approche
 [plantuml]
 ....
 package application {
+
     class CopyDataFromProductToAnotherUseCase {
-        public invoke(String, String)
+        public invoke(SourceProductId, TargetProductId)
     }
+    interface SourceProduct {}
+    interface TargetProduct {}
+    class SourceProductId {}
+    class TargetProductId {}
+    SourceProduct -u-> SourceProductId
+    TargetProduct -u-> TargetProductId
 }
 package api {
     class ProductHTTPController {
-        public void copy(String src, String tgt)
+        public void copy(SourceProductId src, TargetProductId tgt)
     }
 
     class ProductCommandController {
-        public void copy(String src, String tgt)
+        public void copy(SourceProductId src, TargetProductId tgt)
     }
+
     ProductHTTPController --> CopyDataFromProductToAnotherUseCase
     ProductCommandController --> CopyDataFromProductToAnotherUseCase
+    ProductHTTPController .> TargetProductId: use
+    ProductCommandController .> TargetProductId: use
+    ProductHTTPController .> SourceProductId: use
+    ProductCommandController .> SourceProductId: use
 
 }
 package business {
@@ -1509,9 +1492,9 @@ CopyDataFromProductToAnotherUseCase --> ProductRepository: use to fetch by Strin
 [NOTE.speaker]
 ====
 * On modifie le use case pour qu'il accepte des identifiants.
-* Moins de traverse de class, mais ça veut dire qu'on perd la notion d'object. C'est moche ....
-* On pourrait encore rajouter une couche avec du mapping et un ACL, mais c'est bien assez compliquer comme çà.
-* On va rester sur la première approche.
+* Ca nous fait déplacer la notion d'identifiant produit dans la partie application, mais d'un point de vue couche d'abstraction, c'est pas déconnant.
+* Par contre, on doit conserver l'aspect role, donc deux nouveaux value object.
+* C'est très tiré par les cheveux je vous l'accorde
 
 Transition : et donc, ça donne quoi tout ça ?
 ====
@@ -1539,12 +1522,15 @@ package business {
     Product<.. ProductRepository: handle
 }
 package application {
-    class CopyDataFromProductToAnotherUseCase {
-        public invoke(SourceProduct, TargetProduct)
+   class CopyDataFromProductToAnotherUseCase {
+        public invoke(SourceProductId, TargetProductId)
     }
-    class ProductProxy {}
     interface SourceProduct {}
     interface TargetProduct {}
+    class SourceProductId {}
+    class TargetProductId {}
+    SourceProduct -u-> SourceProductId
+    TargetProduct -u-> TargetProductId
     CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
     CopyDataFromProductToAnotherUseCase --> ProductRepository: use
     ProductProxy --|> Product
@@ -1553,16 +1539,15 @@ package application {
 }
 package api {
     class ProductHTTPController {
-        public void copy(String src, String tgt)
+        public void copy(SourceProductId src, TargetProductId tgt)
     }
 
     class ProductCommandController {
-        public void copy(String src, String tgt)
+        public void copy(SourceProductId src, TargetProductId tgt)
     }
     ProductHTTPController --> CopyDataFromProductToAnotherUseCase
     ProductCommandController --> CopyDataFromProductToAnotherUseCase
-    ProductHTTPController --> ProductRepository: use to fetch by String
-    ProductCommandController --> ProductRepository: use to fetch by String
+
 }
 
 package spi {
@@ -1656,11 +1641,11 @@ Transition : Vu qu'on a une approche hexa, on va le brancher en deux fois côté
 
 package api {
     class ProductHTTPController {
-        public void copy(String src, String tgt)
+        public void copy(SourceProductId src, TargetProductId tgt)
     }
 
     class ProductCommandController {
-        public void copy(String src, String tgt)
+        public void copy(SourceProductId src, TargetProductId tgt)
     }
 }
 
@@ -1771,11 +1756,15 @@ package business {
 }
 package application {
     class CopyDataFromProductToAnotherUseCase {
-        public invoke(SourceProduct, TargetProduct)
+        public invoke(SourceProductId, TargetProductId)
     }
     class ProductProxy {}
     interface SourceProduct {}
     interface TargetProduct {}
+    class SourceProductId {}
+    class TargetProductId {}
+    SourceProduct -u-> SourceProductId
+    TargetProduct -u-> TargetProductId
     CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
     CopyDataFromProductToAnotherUseCase --> ProductRepository: use
     ProductProxy --|> Product
@@ -1784,16 +1773,15 @@ package application {
 }
 package api {
     class ProductHTTPController {
-        public void copy(String src, String tgt)
+        public void copy(SourceProductId src, TargetProductId tgt)
     }
 
     class ProductCommandController {
-        public void copy(String src, String tgt)
+        public void copy(SourceProductId src, TargetProductId tgt)
     }
     ProductHTTPController --> CopyDataFromProductToAnotherUseCase
     ProductCommandController --> CopyDataFromProductToAnotherUseCase
-    ProductHTTPController --> ProductRepository: use to fetch by String
-    ProductCommandController --> ProductRepository: use to fetch by String
+
 }
 
 package spi {
@@ -2160,7 +2148,7 @@ package business {
 }
 package application {
     class CopyDataFromProductToAnotherUseCase {
-        public invoke(SourceProduct, TargetProduct)
+        public invoke(SourceProductId, TargetProductId)
     }
     interface CopyDataFromProductToAnotherUseCaseInputPort {
         public CopyData...InputPort(CopyPresenter presenter)
@@ -2169,9 +2157,15 @@ package application {
     interface CopyDataPresenter {}
 
     CopyDataFromProductToAnotherUseCaseInputPort <|-- CopyDataFromProductToAnotherUseCase
+
+
     class ProductProxy {}
     interface SourceProduct {}
     interface TargetProduct {}
+    class SourceProductId {}
+    class TargetProductId {}
+    SourceProduct -u-> SourceProductId
+    TargetProduct -u-> TargetProductId
     CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
     CopyDataFromProductToAnotherUseCase --> ProductRepository: use
     ProductProxy --|> Product
@@ -2180,18 +2174,16 @@ package application {
 }
 package api {
     class ProductHTTPController {
-        public void copy(String src, String tgt)
+        public void copy(SourceProductId src, TargetProductId tgt)
     }
 
     class ProductCommandController {
-        public void copy(String src, String tgt)
+        public void copy(SourceProductId src, TargetProductId tgt)
     }
     class JSONPresenter {}
     class CommandLinePresenter {}
     ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
     ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
-    ProductHTTPController --> ProductRepository: use to fetch by String
-    ProductCommandController --> ProductRepository: use to fetch by String
     JSONPresenter --|> CopyDataPresenter
     CommandLinePresenter --|> CopyDataPresenter
 }
