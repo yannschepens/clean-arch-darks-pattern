@@ -819,11 +819,52 @@ La structure et le découpage des différentes couches de la clean archi découl
 * Transition : on a presque fini de revoir les pattern principaux, on y est presque, mais d'abord un petit pas de côté.
 ====
 
-== DDD : Petit pas de côté TODO Thomas
+== DDD : Petit pas de côté
+
+* Patterns Stratégiques
+* Patterns Tactiques
 
 [NOTE.speaker]
 ====
 L'implication de DDD est sur l'approche théorique pas pratique.
+
+* Patterns Stratégiques
+** Analyse et structuration de l'espace du problème
+***
+* Patterns Tactiques
+** Analyse et structuration de l'espace de la solution
+*** Solutions techniques (Entity, Agregates, Value Object, ...)
+
+https://digital-portfolio.opengroup.org/oaa-standard/latest/part2-building-blocks/DDD-strategic-patterns.html
+https://vaadin.com/blog/ddd-part-2-tactical-domain-driven-design
+https://redis.io/glossary/domain-driven-design-ddd/
+====
+
+== DDD : Petit pas de côté
+
+* Patterns Stratégiques
+** Les Usages (par les utilisateur, client, employés...)
+** Les Termes et leur sens (Language Domaine)
+** Les Exigences et Contraintes
+** Les Personnes qui exploitent le métier
+
+Découpage en Domaines et Sous Domaines
+
+[NOTE.speaker]
+====
+Les patterns stratégiques du DDD sont complétement applicables à la clean archi
+====
+
+== DDD : Petit pas de côté
+
+* Patterns Tactiques
+** Modelisation du domaine et Ubiquitous Language: La colonne vertébrale
+** Bounded Context: limite le cadre d'application d'un modèle domaine
+** Context Map: décrit le flux de modèles entres contextes. Vue d'ensemble du système
+
+[NOTE.speaker]
+====
+
 ====
 
 == Retour sur la clean archi
