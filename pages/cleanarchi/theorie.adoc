@@ -2152,7 +2152,7 @@ package application {
     }
     interface CopyDataFromProductToAnotherUseCaseInputPort {
         public CopyData...InputPort(CopyPresenter presenter)
-        public invoke(SourceProduct, TargetProduct)
+        public invoke(SourceProductId, SourceProductId)
     }
     interface CopyDataPresenter {}
 
