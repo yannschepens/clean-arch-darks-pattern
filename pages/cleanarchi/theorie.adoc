@@ -12,9 +12,15 @@ image::clean-archi.png[]
 Le schéma le plus connu. On va le reprendre en détails.
 
 Mais avant, il faut comprendre quelques patterns d'archi important sur lequels sont basé la clean archi.
+
+Note importante : on va parler principalement de théorie, mais pour des questions pratiques et de compréhension, on va utiliser des exemples.
+
+Dans ces exemples, on va utiliser la notion de package, c'est surtout pour s'y retrouver un minimum et organisé. On parle de package au sens UML, c'est tout. Pas de question de langage, etc. N'y voyais pas une proposition d'implémentation.
+
+Ceci dit, continuons.
 ====
 
-== Les patterns généraux
+== Les patterns à la base de la clean archi
 
 [%step]
 * Hexagonal architecture / Onion architecture
@@ -24,7 +30,7 @@ Mais avant, il faut comprendre quelques patterns d'archi important sur lequels s
 
 [NOTE.speaker]
 ====
-Au nombre de 4, les inspirations principales pour le développement, la création et compréhension de la clean archi
+Au nombre de 4, ce sont les inspirations principales pour le développement, la création et compréhension de la clean archi. C'est un peu la base de la clean archi.
 
 * Hexagonal architecture / Onion architecture
 * Screaming architecture
@@ -47,6 +53,9 @@ TODO : Schema Hexa/Onion
 On se penchera plus tard précisement sur l'architecture hexagonale.
 
 Mais globalement, on remet le code métier au centre.
+
+C'est une pratique principalement issue du DDD mais on en reparlera plus tard.
+
 On s'appuie sur l'inversion de dépendance pour casser les liaisons fortes avec les couches techniques
 
 Transition : Par contre, on va en profiter pour revoir l'architecture en onions, et pour ça, on va partir d'un modèle MVC
@@ -142,7 +151,7 @@ package BusinessLayer {
 package DataAccess {}
 
 Entrypoints -> BusinessLayer
-DataAccess -|> DataAccessInterface
+DataAccess .|> DataAccessInterface
 
 @enduml
 ....
@@ -184,14 +193,14 @@ package DataAccess {
     }
 }
 
-Repository --|> DataAccessInterface
-View --|> ViewInterface
+Repository ..|> DataAccessInterface
+View ..|> ViewInterface
 
 FrontController --> Controller: "Use to respond user request"
 Controller -> Service: "Use to manipulate model"
 Service ..> Model: "Manipulate model"
-Service -> DataAccessInterface: "Use to store data"
-Controller -> ViewInterface: "Use to present"
+Service .> DataAccessInterface: "Use to store data"
+Controller .> ViewInterface: "Use to present"
 
 @enduml
 ....
@@ -240,12 +249,12 @@ Transition : l'aspect screaming peut s'appliquer dans au moins 2 aspects du code
 package BasicNaming {
     interface ProductUseCaseInputPort
     class ProductUseCaseInputPortImpl
-    ProductUseCaseInputPortImpl -up-|> ProductUseCaseInputPort
+    ProductUseCaseInputPortImpl .up.|> ProductUseCaseInputPort
 }
 package ScreamingNaming {
     interface ProductPresenter
     class ProductJsonPresenter
-    ProductJsonPresenter -up-|> ProductPresenter
+    ProductJsonPresenter .up.|> ProductPresenter
 }
 
 @enduml
@@ -332,6 +341,7 @@ Transition : Donc un des aspects les plus important dans ce paradygm ce sont les
 * On va réflechir notre nommage en fonction du role d'un élément dans une action précise
 * Qui intéragisse les uns avec les autres
 * De ma compréhension, c'est surtout une logique de nommage
+* Mais aussi le fait que nos models redeviennent intelligent, on sort des habitudes d'utiliser des entités/modeles anémique.
 * On peut pousser la logique jusqu'à la ségrégation d'interface de SOLID et les principes de séparation of concern
 
 * Source : https://en.wikipedia.org/wiki/Role-oriented_programming
@@ -445,6 +455,8 @@ Transition : DCI comprend 3 concepts, Data, Context et Interaction, commençons 
 
 * La partie data :c'est globalement le métier pur avec sa modélisation (au sens conceptuelle) de la réalité. Avec ses entités et ses algorithmes métiers.
 
+* Point important, quand on parle de modèle ici, on parle de métier, on ne parle pas de modélisation du stockage.
+
 * On en reparlera un peu plus tard
 
 Transition : On va plutôt se concentrer sur les deux autres éléments, dont le Contexte
@@ -508,8 +520,8 @@ class Product {}
 interface SourceProduct {}
 interface TargetProduct {}
 
-Product --|> SourceProduct
-Product --|> TargetProduct
+Product ..|> SourceProduct
+Product ..|> TargetProduct
 
 ProductCopier ..> SourceProduct: Product with role : source
 ProductCopier ..> TargetProduct: Product with role : target
@@ -546,8 +558,8 @@ package Model {
 }
 
 
-Product --|> SourceProduct
-Product --|> TargetProduct
+Product ..|> SourceProduct
+Product ..|> TargetProduct
 
 ProductCopier ..> SourceProduct: Product with role : source
 ProductCopier ..> TargetProduct: Product with role : target
@@ -587,8 +599,8 @@ package Model {
 ProductProxy -> Product
 ProductProxy -|> Product
 
-ProductProxy --|> SourceProduct
-ProductProxy --|> TargetProduct
+ProductProxy ..|> SourceProduct
+ProductProxy ..|> TargetProduct
 
 ProductCopier ..> SourceProduct: Product with role : source
 ProductCopier ..> TargetProduct: Product with role : target
@@ -668,7 +680,7 @@ Lire les slides
 Transition : Normalement, c'est plus clair maintenant, passons au suivant. Le pattern suivent m'a personnellement (Yann), m'a déclenché une épiphanie sur la compréhension de la clean archi.
 ====
 
-== BCE (Boundary, Control, Entity)
+== BCE
 
 [%step]
 * "Structuration des classes selon leur responsabilité leur rôle dans la réalisation de cas d'utilisation"
@@ -692,7 +704,7 @@ Transition : Dans la définition, on parle de role regardons les
 
 [NOTE.speaker]
 ====
-* Définition et explication wikipedia : qui est très bien donc on va la lire tel quel
+* Définition et explication wikipedia : qu'on ne va pas lire, chaque phrase est trop complexe à comprendre tel quel
 
 "
 Dans un premier temps, les classes ECB sont identifiées lors de l'analyse des cas d'utilisation :
@@ -1076,8 +1088,8 @@ package application {
     CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
     CopyDataFromProductToAnotherUseCase --> ProductRepository: use
     ProductProxy --|> Product
-    SourceProduct <|-- ProductProxy
-    TargetProduct <|-- ProductProxy
+    SourceProduct <|.. ProductProxy
+    TargetProduct <|.. ProductProxy
 }
 ....
 
@@ -1354,8 +1366,8 @@ package application {
     CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
     CopyDataFromProductToAnotherUseCase --> ProductRepository: use
     ProductProxy --|> Product
-    SourceProduct <|-- ProductProxy
-    TargetProduct <|-- ProductProxy
+    SourceProduct <|.. ProductProxy
+    TargetProduct <|.. ProductProxy
 }
 package api {
     class ProductHTTPController {
@@ -1575,8 +1587,8 @@ package application {
     CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
     CopyDataFromProductToAnotherUseCase --> ProductRepository: use
     ProductProxy --|> Product
-    SourceProduct <|-- ProductProxy
-    TargetProduct <|-- ProductProxy
+    SourceProduct <|.. ProductProxy
+    TargetProduct <|.. ProductProxy
 }
 package api {
     class ProductHTTPController {
@@ -1758,7 +1770,7 @@ package spi {
 package infrastructure {
     class DBClient {}
 
-    DBInteractor <|-- DBClient : implement
+    DBInteractor <|.. DBClient : implement
 }
 
 @enduml
@@ -1809,8 +1821,8 @@ package application {
     CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
     CopyDataFromProductToAnotherUseCase --> ProductRepository: use
     ProductProxy --|> Product
-    SourceProduct <|-- ProductProxy
-    TargetProduct <|-- ProductProxy
+    SourceProduct <|.. ProductProxy
+    TargetProduct <|.. ProductProxy
 }
 package api {
     class ProductHTTPController {
@@ -1828,14 +1840,14 @@ package api {
 package spi {
     class ProductDBRepository {}
     interface DBInteractor {}
-    ProductRepository <|-- ProductDBRepository
+    ProductRepository <|.. ProductDBRepository
     ProductDBRepository -> DBInteractor: use
 }
 
 
 package infrastructure-spi {
     class DBClient {}
-    DBInteractor <|- DBClient : implement
+    DBInteractor <|. DBClient : implement
 }
 
 package infrastructure-api {
@@ -1919,7 +1931,7 @@ package after {
         class CopyDataFromProductToAnotherUseCase {}
         interface CopyDataFromProductToAnotherUseCaseInputPort {}
 
-        CopyDataFromProductToAnotherUseCaseInputPort <|-- CopyDataFromProductToAnotherUseCase
+        CopyDataFromProductToAnotherUseCaseInputPort <|.. CopyDataFromProductToAnotherUseCase
     }
 
     package api {
@@ -1960,7 +1972,7 @@ Transition : partie suivante : l'interactor
             public CopyData...InputPort(CopyPresenter presenter)
         }
 
-        CopyDataFromProductToAnotherUseCaseInputPort <|-- CopyDataFromProductToAnotherUseCase
+        CopyDataFromProductToAnotherUseCaseInputPort <|.. CopyDataFromProductToAnotherUseCase
     }
 @enduml
 ....
@@ -2038,10 +2050,10 @@ class JSONPresenter {}
 class HTMLPresenter {}
 class InMessageQueuePresenter {}
 
-DataPresenter <|-- JSONPresenter
-DataPresenter <|-- HTMLPresenter
-DataPresenter <|-- InBrokerPresenter
-DataPresenter <|-- InMessageQueuePresenter
+DataPresenter <|.. JSONPresenter
+DataPresenter <|.. HTMLPresenter
+DataPresenter <|.. InBrokerPresenter
+DataPresenter <|.. InMessageQueuePresenter
 ....
 
 [NOTE.speaker]
@@ -2065,9 +2077,9 @@ class JSONFullDataPresenter {}
 class JSONLightDataPresenter {}
 class JSONOnlyIdsDataPresenter {}
 
-DataPresenter <|-- JSONFullDataPresenter
-DataPresenter <|-- JSONLightDataPresenter
-DataPresenter <|-- JSONOnlyIdsDataPresenter
+DataPresenter <|.. JSONFullDataPresenter
+DataPresenter <|.. JSONLightDataPresenter
+DataPresenter <|.. JSONOnlyIdsDataPresenter
 ....
 
 [NOTE.speaker]
@@ -2105,7 +2117,7 @@ package application {
         public void presentCopy()
     }
     CopyDataFromProductToAnotherUseCase -> CopyDataPresenter
-    CopyDataFromProductToAnotherUseCaseInputPort <|-- CopyDataFromProductToAnotherUseCase
+    CopyDataFromProductToAnotherUseCaseInputPort <|.. CopyDataFromProductToAnotherUseCase
 }
 
 package api {
@@ -2139,7 +2151,7 @@ package application {
         public void presentCopy()
     }
     CopyDataFromProductToAnotherUseCase -> CopyDataPresenter
-    CopyDataFromProductToAnotherUseCaseInputPort <|-- CopyDataFromProductToAnotherUseCase
+    CopyDataFromProductToAnotherUseCaseInputPort <|.. CopyDataFromProductToAnotherUseCase
 }
 
 package api {
@@ -2197,7 +2209,7 @@ package application {
     }
     interface CopyDataPresenter {}
 
-    CopyDataFromProductToAnotherUseCaseInputPort <|-- CopyDataFromProductToAnotherUseCase
+    CopyDataFromProductToAnotherUseCaseInputPort <|.. CopyDataFromProductToAnotherUseCase
 
 
     class ProductProxy {}
@@ -2210,8 +2222,8 @@ package application {
     CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
     CopyDataFromProductToAnotherUseCase --> ProductRepository: use
     ProductProxy --|> Product
-    SourceProduct <|-- ProductProxy
-    TargetProduct <|-- ProductProxy
+    SourceProduct <|.. ProductProxy
+    TargetProduct <|.. ProductProxy
 }
 package api {
     class ProductHTTPController {
@@ -2232,14 +2244,14 @@ package api {
 package spi {
     class ProductDBRepository {}
     interface DBInteractor {}
-    ProductRepository <|-- ProductDBRepository
+    ProductRepository <|.. ProductDBRepository
     ProductDBRepository -> DBInteractor: use
 }
 
 
 package infrastructure-spi {
     class DBClient {}
-    DBInteractor <|- DBClient : implement
+    DBInteractor <|. DBClient : implement
 }
 
 package infrastructure-api {

@@ -1,27 +1,18 @@
-on écrit Robert Martin (t on dit oncle bob)
-patterns généraux : qui ont inspiré, ou qui sont à la base de  ?
 Tu dit qu'on fait de la théorie pur, et après en MVC tu avance qu'on part d'un cas conret
-Pourquoi on remet le BS au centre : Référence aux pratiques lié au DDD ? juste le citer pê ?
-Numéro de slide (au moins pour les répétitions)
+
 onion, j'ai un dout sur le lien controller-business
 InputPortImple -> InputAdapter ?
-Tu dis qu'on parle pas de code, de  fmk, de pkg -> tu parle de package au sens uml -> ca va faire tiquer
 Role -> le lien avec Solid t surtt son S arrive un poil tard !
 
 DCI, ca va trop vite !!!
-l'orientation Role va vers  des models intelligent, et donc à l'encontre des modele animique qu'on retrouve souvent.
-Modèle de données -> attntion c'est pas le modèle de votre DB !!!!
 ajouter pê les methode read, create sur le ProductCopier
 
-BCE, Définition trop longue
 Utilisation du creaming naming ?
 
 Revue de compréhension
 Screaming -> organisation, et pas forcément de l'architecture !
 Refaire les schémas de la clean Achitecure
 
-implem
-attention étend, pas implem
 lient entre use cas et repo ?
 Validation dans les usecase ?
 Quel livre ?

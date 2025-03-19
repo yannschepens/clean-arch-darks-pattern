@@ -10,10 +10,10 @@
 
 == Historique rapide
 
-* Uncle Bob
+* Robert Martin
 * Bouquin
 
-== Code pur théorique VS code défensive
+== Code pur théorique VS code defensive
 
 * Deux aspects à bien différencier
 ** La théorie pur

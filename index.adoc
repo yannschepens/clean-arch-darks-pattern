@@ -8,6 +8,7 @@
 :revealjsdir: ./node_modules/reveal.js
 :revealjs_defaultTiming: 40
 :docinfo: private
+:revealjs_slideNumber: true
 
 [.intro-block]
 [cols="1,2",frame=none,grid=none]
