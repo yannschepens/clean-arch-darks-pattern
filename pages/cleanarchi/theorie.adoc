@@ -1927,7 +1927,9 @@ Controller -> Annotation
 
 Les annotations sont gérés par le framework, donc la couche interface adapters utilisent des éléments du framework .... S'pa bon.
 
-Il faut mieux utiliser les fichiers de configuration ou de la configuration de l'exterieur.
+Donc en théorie, il faut utiliser les fichiers de configuration ou de la configuration de l'exterieur.
+
+Ou utiliser les annotations du langage.
 
 Transition : maintenant on a fini avec la couche framework
 ====
