@@ -338,6 +338,7 @@ Transition : Donc un des aspects les plus important dans ce paradygm ce sont les
 
 [NOTE.speaker]
 ====
+* On retrouve ici un aspect de SOLID : le côté single responsabilité. Cette object n'a qu'un et seul role/raison de changer. Et, ici, on applique cette règle dans un contexte.
 * On va réflechir notre nommage en fonction du role d'un élément dans une action précise
 * Qui intéragisse les uns avec les autres
 * De ma compréhension, c'est surtout une logique de nommage
@@ -358,9 +359,13 @@ Transition : Voyons comment appliquer cette approche sur un exemple
 
 interface ProductRepository {
     public void modifyProduct(Product product)
+    public Product getProduct(ProductIdentifier productId)
+    public void createProduct(Product product)
 }
 
 class Product {}
+class ProductIdentifier {}
+Product -> ProductIdentifier
 
 ProductRepository ..> Product: manipulate
 
@@ -371,10 +376,11 @@ ProductRepository ..> Product: manipulate
 ====
 * Exemple avec un côté repository
 ** Un object domaine et le repo qui va avec pour la persistence
+** On peut créer, modifier et récupérer un produit
 
 * Généralement, on modélise, nomme de cette façon.
 
-Transition : Essyons d'apporter la notion de role là dedans.
+Transition : Essayons d'apporter la notion de role là dedans.
 ====
 
 [%notitle]
@@ -386,22 +392,34 @@ Transition : Essyons d'apporter la notion de role là dedans.
 
 interface ProductRepository {
     public void modifyProduct(ProductToModify product)
+    public Product getProduct(ProductIdentifier productId)
+    public void createProduct(NewProductToCreate product)
 }
 
+class Product {}
 class ProductToModify {}
+class NewProductToCreate {}
+class ProductIdentifier {}
+Product -> ProductIdentifier
 
 ProductRepository ..> ProductToModify: manipulate
+ProductRepository ..> NewProductToCreate: manipulate
+ProductRepository ..> Product: manipulate
 
 @enduml
 ....
 
 [NOTE.speaker]
 ====
-* On va donner un role à notre produit, un sens dans le contexte de la persistence
+* On va donner des role à notre produit, un "sens" dans le contexte de la persistence
 * Approche role based : On spécifie le role du produit dans ce contexte
 * Ce n'est plus juste un produit, c'est un produit qui doit/peut être modifier, son rôle c'est d'être modifier dans ce contexte.
+* Ou un produit qui peut être créer
+* Quid du lien entre les objects, héritage/interface
+** Là, ça ressemble vachement à des DTOs
+* Quid du type de retour sur le Get.
 
-Transition : on peut même aller un peu loin en poussant le pattern
+Transition : on peut même aller un peu loin en poussant le pattern, rendre ça plus clair
 ====
 
 [%notitle]
@@ -413,21 +431,31 @@ Transition : on peut même aller un peu loin en poussant le pattern
 
 interface ProductRepository {
     public void modifyProduct(UpdatableProduct product)
+    public Product getProduct(ProductIdentifier productId)
+    public void createProduct(CreatableProduct product)
+
 }
 
 
 interface UpdatableProduct {}
+interface CreatableProduct {}
 class Product {}
+class ProductIdentifier {}
+Product -> ProductIdentifier
 
-ProductRepository .> UpdatableProduct: manipulate
-Product --|> UpdatableProduct
+
+ProductRepository .u.> UpdatableProduct: manipulate
+ProductRepository .u.> CreatableProduct: manipulate
+ProductRepository .u.> Product: manipulate
+Product ..|> UpdatableProduct
+Product ..|> CreatableProduct
 
 @enduml
 ....
 
 [NOTE.speaker]
 ====
-* En poussant le bouchon un peu loin. On peut mettre poser des interfaces.
+* En poussant le bouchon un peu loin et surtout en évitant de dupliquer des objets. On peut mettre poser des interfaces.
 * On arrive à paradygm où le contract based development est orienté role/action. Donc sur un aspect vraiment fonctionnel et qui défini exactement à quoi, ou ce qu'est l'object et à quoi il sert dans ce contexte.
 
 Transition : Fin de la digression, revenons au DCI
@@ -1646,9 +1674,18 @@ Transition : un petit disclaimer sur la partie framework et drivers
 ====
 Sur cet aspect, quelques doutes subsistent sur l'interpretation et la frontière entre la couche précedente.
 
+
 Typiquement, sur la partie repository et son positionnement dans les couches, soit interface adapters soit framework et driver.
 
-Transition : on a une proposition à faire, mais allons voir les exemples.
+Cependant, un moyen de choisir où va notre code. C'est que globalement, le code de la couche framework/drivers, ce n'est pas le notre. Nous n'avons pas à y toucher. Donc, en réalité, on ne touche jamais au code de la partie framework/drivers.
+
+On peut la configurer, as code ou as conf. Mais on ne touche pas au code.
+
+Classiquement, avec la plupart des framework récents, on va aller mettre dans annotations dans la couche Interface adapter pour faire le lien avec la partie framework.
+
+Mais généralement, on a le choix entre les trois solutions : annotation, fichier de conf, code.
+
+Transition : Allons voir les exemples.
 ====
 
 [%notitle]
@@ -1868,7 +1905,31 @@ Sinon, on ne va pas s'en sortir.
 
 On va pas s'étendre sur ce schéma, c'est juste pour avoir un aperçu. Et promis, on a juste rajouter cette couche.
 
-Transition : Voila
+Transition : Un dernier point sur la couche framework & drivers
+====
+
+== Framework & Drivers : le problème des annotations
+
+[plantuml]
+....
+package interfaceadapter {
+    class Controller {}
+}
+
+package framework {
+    class Annotation {}
+}
+Controller -> Annotation
+....
+
+[NOTE.speaker]
+====
+
+Les annotations sont gérés par le framework, donc la couche interface adapters utilisent des éléments du framework .... S'pa bon.
+
+Il faut mieux utiliser les fichiers de configuration ou de la configuration de l'exterieur.
+
+Transition : maintenant on a fini avec la couche framework
 ====
 
 == C'est fini ?

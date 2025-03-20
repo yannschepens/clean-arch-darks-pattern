@@ -1,26 +1,19 @@
-Tu dit qu'on fait de la théorie pur, et après en MVC tu avance qu'on part d'un cas conret
-
 onion, j'ai un dout sur le lien controller-business
 InputPortImple -> InputAdapter ?
-Role -> le lien avec Solid t surtt son S arrive un poil tard !
 
 DCI, ca va trop vite !!!
-ajouter pê les methode read, create sur le ProductCopier
 
 Utilisation du creaming naming ?
 
 Revue de compréhension
-Screaming -> organisation, et pas forcément de l'architecture !
+
 Refaire les schémas de la clean Achitecure
 
 lient entre use cas et repo ?
 Validation dans les usecase ?
-Quel livre ?
-Exemple du pret en trop  -> trouvons une règle de validation sur les product
-pourquoi enlever la partie identifier ?
+
 
 Ajouter le product qui lui porte les objets
 
-couche fmk -> c'est pas notre code
-Con, Pres, Gat -> notre cod avec accostage Fmk (annotation)
+
 Schéma global : Et si on a qu'une API rest, ca n'enlève QUE 3 classes !!!!

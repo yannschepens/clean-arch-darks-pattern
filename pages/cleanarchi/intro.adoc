@@ -4,14 +4,41 @@
 
 * Attention, on a pas lu le bouquin, on s'appuie sur nos lectures, applications et tests multiples.
 
+* https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
 * https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html
 * http://www.plainionist.net/Implementing-Clean-Architecture/
-* https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html
 
 == Historique rapide
 
-* Robert Martin
-* Bouquin
+[%step]
+* Robert C. Martin
+* Article de blog en 2012 : https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+* Livre 2017 : "Clean Architecture: A Craftsman's Guide to Software Structure and Design"
+
+[NOTE.speaker]
+====
+Ecrit par Robert C. Martin (aka Uncle Bob).
+
+D'abord un post de blog en 2012
+
+Puis un livre en 2017
+====
+
+== Prisme d'étude
+
+[%step]
+* Web
+** Client / Serveur
+** Donc synchrone
+* HTTP + JSON
+
+[NOTE.speaker]
+====
+Attention, dans nos jobs, on adresse une toute toute toute petite partie du monde développement.
+Sur un cas d'usage très particulier.
+
+La Clean archi s'adresse à l'ensemble du monde du développement, donc forcement, certains éléments vont nous paraitre inutile, mais il faut garder en tête que c'est de notre fenetre et pas dans le monde du développement en générale.
+====
 
 == Code pur théorique VS code defensive
 
