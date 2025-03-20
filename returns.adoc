@@ -14,6 +14,3 @@ Validation dans les usecase ?
 
 
 Ajouter le product qui lui porte les objets
-
-
-Schéma global : Et si on a qu'une API rest, ca n'enlève QUE 3 classes !!!!

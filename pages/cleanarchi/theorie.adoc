@@ -2362,6 +2362,9 @@ Imaginez avec les tests unitaires !
 
 Et il manque des classes, pour "AMELIORER" la lisibilité !
 
+
+Un autre truc rigolo, c'est que et si on a qu'une API rest et qu'on enlève la partie ligne de commande, ca n'enlève QUE 3 classes !!!!
+
 Bref, c'est pas drole.
 
 Et il n'y a pas de DTO et mapper.
