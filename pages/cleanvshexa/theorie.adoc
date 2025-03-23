@@ -483,38 +483,42 @@ package business {
 }
 package application {
     class CopyDataFromProductToAnotherUseCase {
-        public invoke(SourceProduct, TargetProduct)
+        public invoke(SourceProductId, TargetProductId)
     }
     interface CopyDataFromProductToAnotherUseCaseInputPort {
         public CopyData...InputPort(CopyPresenter presenter)
-        public invoke(SourceProduct, TargetProduct)
+        public invoke(SourceProductId, SourceProductId)
     }
     interface CopyDataPresenter {}
 
-    CopyDataFromProductToAnotherUseCaseInputPort <\|-- CopyDataFromProductToAnotherUseCase
+    CopyDataFromProductToAnotherUseCaseInputPort <\|.. CopyDataFromProductToAnotherUseCase
+
+
     class ProductProxy {}
     interface SourceProduct {}
     interface TargetProduct {}
+    class SourceProductId {}
+    class TargetProductId {}
+    SourceProduct -u-> SourceProductId
+    TargetProduct -u-> TargetProductId
     CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
     CopyDataFromProductToAnotherUseCase --> ProductRepository: use
     ProductProxy --\|> Product
-    SourceProduct <\|-- ProductProxy
-    TargetProduct <\|-- ProductProxy
+    SourceProduct <\|.. ProductProxy
+    TargetProduct <\|.. ProductProxy
 }
 package api {
     class ProductHTTPController {
-        public void copy(String src, String tgt)
+        public void copy(SourceProductId src, TargetProductId tgt)
     }
 
     class ProductCommandController {
-        public void copy(String src, String tgt)
+        public void copy(SourceProductId src, TargetProductId tgt)
     }
     class JSONPresenter {}
     class CommandLinePresenter {}
     ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
     ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
-    ProductHTTPController --> ProductRepository: use to fetch by String
-    ProductCommandController --> ProductRepository: use to fetch by String
     JSONPresenter --\|> CopyDataPresenter
     CommandLinePresenter --\|> CopyDataPresenter
 }
@@ -522,14 +526,14 @@ package api {
 package spi {
     class ProductDBRepository {}
     interface DBInteractor {}
-    ProductRepository <\|-- ProductDBRepository
+    ProductRepository <\|.. ProductDBRepository
     ProductDBRepository -> DBInteractor: use
 }
 
 
 package infrastructure-spi {
     class DBClient {}
-    DBInteractor <\|- DBClient : implement
+    DBInteractor <\|. DBClient : implement
 }
 
 package infrastructure-api {
