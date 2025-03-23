@@ -6,9 +6,11 @@ Que ce soit dans la complexité de la théorie ou dans sa mise en application, o
 
 L'architecture et tout ces concepts sont très complexes et impliquent beaucoup de couche d'abstraction. Il est facile de s'y perdre.
 
-On a essayé de recenser au fil de nos experiences les différentes erreurs/mauvaise pratiques/dark pattern relatifs à la clean arch
+On a essayé de recenser au fil de nos experiences les différentes erreurs/mauvaise pratiques/dark pattern relatifs à la clean arch.
 
-Transition : on a essayé de les catégoriser en 5 types, mais avant un problème de conflit de concept
+Aparté, nous exposerons ici seulement les problèmatiques principales, nous proposerons des solutions alternatives pour la suite.
+
+Transition : on a essayé de les catégoriser en 5 types, mais avant ça, on rencontre un problème de conflit de concept de manière générale.
 ====
 
 == UseCase vs CRUD
@@ -17,7 +19,7 @@ Transition : on a essayé de les catégoriser en 5 types, mais avant un problèm
 ====
 On rencontre un problème de base avec cette architecture dans nos cas d'usage qui est assez vicieux.
 
-Dans notre cas, on fait du CRUD, donc a des points d'entrée orienté "entité" et gestion de ressources. Alors que l'approche UseCase est plutôt fonctionnel, donc en relatité plus proche du CQRS. C'est pour ça qu'on se retrouve avec des usecases bizarre fonctionnellement, comme l'ensemble des Get.
+Dans notre cas, on fait du CRUD, donc a des points d'entrée orienté "entité" et gestion de ressources. Alors que l'approche UseCase est plutôt fonctionnel, donc en realité plus proche du CQRS. C'est pour ça qu'on se retrouve avec des usecases bizarre fonctionnellement, comme l'ensemble des Get.
 
 Transition : Malgré l'importance de problème, on va se focaliser sur les erreurs lié à la mise en oeuvre à la clean archi. Nous disions donc 5 types de problèmatiques.
 ====

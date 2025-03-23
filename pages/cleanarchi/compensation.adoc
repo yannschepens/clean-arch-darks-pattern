@@ -1,30 +1,284 @@
 = Méthodes compensatoires
 
-TODO : A integrer avec les bad practices
+[NOTE.speaker]
+====
+On a pu voir ensemble tout un tas de problème, ou difficulté lié à la mise en place de la clean archi. Nous ne les traiterons pas un par un mais les approches qu'on va vous fournir les reglerons, ou au moins mitigerons dans leur ensemble.
+
+Transition : commençons par un gros morceau.
+====
+
+TODO : A integrer avec les bad practices ?
 
 == Concevoir son API en CQRS
 
+* Command Query Responsibility Segregation
+
+* Command ~= Use Case
+
+[NOTE.speaker]
+====
+* Si vous voulez, ou pensez qu'il est indispensable de passer par une clean archi, ou au moins gardez la notion de usecase. Une approche CQRS peut être interessante.
+* A la base, c'est surtout pour avoir une API non bloquante (globalement), mais l'approche Command est plus proche du pattern UseCase
+* Et surtout les actions asynchrone, on pourrait très bien s'appuyer sur le flow de control et le pattern presenter pour gérer cette problématique et ainsi se détacher du côté "Synchrone" du controller
+
+* C'est une surtout une histoire de representation mentale, mais ça évitera de vouloir faire de la ressources management à la CRUD/REST alors qu'on a un archi orienté fonctionnalité.
+
+* Transition : en parlant de flow control.
+====
+
 == Garder les élements indispensables
+
+"L'enfer est pavé de bonnes intentions"
+
+[NOTE.speaker]
+====
+* On a vu ensemble l'implémentation by the book de la clean archi. Sur le papier c'est génial, dans la vraie vie, beaucoup moins.
+* Donc n'utilisez que ce qui a du sens pour vous et votre application.
+* Vous me traiterez surement d'HERETIQUE, et là est tout le problème, on rentre dans le dogme. Alors que le but d'une architecture et de nos jobs de manière générale, c'est surtout de rendre service... bref
+* Attention, je ne parle pas de faire n'importe quoi, on garde les règles avec les dépendances vers l'interieur, et les principes généraux. Mais on reste réaliste sur l'usage.
+* Transition : premier exemple
+====
+
+== Gardez les éléments indispensable : Flow de control
+
+[cols=2]
+|===
+a|
+[plantuml]
+....
+package application {
+    class CopyDataFromProductToAnotherUseCase {}
+    interface CopyDataFromProductToAnotherUseCaseInputPort {}
+    interface CopyDataPresenter {
+        public void presentCopy()
+    }
+    CopyDataFromProductToAnotherUseCase -> CopyDataPresenter
+    CopyDataFromProductToAnotherUseCaseInputPort <\|.. CopyDataFromProductToAnotherUseCase
+}
+
+package api {
+    class ProductHTTPController {}
+    class ProductCommandController {}
+    class JSONPresenter {}
+    class CommandLinePresenter {}
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
+    ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
+    ProductHTTPController -> JSONPresenter
+    ProductCommandController -> CommandLinePresenter
+    JSONPresenter --\|> CopyDataPresenter
+    CommandLinePresenter --\|> CopyDataPresenter
+}
+....
+a|
+[plantuml]
+....
+package application {
+    class CopyDataFromProductToAnotherUseCase {}
+    interface CopyDataFromProductToAnotherUseCaseInputPort {}
+    CopyDataFromProductToAnotherUseCaseInputPort <\|.. CopyDataFromProductToAnotherUseCase
+}
+
+package api {
+    class ProductHTTPController {}
+    class ProductCommandController {}
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
+    ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
+    class HTTPResultRecord{}
+    class CommandLineResultRecord{}
+    ProductHTTPController -u-> HTTPResultRecord: use
+    ProductCommandController -u-> CommandLineResultRecord: use
+}
+....
+|===
+
+[NOTE.speaker]
+====
+* Comme je le disais, on ne parle ici de faire n'importe quoi. Mais par exemple, l'implémentation du flow control avec le pattern presenter, alors que vous n'allez renvoyer que du JSON ou à la limite un 200 en synchrone. Est-ce que ça vaut le coup de le garder ? Vu toute la complexité, pas sur.
+
+* Transition : Idem pour un autre point
+====
+
+== Gardez les éléments indispensable : L'interface du use case
+
+[cols=2]
+|===
+a|
+[plantuml]
+....
+package application {
+    class CopyDataFromProductToAnotherUseCase {}
+    interface CopyDataFromProductToAnotherUseCaseInputPort {}
+    CopyDataFromProductToAnotherUseCaseInputPort <\|.. CopyDataFromProductToAnotherUseCase
+}
+
+package api {
+    class ProductHTTPController {}
+    class ProductCommandController {}
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
+    ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
+    class HTTPResultRecord{}
+    class CommandLineResultRecord{}
+    ProductHTTPController -u-> HTTPResultRecord: use
+    ProductCommandController -u-> CommandLineResultRecord: use
+}
+....
+a|
+[plantuml]
+....
+package application {
+    class CopyDataFromProductToAnotherUseCase {}
+}
+
+package api {
+    class ProductHTTPController {}
+    class ProductCommandController {}
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCase
+    ProductCommandController --> CopyDataFromProductToAnotherUseCase
+    class HTTPResultRecord{}
+    class CommandLineResultRecord{}
+    ProductHTTPController -u-> HTTPResultRecord: use
+    ProductCommandController -u-> CommandLineResultRecord: use
+}
+....
+|===
+
+[NOTE.speaker]
+====
+* L'inversion de dépendance sur le use case, serieux ... Hormis si y'a un vrai pattern strategie avec une modification de use case à la volée ou une volonté très forte de conservation du controller. Je ne vois vraiment pas l'interet.
+* Attention : je ne dis pas qu'il n'y en a pas. Mais dans le cas des applications avec lesquels nous travaillons. Généralement, si on modifie les use case, on touche au controller. Et c'est pas grave
+
+Transition : On pourrait prendre pas mal de cas comme ça, mais continuons sur un autre conseil.
+====
 
 == Ne rajouter pas de couche/pattern non nécessaire
 
-Ex.: DTO+Mapper entre chaque couche
+[%step]
+* DTO+Mapper entre chaque couche
+* Mettre des couches de services
+* Un jeu d'exceptions pour chaque couche
 
-== Se permettre des débordements
+[NOTE.speaker]
+====
+* Franchement, c'est pas assez compliqué comme ça ?
+* Vous voulez vraiment rajouter des couches ?
+* Quelques exemples de trucs pas forcement utile (et je dis bien pas forcement)
+
+* Step 1 : Utilisez les objects des couches en dessous si vous le pouvez, les DTO et mappers, on en a même pas parlé pendant la partie théorie. Ne les rajouter pas, je vous en supplie. C'est aussi un dogme.
+* Step 2 : Pas besoin de rajouter des couches de services pour encapsuler le comportement de chaque layer, je pense surtout à remettre des couches de services dans les 2 layers business. Application et Entity
+* Step 3 : là, c'est tricky. Il va falloir jouer entre les RuntimeException et les exception standard pour le ne pas avoir de dépendances dans le mauvais sens et eviter de try catch à chaque couche. Mais faites gaffe avec les exceptions, ça peut devoir un enfer de gestion à terme.
+
+* Transition : Vous avez compris le concept, passons à la suite.
+====
+
+== Se permettre des débordements entre framework et interface layer
+
+[%step]
+* "Pas de framework dans la couche interface layer" =
+* Pas d'annotation
+* ...
+* Ha ha ha ha !
+
+[NOTE.speaker]
+====
+* Dérouler les steps
+* Serieusement, on ne va pas se passer des annotations du framework dans les controllers, on a trop l'habitude, c'est hyper pratique et facilement maintenable et développable.
+* Je ne parle pas de traverser les couches de bout en bout. Mais au moins de se permettre d'utiliser le framework dans la couche d'interface layer.
+* Evidement, on ne va utiliser les annotations hybernate dans le business.
+* Encore une fois, c'est surtout du bon sens.
+
+Transition : Un point important pour la suite
+====
 
 == Réfléchir avant de commencer la stack
 
+[NOTE.speaker]
+====
+* Que ce soit pour partir by the book, malgré nos précos Ou se permettre des écards
+* Un fois la stratégie/architecture choisit, il sera difficile d'en sortir sans mettre des verrues partout
+* Comme tout pattern, mal utilisé ou vérolé, c'est pire que pas de pattern du tout.
+* Prenez le temps de concevoir, documenter et faites challenger vos reflextions
+
+Transition : d'ailleurs sur les choix de conception
+====
+
 == Se permettre d'appliquer tel ou tel règles en fonction du domaine
 
-* Implique un approche projet
+* Une architecture par domaine !
+
+[NOTE.speaker]
+====
+* Comme on l'a dit à plusieurs reprises, une architecture pour un besoin
+* Si vous avez une séparation franche par domaine, ben permettez-vous d'appliquer certains pattern dans un domaine et pas dans l'autre
+* Ex.: Si vous deux domaines, et qu'un des deux n'est un qu'un référentiel, ben ne faites pas de clean archi du tout pour le premier.
+* Ex.: Si vous ne faites que du CRUD pur et dur sans règles métier. Ne coupez pas le business et l'application en deux. C'est inutile, au pire, mettez une petite classe de service un pattern plus leger.
+
+Transition : Si vous êtes dans une approche DDD, un conseil d'ailleurs
+====
 
 == Mise en place d'ACL
 
+Anticorruption layer
+
+[NOTE.speaker]
+====
+* Depuis tout à l'heure, on vous dit surtout d'enlever des couches
+* Ben là on va plutôt vous conseillez d'en rajouter.
+* Si deux domaines doivent discuter, évitez les liaisons fortes de l'un vers l'autre.
+* Pour faire simple, on peut faire des concessions sur les liaisons fortes au sein d'un même domaine (vertical), mais gardons quand même les domaines séparés.
+* Pour les faire communiquer, utiliser des ACL
+* Concernant ce point, je vous conseil l'excellent talk "Model mitosis" de Julien Topcu, Josian Chevalier
+
+* Sources : https://www.youtube.com/watch?v=HNQJW5iMZgQ
+====
+
 == Documenter
 
-== KISS
+[NOTE.speaker]
+====
+* Est-ce que j'ai besoin d'en dire plus ?
+* Bon, un peu.
+
+* La clean archi est complexe, même en connaissant la théorie, le screaming fait que l'organisation sera différente de projet en projet. Donc documenter, mettez des schémas de conception générale. Classes ET séquences à minima.
+
+* Vos équipes vous remercieront et vous même vous vous remercierez
+
+* Transition : En fait, on va résumer tout ces conseils avec deux pratiques du software craftmanship
+====
 
 == YAGNI
 
-== S'appuyer sur les outils (dont framwork)
+* You Ain't Gonna Need It
+* "Do the needed"
+
+[NOTE.speaker]
+====
+Topo sur Yagni
+
+Transition : suivi par son acolyte
+====
+
+== KISS
+
+* Keep It Simple, Stupid
+* "Do it simple"
+
+[NOTE.speaker]
+====
+Topo sur Kiss
+
+Transition : Mais surtout
+====
+
+== S'appuyer sur les outils
+
+Dont nos frameworks
+
+[NOTE.speaker]
+====
+Ces outils sont là pour nous simplifier la tache, utilisons les.
+
+Intelligement, mais utilisez-on les.
+
+Transition : Bonne pause, à tout à l'heure.
+====
 
