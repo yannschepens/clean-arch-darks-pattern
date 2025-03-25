@@ -1,0 +1,76 @@
+= Idées
+
+== Ce qui nous amenez à proposer le deepdive
+
+* Curiosité
+* Des projets où on nous l'a imposé
+** MEAE
+* Des projets qu'on a croisé
+** Les samples pour comprendre tous différents
+** Peu importe le langage et le framework
+* Des projets tests
+* Des projets qui partent en prod avec cette archi à notre initiative
+
+== Disclaimer avant de commencer
+
+* On va prendre notre temps
+* Context développement web : On fait des API Rest, donc nos critiques sont applicables dans ce context
+* Deepdive avancé donc on considère que
+** SOLID est maitrisé
+** Les pattern généraux aussi
+** Une bonne connaissance de la POO
+* On va éviter de passer trop de temps sur la théorie, y'a des conférences, des articles, des bouquins entiers dessus.
+** On va se concentrer sur la réalisation
+** On parle de clean archi et PAS de clean code
+
+== Le déroulement du deepdive
+
+* On va globalement faire théorie, exemple, problème, résolution
+* On va aborder des problèmes techniques et humain
+
+== L'idée principale
+
+* La théorie VS la pratique
+* Ou "comment trouver un équilibre entre l'art et la manière"
+
+== L'exemple qui nous suivra tout au long
+
+* TODO : Expliquer fonctionnellement notre exemple
+** Le fonctionnel est important pour la clean arch
+
+== Les indicateurs que nous allons suivre
+
+* Ratio code metier/glue
+* Nombre de classe implémenté (avec et sans tests)
+* ? Code modifié pour un changement de fonctionnalité
+* Code défensif vs organisation de code vs pur théorie
+
+== Organisation de code vs code défensif vs pur théorie
+
+* Il faudra distinguer la pur théorie
+* De l'organisation de code
+* Du code défensif contre les devs
+* Ca entraine beaucoup de mécompréhension de ces patterns d'implémentation
+
+== Rentrons dans le vif du sujet
+
+* Développement du projet en MVC
+
+== Démo
+
+== Métrique
+
+== Intégration d'une nouvelle fonctionnalité
+
+== Métrique
+
+== Problèmatique du MVC
+
+* TODO
+
+== Plusieurs solutions
+
+* Hexa
+* Clean => Ici, ça s'y prête bien car c'est le but du talk
+
+== Go next

@@ -1,0 +1,43 @@
+= Les effets indésirables de nos Clean Archis
+
+//tag::accueil[]
+Il y a quelques années, nos chemins ont croisé les premières architectures hexagonales, nous promettant d'isoler le métier au cœur de nos applications. +
+Au-delà de ces théories, nous avons commencé à tenter de les mettre en place, probablement en les adaptant à nos contextes, jusqu'à en avoir des implémentations nous semblant satisfaisantes.
+//end::accueil[]
+
+//tag::indésirable[]
+Alors bien sur nous avons rencontré quelques effets indésirables, surtout lorsque ces architectures se sont confrontées à différentes réalités telles que nos frameworks ou nos équipes pour qui ces concepts étaient nouveaux. +
+Nous avons poursuivi dans cette voie, et pourtant ces architectures ne répondaient pas aux enjeux de nos produits, et d'autres théories sont apparues pour y répondre.
+//end::indésirable[]
+
+//tag::clean[]
+Parmi ces concepts, la Clean Architecture est désormais une des plus populaires, et nous l'avons vu entrée en application, en parallèle de nos architectures hexagonales. +
+Parfois même avez-vous peut être assistés à des débats d'expert opposants les deux concepts ? Ou, visant à expliquer que l'implémentation de l'architecture n'était pas correcte ?
+//end::clean[]
+
+//tag::participé[]
+Tout celà, nous y avons assisté, nous y avons même parfois participé, occupant alternativement le mauvais rôle, ou le bon rôle, selon les points de vue. +
+Pour cela, aujourd'hui, nous allons tenter de vous expliciter ce qui se cache derrière ces schémas d'architectures, les illustrer avec des implémentations "by the book", et identifier quelques voies de simplification pour les rendre plus accessibles, et plus efficaces.
+//end::participé[]
+
+//tag::thomas[]
+Pour vous emmener dans les profondeurs, je suis accompagné de Thomas Blaisot. Tech Lead chez Onepoint, son côté développeur universel touche à tout, d'abord Java, puis TypesScript, l'ont conduit à l'architecture et au DevOps. +
+//end::thomas[]
+//tag::yann[]
+Pour me suivre dans ce voyage Yann Schepens, également Tech Lead chez Onepoint, il a débuté en PHP avant de dériver vers des rôles de DevOps. Mais c'est son amour pour la conception qui l'ont mené à l'architecture, et ici. +
+//end::yann[]
+//tag::nico[]
+Enfin, jamais très loin de moi, mais surtout toujours à l'origine des grandes aventures comme celle-ci, Nicolas Giraud, Tech Lead chez Onepoint, ayant suivi un parcours Java, puis DevOps, avant de revenir à l'accompagnement d'équipe en phase de réalisation.
+//end::nico[]
+
+//tag::go[]
+Alors maintenant qu'on a fait connaissance, nous allons pouvoir plonger dans nos architectures, en commençant par quelques définitions. +
+Et si l'idée globale est de confronter la théorie à la pratique, nous allons surtout tenter de vous expliquer comment trouver un équilibre entre l'état de l'art et une forme d'élégance... du moins, on l'espère !
+
+C'est parti !
+//end::go[]
+
+== La Clean Architecture
+
+
+

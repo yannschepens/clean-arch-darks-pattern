@@ -1,84 +1,171 @@
+[%notitle]
 = Welcome
+:imagesdir: ../../assets/default/images/intro/
 
-== Présentation des speakers
+[NOTE.speaker]
+====
+[YSC] +
+include::../story.adoc[tag=accueil]
+====
 
+[%notitle]
+== Pourquoi ?
+
+[NOTE.speaker]
+====
+[NGI] +
+include::../story.adoc[tag=indésirable]
+====
+
+[%notitle]
+== Pourquoi ?
+
+[NOTE.speaker]
+====
+[TBL] +
+include::../story.adoc[tag=clean]
+====
+
+[%notitle]
+== Pourquoi ?
+
+[NOTE.speaker]
+====
+[YSC] +
+include::../story.adoc[tag=participé]
+====
+
+[.speakers]
+[%notitle]
 == Thomas
 
-== Nico
+[.intro-block]
+[cols="1,2",frame=none,grid=none]
+|===
 
+a|
+[.intro]
+image::thomas-square.png[Thomas]
+[.name]
+Thomas Blaisot
+[.role]
+Tech Lead +
+@onepoint
+[.etech-logo]
+image::onepoint-black.png[onepoint]
+
+a|
+[.intro-title]
+Phrase de Thomas
+[.intro-event]
+image::thomas.png[logos-thomas]
+
+|===
+
+[NOTE.speaker]
+====
+[NGI] +
+include::../story.adoc[tag=thomas]
+====
+
+[.speakers]
+[%notitle]
 == Yann
 
-== Ce qui nous amenez à proposer le deepdive
+[.intro-block]
+[cols="1,2",frame=none,grid=none]
+|===
 
-* Curiosité
-* Des projets où on nous l'a imposé
-** MEAE
-* Des projets qu'on a croisé
-** Les samples pour comprendre tous différents
-** Peu importe le langage et le framework
-* Des projets tests
-* Des projets qui partent en prod avec cette archi à notre initiative
+a|
+[.intro]
+image::yann-square.png[yann]
+[.name]
+Yann Schepens
+[.role]
+Tech Lead +
+@onepoint
+[.etech-logo]
+image::onepoint-black.png[onepoint]
 
-== Disclaimer avant de commencer
+a|
+[.intro-title]
+13 ans dans le web, puis dans le devops
+[.intro-event]
+image::yann.png[logos-yann]
 
-* On va prendre notre temps
-* Context développement web : On fait des API Rest, donc nos critiques sont applicables dans ce context
-* Deepdive avancé donc on considère que
-** SOLID est maitrisé
-** Les pattern généraux aussi
-** Une bonne connaissance de la POO
-* On va éviter de passer trop de temps sur la théorie, y'a des conférences, des articles, des bouquins entiers dessus.
-** On va se concentrer sur la réalisation
-** On parle de clean archi et PAS de clean code
+|===
 
-== Le déroulement du deepdive
+[NOTE.speaker]
+====
+[TBL] +
+include::../story.adoc[tag=yann]
 
-* On va globalement faire théorie, exemple, problème, résolution
-* On va aborder des problèmes techniques et humain
+* Tech lead Onepoint depuis 3 ans
+* 13 ans de carrière dans le web d'abord puis dans le devops
+* Industrialisation : la flemme de faire toujours la même chose
+* Découverte de docker pour les env de dev (Vagrant sur windows, c'était pas ouf)
+* Puis docker en prod
+====
 
-== L'idée principale
 
-* La théorie VS la pratique
-* Ou "comment trouver un équilibre entre l'art et la manière"
+[.speakers]
+[%notitle]
+== Nico
 
-== L'exemple qui nous suivra tout au long
+[.intro-block]
+[cols="1,2",frame=none,grid=none]
+|===
 
-* TODO : Expliquer fonctionnellement notre exemple
-** Le fonctionnel est important pour la clean arch
+a|
+[.intro]
+image::nicolas-square.png[Nicolas]
+[.name]
+Nicolas Giraud
+[.role]
+Tech Lead +
+@onepoint
+[.etech-logo]
+image::onepoint-black.png[onepoint]
 
-== Les indicateurs que nous allons suivre
+a|
+[.intro-title]
+15 ans dans le dév Java pour apprendre que faire simple, c'est
+compliqué.
+[.intro-event]
+image::nico.png[logos-nico]
 
-* Ratio code metier/glue
-* Nombre de classe implémenté (avec et sans tests)
-* ? Code modifié pour un changement de fonctionnalité
-* Code défensif vs organisation de code vs pur théorie
+|===
 
-== Organisation de code vs code défensif vs pur théorie
+[NOTE.speaker]
+====
+[YSC] +
+include::../story.adoc[tag=nico]
+====
 
-* Il faudra distinguer la pur théorie
-* De l'organisation de code
-* Du code défensif contre les devs
-* Ca entraine beaucoup de mécompréhension de ces patterns d'implémentation
+== Disclaimer
 
-== Rentrons dans le vif du sujet
+[%step]
+* Context développement web
+* C'est un sujet complexe
+* Clean Archi : **oui** - Clean Code : **non**
+* On peut se tromper
 
-* Développement du projet en MVC
+[NOTE.speaker]
+====
+[TBL] +
+Mais avant tout, nous avons quelques points à clarifier :
 
-== Démo
+* On fait des API Rest, donc nos observations sont applicables dans ce context, et on vous précisera à quel point ce contexte est important.
+* Il y a beaucoup de concepts à maitriser, nous allons en explicité beaucoup, mais ce sera peut-être difficile certains, et on s'en excuse.
+* Pour celles et ceux qui confondraient, nous parlerons bien clean archi et PAS de clean code
+* Tant sur notre compréhension que dans certains choix. Nous serons ravis d'en discuter avec vous.
 
-== Métrique
+====
 
-== Intégration d'une nouvelle fonctionnalité
+== C'est parti !
 
-== Métrique
-
-== Problèmatique du MVC
-
-* TODO
-
-== Plusieurs solutions
-
-* Hexa
-* Clean => Ici, ça s'y prête bien car c'est le but du talk
-
-== Go next
+[NOTE.speaker]
+====
+[NGI] +
+include::../story.adoc[tag=go]
+====

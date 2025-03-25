@@ -1,13 +1,5 @@
 = Clean architecture
 
-== Nous par rapport à la clean archi
-
-* Attention, on a pas lu le bouquin, on s'appuie sur nos lectures, applications et tests multiples.
-
-* https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
-* https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html
-* http://www.plainionist.net/Implementing-Clean-Architecture/
-
 == Historique rapide
 
 [%step]
@@ -24,6 +16,15 @@ D'abord un post de blog en 2012
 Puis un livre en 2017
 ====
 
+== Nous par rapport à la clean archi
+
+* Attention, on a pas lu le bouquin, on s'appuie sur nos lectures, applications et tests multiples.
+
+* https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+* https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html
+* http://www.plainionist.net/Implementing-Clean-Architecture/
+
+
 == Prisme d'étude
 
 [%step]
@@ -37,13 +38,31 @@ Puis un livre en 2017
 Attention, dans nos jobs, on adresse une toute toute toute petite partie du monde développement.
 Sur un cas d'usage très particulier.
 
-La Clean archi s'adresse à l'ensemble du monde du développement, donc forcement, certains éléments vont nous paraitre inutile, mais il faut garder en tête que c'est de notre fenetre et pas dans le monde du développement en générale.
+La Clean archi s'adresse à l'ensemble du monde du développement, donc forcement, certains éléments vont nous paraitre inutile, mais il faut garder en tête que c'est de notre fenêtre et pas dans le monde du développement en général.
 ====
 
-== Code pur théorique VS code defensive
+[%notitle]
+== Code théorique VS code défensif
 
-* Deux aspects à bien différencier
-** La théorie pur
-** La mise en pratique
 
-== Prise en compte des compétences des équipes
+[cols="3,1,3",frame=none,grid=none]
+|===
+>a|
+[%step]
+La théorie pure
+^a| VS
+<a|
+[%step]
+La mise en pratique
+
+|===
+
+[NOTE.speaker]
+====
+Deux aspects à bien différencier :::
+Nous vous parlerons de pratiques "By the book" +
+Et de pratiques "adaptées" prenant en compte notre contexte.
+
+Prise en compte des compétences des équipes
+====
+

@@ -1,5 +1,4 @@
-[.entrypoint]
-= !
+= Les effets indésirables de nos Clean Archis
 :source-highlighter: highlightjs
 :revealjs_theme: white
 :revealjs_progress: true
@@ -10,26 +9,12 @@
 :docinfo: private
 :revealjs_slideNumber: true
 
-[.intro-block]
-[cols="1,2",frame=none,grid=none]
-|===
-a|[.yann-intro]
-image::styles/etech/images/yann-square.png[yann]
-[.yann-name]
-Yann Schepens
-[.yann-role]
-Tech Lead +
-@onepoint
-[.etech-logo]
-image::styles/etech/images/e-tech-loop.svg[etech]
-a|[.yann-intro-title]
-Les effets indésirables de nos Clean Archis
+[NOTE.speaker]
+====
+[YSC] +
+Bonjour à tous et bienvenue dans cette session grand format autour de nos architectures logicielles.
+====
 
-[.yann-intro-event]
-Yann Day : 9 juin 1987
-|===
-
-include::pages/start.adoc[leveloffset=+1]
 include::pages/intro/index.adoc[]
 include::pages/cleanarchi/index.adoc[]
 include::pages/cleanvshexa/index.adoc[]

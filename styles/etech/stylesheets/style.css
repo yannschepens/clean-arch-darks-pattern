@@ -53,41 +53,41 @@ code {
 
 /* First page design */
 
-.entrypoint h1 {
+.speakers h2 {
     display: none;
     opacity: 0 !important;
 }
 
-.entrypoint .tableblock td:first-child {
+.speakers .tableblock td:first-child {
     border-right: 1px solid;
 }
 
-.entrypoint .yann-intro, .entrypoint .yann-name, .entrypoint .yann-role {
+.speakers .intro, .speakers .name, .speakers .role {
     text-align: center;
 }
 
-.entrypoint .yann-name {
+.speakers .name {
     font-size: smaller;
     margin-top: -50px;
 }
 
-.entrypoint .yann-role {
+.speakers .role {
     font-size: x-large;
 }
 
-.entrypoint .imageblock.yann-intro img {
+.speakers .imageblock.intro img {
     text-align: center;
     width: 70%;
     border-radius: 50%;
 }
 
-.entrypoint .yann-intro-title {
+.speakers .intro-title {
     margin-top: 100px;
     font-weight: bold;
 }
 
 
-.entrypoint .yann-intro-event {
+.speakers .intro-event {
     margin-top: 100px;
     font-size: smaller;
 }
