@@ -1,4 +1,5 @@
 = Mauvaises pratiques
+:toc:
 
 [NOTE.speaker]
 ====
@@ -163,14 +164,53 @@ Le pattern presenter est hyper interessant, mais globalement si vous n'avez beso
 
 == 4. Foutre des mappers partout
 
-TODO logo de mapstruct
+|===
+a|
+[plantuml]
+....
+package interfaceadapter {
+    class Controller {}
+}
+package application {
+    class UseCase {}
+}
+package business {
+    class Entite
+}
+Controller -> UseCase
+Controller -> Entite #red: interdit
+....
+a|
+[plantuml]
+....
+package interfaceadapter {
+    class Controller {}
+}
+package application {
+    class UseCase {}
+    class EntiteDTO {}
+    class Mapper {}
+}
+package business {
+    class Entite {}
+}
+Controller -> UseCase
+UseCase -> Entite
+Mapper -> Entite
+Mapper -l-> EntiteDTO
+Controller -> EntiteDTO
+....
+|===
+
 
 [NOTE.speaker]
 ====
-* Ca c'est un truc de développeur springboot : foutre des mappers et des DTOs partout.
+* Le BCE impose des règles de robutesse qui interdit de faire traverser les objects de couche en couche.
+* Donc ça implique de ne pas pouvoir faire transitier les objects sur coeur vers l'exterieur
+* Donc ça implique un truc de développeur springboot : foutre des mappers et des DTOs partout.
 * Vous allez rajouter une couche supplémentaire à tout ça
 * Peut-être pas nécessaire (du modèle vers la vue surtout)
-* Faites de la POO bordel !
+* Faites de la POO bordel ! Et simplifier vous la vie.
 ====
 
 == 5. N'utilisez que des entités anémiques

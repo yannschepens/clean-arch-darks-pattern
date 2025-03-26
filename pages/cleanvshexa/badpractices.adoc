@@ -1,9 +1,0 @@
-= Mauvaises pratiques
-
-== Pertes de la notion fonctionnelle
-
-== Lien avec le framework
-
-== Encore trop de mapper et de DTO
-
-== Couche business mal isolé car orienté application et non métier

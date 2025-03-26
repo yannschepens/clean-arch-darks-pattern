@@ -1,0 +1,14 @@
+= Comparaison et mauvaise pratique
+
+[NOTE.speaker]
+====
+Il y a pas mal mauvaise pratique en hexa qu'on a déjà vu en sur les mauvaises pratiques
+====
+
+== Pertes de la notion fonctionnelle
+
+== Lien avec le framework
+
+== Le modèle traversant.
+
+== Couche business mal isolé car orienté application et non métier

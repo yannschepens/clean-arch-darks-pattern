@@ -621,4 +621,5 @@ On est beaucoup libre. Ce sont des patterns de découpage, plus une philosophie 
 * On est pas du tout sur les même paradygm.
 * La clean arch, c'est pas juste une hexa avec des couches en plus.
 * La clean archi = hexa plus complexe et orienté fonctionnel
+* Transition : malgré tout quelques mauvaises pratiques relatives à l'archi hexagonale
 ====
