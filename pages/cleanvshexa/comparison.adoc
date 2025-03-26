@@ -2,13 +2,81 @@
 
 [NOTE.speaker]
 ====
-Il y a pas mal mauvaise pratique en hexa qu'on a déjà vu en sur les mauvaises pratiques
+Il y a pas mal mauvaise pratique en hexa qu'on a déjà vu en sur les mauvaises pratiques clean, donc on ne va pas revenir dessus.
+
+Donc, on va plutôt prendre une approche par comparaison, avantage/inconvenient.
+
+Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 ====
 
-== Pertes de la notion fonctionnelle
+== Avantages
 
-== Lien avec le framework
+== 1. Pertes de contraintes de robustesse
 
-== Le modèle traversant.
+[NOTE.speaker]
+====
+* L'obligation de ne pas traverser les couches, vers l'interieur toujours, disparait.
+* Donc, on peut se permettre d'utiliser les objets du modèle
+* On ne parle pas de tout mettre dedans, mais ça permet de ne pas mettre des mappers partout
+====
 
-== Couche business mal isolé car orienté application et non métier
+== 2. Pertes du pattern Presenter
+
+[NOTE.speaker]
+====
+* Alléluia !
+* On peut redonner la main à nos controllers
+* Attention, ça ne veut pas dire que le pattern presenter n'est pas intéressant, mais pour faire du web/synchrone, c'est clairement overkill
+====
+
+== 3. Lien avec le framework
+
+[NOTE.speaker]
+====
+* On va pouvoir réutiliser notre framework : WOUHOU
+* Plus précisement, on va pouvoir l'utiliser dans les couches API/SPI, qui portent les controllers.
+* Dans la cleanarchi, on n'avait pas le droit d'utiliser les annotations des frameworks dans les controllers et les implémentations des repos.
+* Maintenant, on repeut !
+* Attention, on ne fait pas n'importe quoi non plus, on évite le framework dans l'hexagone.
+====
+
+== 4. Globalement, réduction du nombre de couches
+
+[NOTE.speaker]
+====
+* En revenant de la clean archi, c'est sur que l'archi hexa est plus simple à lire et demande moins de mapping inter couche
+* Moins de question à la conception et moins d'erreurs possibles.
+====
+
+== 5. Possibilité de standardiser
+
+[NOTE.speaker]
+====
+* Au revoir Screaming by the book !
+* L'approche hexagonale est plutôt orienté technique donc, on peut donc poser des bases réutilisables
+====
+
+== Inconvenient
+
+== 1. Pertes de contraintes de robustesse
+
+[NOTE.speaker]
+====
+* Et oui, inconvénient aussi.
+* Autant en cleanarchi, on avait une dépendances entre deux couches maximum.
+* Mais là, on les couches externes peuvent être dépendantes de plusieurs niveaux de couche en dessous.
+====
+
+
+== 2. Pertes de la notion fonctionnelle
+
+== 3. Pertes de la distinction metier/application
+
+== 4. Couche business mal isolé car orienté application et non métier
+
+[NOTE.speaker]
+====
+
+====
+
+
