@@ -1,5 +1,30 @@
 = Conclusion
 
+== Qu'est ce qui a disparu du coup ?
+
+[%step]
+* Flow of control et pattern presenter
+* Contrainte de robustesse du BCE
+* ~ Screaming archi
+
+[NOTE.speaker]
+====
+* On a perdu des bouts en chemin, mais lesquels en fait
+* Step 1: Pattern presenter : faites des records et faites des returns dans vos controllers
+* Step 2 : Contrainte de robustesse du BCE
+** oui les objets traversent
+** oui ça met de la dépendance de en profondeur de l'exterieur vers l'interieur
+** Serieusement, si vous modifier le core, est-ce qu'en général on modifie pas le reste avec ?
+* Step 3 : screaming, en partie
+** L'idée est très cool, et il faut essayer de garder le principe en tête et l'appliquer autant que faire se peut. Mais il faut rester pragmatique.
+
+ globalement, on a perdu des éléments qui ont vraiment du sens, mais qui demande un effort dont le besoin est réellement à calculer.
+
+Transition : Mais du coup, on a fait quoi ?
+
+====
+
+
 == Mélange de pattern ?
 
 * Pas vraiment

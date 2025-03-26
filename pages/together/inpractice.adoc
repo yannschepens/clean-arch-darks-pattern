@@ -559,4 +559,14 @@ Transition : Bref, ça a pas mal d'avantages
 
 == Passage des object core vers API et SPI
 
+[NOTE.speaker]
+====
+* Utiliser vos object du core, quand vous le pouvez
+* Rester intelligent quand même.
+* Mais clairement, sur un crud pur, aucun interet de mapper des trucs
+* A la limite faites des DTOs mais vraiment si nécessaire ou pour formater en sortie.
+
+Transition :
+====
+
 == Découpe modulaire => Nico avec challenge Yann
