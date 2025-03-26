@@ -1,36 +1,561 @@
 = En pratique
 
-* On rajoute avec l'exemple en fil conducteur.
+[NOTE.speaker]
+====
+* On va reprendre notre exemple qui nous suit depuis le début
+====
 
-== Spoiler : C'est une reflexion sur notre projet, pas une solution
+== Rappel sur le besoin
 
-* Chaque projet devra faire comme c'est bon pour lui
-* On va répondre aux besoins de notre projet
-* Avec quelques éléments quand même récurrent entre les projets
+* Les données d’un produit qu’on peut copier dans un autre et qu’on peut persister
+* Via une ligne de commande et un appel REST
 
+[NOTE.speaker]
+====
+* Allez go
+* Transition : on commence par prendre une base
+====
+
+[%notitle]
 == On part de l'hexa comme structure de base
 
-* Plus flexible
-* On ajoute les principes clean petit à petit
+[plantuml]
+....
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+    interface ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    class ConcreteProductDataCopier {}
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ConcreteProductDataCopier ..> Product: handle
+    ConcreteProductDataCopier -left-|> ProductDataCopier
+    ConcreteProductDataCopier -down-> ProductRepository: use to store product
+    Product<. ProductRepository: handle
+}
+package spi {
+    class DBProductRepositoryFacade{}
+    class ORMProductRepository{}
+    DBProductRepositoryFacade -|> ProductRepository
+    DBProductRepositoryFacade --> ORMProductRepository : use
+}
+package httpapi {
+    class ProductHttpController {}
+    ProductHttpController --> ProductDataCopier
+}
+package commandlineapi {
+    class ProductCommandLineController {}
+    ProductCommandLineController --> ProductDataCopier
+}
+....
+
+[NOTE.speaker]
+====
+* On part de l'hexa car l'architecture est plus flexible et il sera plus simple d'ajouter des couches que d'en virer.
+
+* Transition : on va rajouter un découpage au core
+====
 
 == Conservation de la découpe business/app
 
+* Pour garder le code metier pur langage
+* Isoler réellement les règles d'entreprise
+** Tester plus facilement les règles métiers des règles
+
+[NOTE.speaker]
+====
+
+* Ici, le but de nous permettre de garder le business en pur langage sans framework.
 * Business en pure code
 * App avec les services du framework
 
+Transition : regardons comment s'était fait en clean archi.
+====
+
+[%notitle]
+== Conservation de la découpe business/app : version clean
+
+[plantuml]
+....
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+    interface ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    class ConcreteProductDataCopier {}
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ConcreteProductDataCopier ..> Product: handle
+    ConcreteProductDataCopier -left-|> ProductDataCopier
+    ConcreteProductDataCopier -down-> ProductRepository: use to store product
+    Product<. ProductRepository: handle
+}
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(SourceProduct, TargetProduct)
+    }
+    class ProductProxy {}
+    interface SourceProduct {}
+    interface TargetProduct {}
+    CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
+    CopyDataFromProductToAnotherUseCase --> ProductRepository: use
+    ProductProxy --|> Product
+    SourceProduct <|.. ProductProxy
+    TargetProduct <|.. ProductProxy
+}
+....
+
+[NOTE.speaker]
+====
+* Ca reste très complexe, mais on va pouvoir virer des trucs :
+** L'interface sur le business, inutile
+** L'approche Role based, clairement overkill, donc on, va virer le proxy
+** Les accès tranversant, idem, ce n'est pas plus un problème
+
+Transition : Au final, on va retrouver ça
+====
+
+[%notitle]
+== Conservation de la découpe business/app : version together
+
+[plantuml]
+....
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+    interface ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    class ConcreteProductDataCopier {}
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ConcreteProductDataCopier ..> Product: handle
+    ConcreteProductDataCopier -left-|> ProductDataCopier
+    ConcreteProductDataCopier -down-> ProductRepository: use to store product
+    Product<. ProductRepository: handle
+}
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(Product, Product)
+    }
+    CopyDataFromProductToAnotherUseCase --> ProductDataCopier
+    CopyDataFromProductToAnotherUseCase ..> Product: use
+
+}
+....
+
+[NOTE.speaker]
+====
+* On allège le pattern, mais on garde la séparation entre les deux.
+* Si on enlève ça, on se retrouve
+** Soit à faire le lien dans les controller, mauvaise pratique et mauvaise idée
+** Soit on va rajouter une couche pour faire communiquer les deux, donc ça revient à une nouvelle couche de service de toute façon.
+
+* L'autre point interessant, c'est qu'on va pouvoir utiliser des notions/outils du framework dans une couche "applicative" sans toucher au métier, mais sans le laisser dans la partie API ou SPI.
+
+* Transition : Et le fait de reprendre cette découpe amène un second point plutôt interessant.
+====
+
 == Notion de use case
 
-* On remet le logiciel et le besoin utilisateur au centre
+[plantuml]
+....
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(Product, Product)
+    }
+}
+....
 
-== Entraine la notion de découpage par Domain
+[NOTE.speaker]
+====
+* La notion de use case réapparait
+* Ok, on a dit que pour du CRUD c'était pas ouf
+* Mais on remet le logiciel et le besoin utilisateur au centre du développement
+* Et ça, c'est important
+* Ca permet aussi de voir, dans les fichiers, ce que fait l'application, quelle est son but.
+* D'un point de vue test, c'est interessant aussi, ça permet de tester que notre application répond bien au besoin, tout en utilisant des outils de tests unitaires.
+* De mon point de vue, c'est un important de garder le besoin utilisateur  dans le code.
 
-* D'un point de vue applicatif
-* Seulement au coeur => Montrer l'exemple avec une découpe complète
+Transition : et ça a un autre avantage, interessant d'un point de vue technique, archi, urba et fonctionnel
+====
+
+== Approche domain dans la couche business
+
+* Une application => Un ou plusieurs domaine
+
+[NOTE.speaker]
+====
+* On peut se permettre d'avoir une découpe avec une approche domain dans la partie business sans impacter l'application.
+* Garder l'approche "l'application a un but" et elles peut s'appuyer sur plusieurs domaines métier
+* L'autre avantage qu'on voit avec le schéma, c'est qu'on peut avoir une découpe par domaine (ou une simple isolation) du code metier et utiliser cette couche d'application pour faire la liaison entre les deux.
+
+Transition : je m'explique
+====
+
+[%notitle]
+== Entraine la notion de découpage par Domain : new sample
+
+[plantuml]
+....
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+    interface ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    class ConcreteProductDataCopier {}
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ConcreteProductDataCopier ..> Product: handle
+    ConcreteProductDataCopier -left-|> ProductDataCopier
+    ConcreteProductDataCopier -down-> ProductRepository: use to store product
+    Product<. ProductRepository: handle
+}
+package spi {
+    class DBProductRepositoryFacade{}
+    class ORMProductRepository{}
+    DBProductRepositoryFacade -|> ProductRepository
+    DBProductRepositoryFacade --> ORMProductRepository : use
+}
+package httpapi {
+    class ProductHttpController {}
+    ProductHttpController --> ProductDataCopier
+}
+package commandlineapi {
+    class ProductCommandLineController {}
+    ProductCommandLineController --> ProductDataCopier
+}
+....
+
+[NOTE.speaker]
+====
+* Si on reprend notre archi hexagonale standard
+* Et si on veut ajouter une nouvelle notion
+** Une notion de catalog qui doit être mise à jour après une copie
+** Qui est d'un autre domaine pour le coup
+* On va avoir plusieurs choix
+====
+
+[%notitle]
+== Entraine la notion de découpage par Domain : case 1 ajout au business
+
+[plantuml]
+....
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+    interface ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+    class CatalogItem {}
+    class Catalog {
+        public void updateCatalogForProduct(CatalogItem)
+    }
+    Catalog -> CatalogItem
+
+    class ConcreteProductDataCopier {}
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ConcreteProductDataCopier ..> Product: handle
+    ConcreteProductDataCopier -left-|> ProductDataCopier
+    ConcreteProductDataCopier -down-> ProductRepository: use to store product
+    Product<. ProductRepository: handle
+    ProductDataCopier ..> Catalog: update
+}
+package spi {
+    class DBProductRepositoryFacade{}
+    class ORMProductRepository{}
+    DBProductRepositoryFacade -|> ProductRepository
+    DBProductRepositoryFacade --> ORMProductRepository : use
+}
+package httpapi {
+    class ProductHttpController {}
+    ProductHttpController --> ProductDataCopier
+    ProductHttpController ..> Catalog: update
+}
+package commandlineapi {
+    class ProductCommandLineController {}
+    ProductCommandLineController --> ProductDataCopier
+    ProductCommandLineController ..> Catalog: update
+}
+....
+
+[NOTE.speaker]
+====
+* On rajoute un objet Catalog et son item
+** Oui, je ne vais pas expliquer pourquoi on utilise pas l'object product directement, sinon on va rentrer dans une conf sur le DDD ou le S de SOLID
+* Du coup, soit, c'est le copier qui lance l'appel, soit ce sont les controllers
+* On mélange deux notions différentes et on ne sait pas trop qui doit faire quoi
+
+Transition : L'autre solution
+====
+
+[%notitle]
+== Entraine la notion de découpage par Domain : case 2 deux business
+
+[plantuml]
+....
+package business-product {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+    interface ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    class ConcreteProductDataCopier {}
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ConcreteProductDataCopier ..> Product: handle
+    ConcreteProductDataCopier -left-|> ProductDataCopier
+    ConcreteProductDataCopier -down-> ProductRepository: use to store product
+    Product<. ProductRepository: handle
+
+}
+package business-catalog {
+    class CatalogItem {}
+    class Catalog {
+        public void updateCatalogForProduct(CatalogItem)
+    }
+    Catalog -> CatalogItem
+}
+package spi {
+    class DBProductRepositoryFacade{}
+    class ORMProductRepository{}
+    DBProductRepositoryFacade -|> ProductRepository
+    DBProductRepositoryFacade --> ORMProductRepository : use
+}
+package httpapi {
+    class ProductHttpController {}
+    ProductHttpController --> ProductDataCopier
+    ProductHttpController ..> Catalog: update
+}
+package commandlineapi {
+    class ProductCommandLineController {}
+    ProductCommandLineController --> ProductDataCopier
+    ProductCommandLineController ..> Catalog: update
+}
+    ProductDataCopier ..> Catalog: update
+....
+
+[NOTE.speaker]
+====
+* On peut le sortir dans un autre package business
+* Mais dans ce cas :
+** Soit, on met liaison forte entre le business product. Qui s'en fout franchement du catalog
+** Soit, on laisse les controllers faire le lien, mais on duplique le code
+
+Transition : soit on utilise cette nouvelle couche
+====
+
+[%notitle]
+== Entraine la notion de découpage par Domain : avec le use case
+
+[plantuml]
+....
+package business-product {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+    interface ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    class ConcreteProductDataCopier {}
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ConcreteProductDataCopier ..> Product: handle
+    ConcreteProductDataCopier -left-|> ProductDataCopier
+    ConcreteProductDataCopier -down-> ProductRepository: use to store product
+    Product<. ProductRepository: handle
+}
+package business-catalog {
+    class CatalogItem {}
+    class Catalog {
+        public void updateCatalogForProduct(CatalogItem)
+    }
+    Catalog -> CatalogItem
+}
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(Product, Product)
+    }
+    class ProductToCatalogItem {}
+    CopyDataFromProductToAnotherUseCase --> ProductDataCopier
+    CopyDataFromProductToAnotherUseCase ..> Product: use
+    CopyDataFromProductToAnotherUseCase --> Catalog: update
+    CopyDataFromProductToAnotherUseCase ..> CatalogItem: use
+}
+....
+
+[NOTE.speaker]
+====
+* C'est le use case qui orchestre les appels, sans polluer les controllers ni les business
+* On peut même lui faire porter l'intention d'une ACL avec la conversion du product vers le catalog item.
+* Les domains métiers sont conservés et independant
+* L'intention de l'application et sa logique est bien centralisé à un endroit
+
+
+Transition : Au global, ça donne ça
+====
+
+[%notitle]
+== Entraine la notion de découpage par Domain : Global
+
+[plantuml]
+....
+package business-product {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+    interface ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    class ConcreteProductDataCopier {}
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ConcreteProductDataCopier ..> Product: handle
+    ConcreteProductDataCopier -left-|> ProductDataCopier
+    ConcreteProductDataCopier -down-> ProductRepository: use to store product
+    Product<. ProductRepository: handle
+}
+package business-catalog {
+    class CatalogItem {}
+    class Catalog {
+        public void updateCatalogForProduct(CatalogItem)
+    }
+    Catalog -> CatalogItem
+}
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(Product, Product)
+    }
+    class ProductToCatalogItem {}
+    CopyDataFromProductToAnotherUseCase --> ProductDataCopier
+    CopyDataFromProductToAnotherUseCase ..> Product: use
+    CopyDataFromProductToAnotherUseCase --> Catalog: update
+    CopyDataFromProductToAnotherUseCase ..> CatalogItem: use
+}
+package spi {
+    class DBProductRepositoryFacade{}
+    class ORMProductRepository{}
+    DBProductRepositoryFacade -|> ProductRepository
+    DBProductRepositoryFacade --> ORMProductRepository : use
+}
+package httpapi {
+    class ProductHttpController {}
+    ProductHttpController --> CopyDataFromProductToAnotherUseCase
+}
+package commandlineapi {
+    class ProductCommandLineController {}
+    ProductCommandLineController --> CopyDataFromProductToAnotherUseCase
+}
+....
+
+[NOTE.speaker]
+====
+* On a pu rebrancher les controllers sans aucun souci au use case
+* On voit bien, ici la position centrale de cette couche qui represente vraiment côté orchestration des couches métiers au service de l'application et donc des utilisateurs <= C'est trop beau comme phrase
+* Donc, oui, on rajoute une couche, mais le rapport benefice/effort est vraiment interessant ici.
+
+Transition : Pour le reste, on ne va pas rajouter de couche mais quand même quelques considérations liés aux couches interfaceadapter et framework/infra.
+====
 
 == Partie infra
 
-* Externalisation et centralisation des confs
-* Intro de la notion de twelve factor app
+* Vive la configuration
+* A bas les annotations
+
+[NOTE.speaker]
+====
+* On va permettre l'usage des annotations dans la couche API et SPI
+* MAIS
+* On va quand même favoriser la configuration par l'exterieur
+
+* Transition : pourquoi
+====
+
+== Cassé les liaisons fortes avec le framework
+
+[NOTE.speaker]
+====
+* Si on peut éviter de mettre du code du framework dans le code, ça reste mieux, même si on ne se l'interdit pas.
+* A votre experience de juger
+====
+
+== Arreter avec le développement par annotation
+
+TODO : exemple
+
+[NOTE.speaker]
+====
+* Serieusement, vous trouvez ça serieux et clair ?
+* Moi, non
+
+Transition : mais surtout
+====
+
+== 12 factors app
+
+[NOTE.speaker]
+====
+* Les 12 factors app demandent à ce que l'application puisse être configuré de l'exterieur
+* Donc moins votre conf sera profonde dans les couches, plus facile elle sera identifiable et surchargeable
+
+Transition : mais encore
+====
+
+== Centralisation de la configuration
+
+TODO : exemple d'un fichier de conf avec les routes
+
+[NOTE.speaker]
+====
+* Il sera plus facile de la centraliser à un endroit spécifique et hors code
+* Exemple typique :
+** les routes vers les controllers
+** Les stratégie de stockage des object en DB
+
+Transition : Bref, ça a pas mal d'avantages
+====
 
 == Passage des object core vers API et SPI
 
