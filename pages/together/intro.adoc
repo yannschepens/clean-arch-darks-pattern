@@ -1,3 +1,37 @@
-= Et ensemble ?
+= On fait quoi du coup ?
 
-* Reprenons un peu les mauvaises pratiques des deux pattern
+[NOTE.speaker]
+====
+* OK, donc on a deux pattern cool, avec des avantages/inconvénients.
+* On ne va pas revenir dessus
+* Transition : et si on prenait le meilleur des deux mondes.
+====
+
+== Le meilleur des deux mondes ?
+
+[NOTE.speaker]
+====
+* Comme on l'a répété à plusieurs reprises, une architecture doit répondre à un besoin
+* Donc notre approche est plutôt conceptuelle avec une selection des pattern qui nous semblent intéressants dans nos cas d'usage généraux.
+* Attention : Ce n'est pas à prendre tel quel, il faut l'adapter, et globalement faire notre boulot d'architecte.
+* Transition : On va donc proposer une archi qui nous parait pertinente pour un cas d'usage
+====
+
+== Le cas d'usage
+
+[%step]
+* Context client-serveur Web
+* API HTTP (pas forcement REST)
+* Framework springboot
+
+[NOTE.speaker]
+====
+* On va donc vous proposer une archi pour une application :
+* Step 1 : Dans un context client-serveur web, donc synchrone
+* Step 2 : Utilisant donc le protocole HTTP, honnetement que ce soit du HTML, du JSON, ou autre peu importe
+* Step 3 : Sur le framework springboot
+
+* Le dernier point est important car en fonction des framework, on peut choisir d'être plus ou moins lié en fonction de ce que propose le framework et surtout du lien qu'on veut garder avec.
+
+Transition : C'est parti.
+====
