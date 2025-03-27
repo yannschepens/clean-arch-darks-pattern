@@ -86,8 +86,11 @@ Transition : Regardons un peu chaque couche en reprenant mon exemple
 
 == Couche business
 
-* Les données d’un produit qu’on peut copier dans un autre et qu’on peut persister
-* Via une ligne de commande et un appel REST
+[plantuml]
+....
+:User: -> (Copier les données d'un produit dans un autre) : HTTP
+:User: -> (Copier les données d'un produit dans un autre) : Command line
+....
 
 [NOTE.speaker]
 ====

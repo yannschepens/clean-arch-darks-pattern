@@ -940,13 +940,17 @@ Transition : Comme on va chercher à vraiment concevoir un programme, on va part
 
 == Exemple sous-jacent pour les explications
 
-* Les données d'un produit qu'on peut copier dans un autre et qu'on peut persister
-* On mettra des packages pour la clarté de lecture, mais à aucun moment vous n'avez besoin de ça.
+[plantuml]
+....
+:User: -> (Copier les données d'un produit dans un autre) : HTTP
+:User: -> (Copier les données d'un produit dans un autre) : Command line
+....
 
 [NOTE.speaker]
 ====
 
-* Lire l'exemple
+* Les données d'un produit qu'on peut copier dans un autre et qu'on peut persister
+* On mettra des packages pour la clarté de lecture, mais à aucun moment vous n'avez besoin de ça.
 * Disclaimer, on va faire de la conception, donc ça veut evidemment dire que ce ne sera implémenter tel quel, on va surtout présenter les concepts.
 
 * Transition : aller on plonge
