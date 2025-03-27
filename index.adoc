@@ -8,6 +8,7 @@
 :revealjs_defaultTiming: 40
 :docinfo: private
 :revealjs_slideNumber: true
+:imagesbasepath: ../../
 
 [NOTE.speaker]
 ====

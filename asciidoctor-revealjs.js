@@ -12,7 +12,8 @@ const options = {safe: 'safe', backend: 'revealjs', to_dir: distDirPath, mkdirs:
     attributes: {
         'plantuml-server-url': 'http://plantuml:8080',
         'plantuml-fetch-diagram': true,
-        'imagesoutdir': distDirPath
+        'imagesoutdir': distDirPath,
+        'imagesbasepath': './'
     }
 };
 asciidoctor.convertFile('index.adoc', options);

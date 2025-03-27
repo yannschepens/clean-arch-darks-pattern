@@ -1,6 +1,7 @@
 [%notitle]
 = Welcome
-:imagesdir: ../../assets/default/images/intro/
+:imagesbasepath: ../..
+:imagesdir: {imagesbasepath}/assets/default/images/intro/
 
 [NOTE.speaker]
 ====
