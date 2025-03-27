@@ -1,8 +1,16 @@
 = Clean archi VS Hexa
+:imagesbasepath: ../..
+:imagesdir: {imagesbasepath}/assets/default/images/cleanvshexa/
 
 == Une autre archi très utilisé
 
+image:hexa.png[]
+
+[NOTE.speaker]
+====
 * Archi hexa
+* L'image très connu en provenance de chez Octo
+====
 
 == Les mettre théoriquement en opposition
 
