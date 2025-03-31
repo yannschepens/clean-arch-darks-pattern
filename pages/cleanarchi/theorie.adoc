@@ -1017,6 +1017,17 @@ On pose un pattern repository, normalement vous le connaissez tous, on va pas pa
 
 Cette couche est relativement simple d'un point de vue modélisation mais attention à ne pas mélanger le code métier et le code de l'application (Data VS Interaction d'un point de vue DCI ou BCE)
 
+Transition : Allons voir niveau code ce que ça donne
+====
+
+== DEMO TIME !
+
+[NOTE.speaker]
+====
+
+* Mise en place de la structure
+* Mise en place du core business
+
 Transition : Passons au code qui défini la raison d'exister de notre application.
 ====
 
@@ -1219,9 +1230,19 @@ Pour rappel, son role est d'orchestrer les différents objects pour résoudre le
 
 On peut très bien avoir des use cases qui font appel à plusieurs classes métier, envoyer des notifications, etc.
 
-Transition : Passons à la couche suivante
+
+Transition : Allons voir niveau code ce que ça donne
 ====
 
+== DEMO TIME !
+
+[NOTE.speaker]
+====
+
+* Mise en place des Use cases
+
+Transition : Passons à la couche suivante
+====
 
 == Interface adapters
 
@@ -1656,6 +1677,16 @@ package spi {
 Même si chaque couche est plutôt propre et clair, on voit que la structure se complexifie.
 Mais on regarde attentivement, les flèches vont bien dans le bon sens, on respecte le principe de role et on a des inversion de dépendances aux bons endroits.
 
+Transition : Voyons notre implementation de tout ça
+====
+
+== DEMO TIME !
+
+[NOTE.speaker]
+====
+
+* Mise en place des Controllers et repository concrete
+
 Transition : Ok, l'application, au sens Clean Archi, est prête, maintenant branchons ça avec le framework.
 ====
 
@@ -1941,7 +1972,17 @@ Donc en théorie, il faut utiliser les fichiers de configuration ou de la config
 
 Ou utiliser les annotations du langage.
 
-Transition : maintenant on a fini avec la couche framework
+Transition : maintenant on a fini avec la couche framework, Voyons notre implementation de tout ça
+====
+
+== DEMO TIME !
+
+[NOTE.speaker]
+====
+
+* Mise en place du branchement avec les controllers et le framework
+
+Transition : Ok, l'application, au sens Clean Archi, est prête, maintenant branchons ça avec le framework.
 ====
 
 == C'est fini ?
@@ -2248,7 +2289,17 @@ On rajoute nos deux implémentation, une en JSON pour le controller rest et un a
 
 Pour le coup, le presenter a du sens ici.
 
-Transition : maintenant ce flow de control mis en place, branchons le avec le reste.
+Transition : Voyons l'implem' du flow de control
+====
+
+== DEMO TIME !
+
+[NOTE.speaker]
+====
+
+* Mise en place du branchement avec les controllers et le framework
+
+Transition :  maintenant ce flow de control mis en place, branchons le avec le reste.
 ====
 
 [%notitle]
