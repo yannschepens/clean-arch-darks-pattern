@@ -1,1 +1,12 @@
 = End
+
+== Références
+
+* Articles :
+** https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html[The Clean Code Blog - The Clean Architecture]
+** https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html[The Clean Code Blog - Screaming Architecture]
+** http://www.plainionist.net/Implementing-Clean-Architecture/[Plainionist - How to implement the Clean Architecture?]
+** https://marabesi.com/software-engineering/clean-architecture.html[Clean architecture - Hexagonal architecture, Screaming architecture, DCI, BCE]
+** https://kahere.academy/tutorial/comprendre-la-clean-architecture[Comprendre la clean architecture]
+* Conférences :
+** https://www.youtube.com/watch?v=3Zl6kA1uilU[Adoptez la clean archigonale - Christophe Breheret-Girardin]

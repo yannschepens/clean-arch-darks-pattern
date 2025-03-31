@@ -13,7 +13,7 @@
 [NOTE.speaker]
 ====
 [YSC] +
-Bonjour à tous et bienvenue dans cette session grand format autour de nos architectures logicielles.
+Bonjour à tous et bienvenu dans cette session grand format autour de nos architectures et leurs effets indésirables.
 ====
 
 include::pages/intro/index.adoc[]

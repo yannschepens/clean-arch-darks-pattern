@@ -1,61 +1,52 @@
 = Clean architecture
 
-== Historique rapide
-
-[%step]
-* Robert C. Martin
-* Article de blog en 2012 : https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
-* Livre 2017 : "Clean Architecture: A Craftsman's Guide to Software Structure and Design"
+[.image--cover]
+image::../../assets/default/images/clean-archi/clean-archi-book.jpg[]
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
-Ecrit par Robert C. Martin (aka Uncle Bob).
+* Ecrit par Robert C. Martin (aka Uncle Bob).
+* Article de blog en 2012 : https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+* Livre 2017 : "Clean Architecture: A Craftsman's Guide to Software Structure and Design"
 
-D'abord un post de blog en 2012
-
-Puis un livre en 2017
 ====
 
-== Nous par rapport à la clean archi
+== Nos sources principales
+
+[%step]
+* https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html[The Clean Code Blog - The Clean Architecture]
+* https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html[The Clean Code Blog - Screaming Architecture]
+* http://www.plainionist.net/Implementing-Clean-Architecture/[Plainionist - How to implement the Clean Architecture?]
+
+[NOTE.speaker]
+====
+[NGI] +
 
 * Curiosité
 * Experience
 * BEAUCOUP DE QUESTIONS !
 
-[NOTE.speaker]
-====
-[NGI]
-
-* Attention, on a pas lu le bouquin, on s'appuie sur nos lectures, applications et tests multiples.
-* Curiosité
-* Des projets qu'on a croisé
-** Les samples pour comprendre : tous différents
-** Peu importe le langage et le framework
-* Des projets tests
-* Des projets qui partent en prod avec cette archi à notre initiative
-
-Source :
-
-* https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
-* https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html
-* http://www.plainionist.net/Implementing-Clean-Architecture/
-
+* Attention, on a pas lu le livre
+* Mais
+** On s'appuie sur nos lectures, d'article sur des blogs comme le clean coder, de Robert Martin également applications
+** Des tests multiples dans des implémentations.
+** Quelques conférences sur le sujet, mais ce sera plus dans la dernière partie du deepdive
 ====
 
-== Prisme d'étude
+== Prisme du cas d'usage
+
+Pour la majorité d'entre nous, nous travaillons sur des applications web...
 
 [%step]
-* Web
-** Client / Serveur
-** Donc synchrone
-* HTTP + JSON
+* Client / Serveur
+* Synchrone
+* HTTP + *JSON*
 
 [NOTE.speaker]
 ====
-[NGI]
-
+[NGI] +
 Attention, dans nos jobs, on adresse une toute toute toute petite partie du monde développement.
 Sur un cas d'usage très particulier.
 
@@ -79,7 +70,7 @@ La mise en pratique
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 Deux aspects à bien différencier :::
 Nous vous parlerons de pratiques "By the book" +
@@ -87,6 +78,6 @@ Et de pratiques "adaptées" prenant en compte notre contexte.
 
 Prise en compte des compétences des équipes
 
-Transition : Mais rentrons dans le concret, enfin la théorie.
+Et nous allons commencer justement par la théorie...
 ====
 

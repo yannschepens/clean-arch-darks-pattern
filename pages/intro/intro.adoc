@@ -1,7 +1,7 @@
 [%notitle]
 = Welcome
-:imagesbasepath: ../..
-:imagesdir: {imagesbasepath}/assets/default/images/intro/
+
+image::../../assets/default/images/_all/abeille.png[Une abeille dans une alvéole]
 
 [NOTE.speaker]
 ====
@@ -12,6 +12,8 @@ include::../story.adoc[tag=accueil]
 [%notitle]
 == Pourquoi ?
 
+image::../../assets/default/images/_all/alveoles-coule.png[Des alvéoles qui fondent]
+
 [NOTE.speaker]
 ====
 [NGI] +
@@ -20,6 +22,8 @@ include::../story.adoc[tag=indésirable]
 
 [%notitle]
 == Pourquoi ?
+
+image::../../assets/default/images/_all/cercles.png[Cercles concentriques]
 
 [NOTE.speaker]
 ====
@@ -46,20 +50,20 @@ include::../story.adoc[tag=participé]
 
 a|
 [.intro]
-image::thomas-square.png[Thomas]
+image::../../assets/default/images/intro/thomas-square.png[Thomas]
 [.name]
 Thomas Blaisot
 [.role]
 Tech Lead +
 @onepoint
 [.etech-logo]
-image::onepoint-black.png[onepoint]
+image::../../assets/default/images/intro/onepoint-black.png[onepoint]
 
 a|
 [.intro-title]
 Phrase de Thomas
 [.intro-event]
-image::thomas.png[logos-thomas]
+image::../../assets/default/images/intro/thomas.png[logos-thomas]
 
 |===
 
@@ -79,20 +83,20 @@ include::../story.adoc[tag=thomas]
 
 a|
 [.intro]
-image::yann-square.png[yann]
+image::../../assets/default/images/intro/yann-square.png[yann]
 [.name]
 Yann Schepens
 [.role]
 Tech Lead +
 @onepoint
 [.etech-logo]
-image::onepoint-black.png[onepoint]
+image::../../assets/default/images/intro/onepoint-black.png[onepoint]
 
 a|
 [.intro-title]
 15 ans dans le web, puis dans le devops
 [.intro-event]
-image::yann-logos.png[logos-yann]
+image::../../assets/default/images/intro/yann-logos.png[logos-yann]
 
 |===
 
@@ -119,21 +123,21 @@ include::../story.adoc[tag=yann]
 
 a|
 [.intro]
-image::nicolas-square.png[Nicolas]
+image::../../assets/default/images/intro/nicolas-square.png[Nicolas]
 [.name]
 Nicolas Giraud
 [.role]
 Tech Lead +
 @onepoint
 [.etech-logo]
-image::onepoint-black.png[onepoint]
+image::../../assets/default/images/intro/onepoint-black.png[onepoint]
 
 a|
 [.intro-title]
 15 ans dans le dév Java pour apprendre que faire simple, c'est
 compliqué.
 [.intro-event]
-image::nico.png[logos-nico]
+image::../../assets/default/images/intro/nico.png[logos-nico]
 
 |===
 

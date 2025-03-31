@@ -1,18 +1,12 @@
-= La théorie
-:imagesbasepath: ../..
-:imagesdir: {imagesbasepath}/assets/default/images/clean-archi/
-
+[%notitle]
+= Clean archi
 :toc:
 
-[%notitle]
-== Clean archi
-
-image::clean-archi.png[]
+image::../../assets/default/images/clean-archi.png[]
 
 [NOTE.speaker]
 ====
-[YSC]
-
+[YSC] +
 Le schéma le plus connu. On va le reprendre en détails.
 
 Mais avant, il faut comprendre quelques patterns d'archi important sur lequels sont basé la clean archi.
@@ -34,43 +28,37 @@ Ceci dit, continuons.
 
 [NOTE.speaker]
 ====
-[YSC]
-
-Au nombre de 4, ce sont les inspirations principales pour le développement, la création et compréhension de la clean archi. C'est un peu la base de la clean archi.
+[YSC] +
+Au nombre de 4, ce sont les bases principales pour le développement, la création et compréhension de la clean archi. C'est un peu la base de la clean archi.
 
 * Hexagonal architecture / Onion architecture
 * Screaming architecture
 * DCI (Data, Context and Interaction)
 * BCE (Boundary, Control, Entity)
 
-* Sources :
-** Principalement : https://marabesi.com/software-engineering/clean-architecture.html
-** https://kahere.academy/tutorial/comprendre-la-clean-architecture
-
 Transition : commençons par l'onion/hexa, et c'est Thomas qui prend le relai
 ====
 
 == Hexagonal / Onion
 
+image::../../assets/default/images/clean-archi/hexa-base.png[]
+
+
 [cols=2,frame=none]
 |===
-a|image:hexa.png[]
-a|image:onion.png[]
+a|image:../../assets/default/images/clean-archi/hexa.png[]
+a|image:../../assets/default/images/clean-archi/onion.png[]
 |===
 
 [NOTE.speaker]
 ====
-[TBL]
+[NGI] +
+Par contre, en ce qui concerne l'archi hexa, nous entrerons dans les détails un peu plus tard, +
+Dans l'immédiat, retenons que c'est une organisation qui, comme le Domain Driven Design, vise à remettre le code métier au centre.
 
-On se penchera plus tard précisement sur l'architecture hexagonale.
+Elle s'appuie sur l'inversion de dépendance, le D dans les pratiques SOLID, pour casser les liaisons fortes entre le métier et les couches techniques.
 
-Mais globalement, on remet le code métier au centre.
-
-C'est une pratique principalement issue du DDD mais on en reparlera plus tard.
-
-On s'appuie sur l'inversion de dépendance pour casser les liaisons fortes avec les couches techniques
-
-Transition : Par contre, on va en profiter pour revoir l'architecture en onions, et pour ça, on va partir d'un modèle MVC
+Pourtant, Yann va profiter de ce moment pour identifier les impacts de ces principes, et pour ça, partons d'un modèle MVC...
 ====
 
 [%notitle]
@@ -95,8 +83,8 @@ package DataAccessLayer {
     class Repository
 }
 
-Controller -> View: "Use to present"
-FrontController --> Controller: "Use to respond user request"
+Controller --> View: "Use to present"
+FrontController -> Controller: "Use to respond user request"
 Controller -> Service: "Use to manipulate model"
 Service ..> Model: "Manipulate model"
 Service -> Repository: "Use to store data"
@@ -107,8 +95,7 @@ Service -> Repository: "Use to store data"
 
 [NOTE.speaker]
 ====
-[TBL]
-
+[TBL] +
 C'est un model MVC concret et globalement utilisé. Pas le MVC d'école
 
 Explication du schema en partant du front controller à base de "dépend de l'implementation de".
@@ -136,7 +123,7 @@ package Business {}
 package View {}
 package DataAccess {}
 
-Controller -> View: depends on
+Controller --> View: depends on
 Controller -> Business: depends on
 Business -> DataAccess: depends on
 
@@ -145,11 +132,10 @@ Business -> DataAccess: depends on
 
 [NOTE.speaker]
 ====
-[TBL]
-
+[TBL] +
 Si on suit la suite des dépendances, on voit que tout dépend de l'implémentation du DataAccess (les ORM globalement).
 
-On va chercher à remettre le business au centre (pour plein de bonne raison qu'on ne devrait pas avoir à expliquer dans cette conf')
+On va chercher à remettre le business au centre, pour plein de bonne raison, mais on va partir du principe dans cette présentation que vous en êtes convaincu.
 
 Transition : C'est une des origines de l'architecture en onion
 ====
@@ -172,6 +158,9 @@ DataAccess .|> DataAccessInterface
 @enduml
 ....
 
+[%step]
+image::../../assets/default/images/clean-archi/hexa-onion.png[width=60%]
+
 [NOTE.speaker]
 ====
 [TBL]
@@ -180,6 +169,8 @@ Voici globalement l'approche de l'architecture en onion.
 
 On va s'appuyer sur l'inversion de dépendances pour casser la dépendance du coeur vers l'access aux données.
 
+[NGI] +
+Et ce pourquoi on rapproche l'onion de l'hexagonal dans notre présentation c'est que si on reprend le schéma, on a bien ces éléments.
 Transition : si on reprend notre diagramme de classe ça donne ça.
 ====
 
@@ -226,7 +217,6 @@ Controller .> ViewInterface: "Use to present"
 [NOTE.speaker]
 ====
 [TBL]
-
 Concrètement, ça donne ça, on voit qu'on pose de l'inversion de dépendances entre les couches.
 
 Explication du schéma en partant du front controller.
@@ -242,8 +232,7 @@ __"Your architectures should tell readers about the system, not about the framew
 
 [NOTE.speaker]
 ====
-[NGI]
-
+[NGI] +
 * On nomme les choses pour comprendre de quoi il s'agit et ce qu'elles font
 
 source : https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html

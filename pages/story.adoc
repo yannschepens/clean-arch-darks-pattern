@@ -6,13 +6,13 @@ Au-delà de ces théories, nous avons commencé à tenter de les mettre en place
 //end::accueil[]
 
 //tag::indésirable[]
-Alors bien sur nous avons rencontré quelques effets indésirables, surtout lorsque ces architectures se sont confrontées à différentes réalités telles que nos frameworks ou nos équipes pour qui ces concepts étaient nouveaux. +
+Alors bien sur nous avons rencontré quelques effets indésirables, surtout lorsque ces architectures se sont confrontées à différentes réalités telles que nos frameworks ou nos équipes, pour qui ces concepts étaient nouveaux. +
 Nous avons poursuivi dans cette voie, et pourtant ces architectures ne répondaient pas aux enjeux de nos produits, et d'autres théories sont apparues pour y répondre.
 //end::indésirable[]
 
 //tag::clean[]
-Parmi ces concepts, la Clean Architecture est désormais une des plus populaires, et nous l'avons vu entrée en application, en parallèle de nos architectures hexagonales. +
-Parfois même avez-vous peut être assistés à des débats d'expert opposants les deux concepts ? Ou, visant à expliquer que l'implémentation de l'architecture n'était pas correcte ?
+Parmi ces concepts, nous avons vu la Clean Architecture gagner en popularité, en parallèle de l'adoption d'architectures hexagonales par de plus en plus de projets. +
+Parfois même avez-vous peut-être suivi à des débats d'expert opposants les deux concepts ? Ou, visant à expliquer que l'implémentation, clean ou hexagonale, n'était pas correcte ?
 //end::clean[]
 
 //tag::participé[]
@@ -39,5 +39,9 @@ C'est parti !
 
 == La Clean Architecture
 
+//tag::livre[]
+La clean
+Rentrons immédiatement dans le vif du sujet et regardons tout de suite d'où vient la Clean Architecture, et ce qu'elle propose.+
+//end::livre[]
 
 
