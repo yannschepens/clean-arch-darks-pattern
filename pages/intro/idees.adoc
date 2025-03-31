@@ -1,16 +1,5 @@
 = Idées
 
-== Ce qui nous amenez à proposer le deepdive
-
-* Curiosité
-* Des projets où on nous l'a imposé
-** MEAE
-* Des projets qu'on a croisé
-** Les samples pour comprendre tous différents
-** Peu importe le langage et le framework
-* Des projets tests
-* Des projets qui partent en prod avec cette archi à notre initiative
-
 == Disclaimer avant de commencer
 
 * On va prendre notre temps

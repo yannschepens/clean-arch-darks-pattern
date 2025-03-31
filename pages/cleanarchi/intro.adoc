@@ -9,6 +9,8 @@
 
 [NOTE.speaker]
 ====
+[NGI]
+
 Ecrit par Robert C. Martin (aka Uncle Bob).
 
 D'abord un post de blog en 2012
@@ -18,12 +20,29 @@ Puis un livre en 2017
 
 == Nous par rapport à la clean archi
 
+* Curiosité
+* Experience
+* BEAUCOUP DE QUESTIONS !
+
+[NOTE.speaker]
+====
+[NGI]
+
 * Attention, on a pas lu le bouquin, on s'appuie sur nos lectures, applications et tests multiples.
+* Curiosité
+* Des projets qu'on a croisé
+** Les samples pour comprendre : tous différents
+** Peu importe le langage et le framework
+* Des projets tests
+* Des projets qui partent en prod avec cette archi à notre initiative
+
+Source :
 
 * https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
 * https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html
 * http://www.plainionist.net/Implementing-Clean-Architecture/
 
+====
 
 == Prisme d'étude
 
@@ -35,6 +54,8 @@ Puis un livre en 2017
 
 [NOTE.speaker]
 ====
+[NGI]
+
 Attention, dans nos jobs, on adresse une toute toute toute petite partie du monde développement.
 Sur un cas d'usage très particulier.
 
@@ -43,7 +64,6 @@ La Clean archi s'adresse à l'ensemble du monde du développement, donc forcemen
 
 [%notitle]
 == Code théorique VS code défensif
-
 
 [cols="3,1,3",frame=none,grid=none]
 |===
@@ -59,10 +79,14 @@ La mise en pratique
 
 [NOTE.speaker]
 ====
+[NGI]
+
 Deux aspects à bien différencier :::
 Nous vous parlerons de pratiques "By the book" +
 Et de pratiques "adaptées" prenant en compte notre contexte.
 
 Prise en compte des compétences des équipes
+
+Transition : Mais rentrons dans le concret, enfin la théorie.
 ====
 
