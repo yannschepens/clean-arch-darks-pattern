@@ -1,40 +1,54 @@
 = En pratique
 
-== On va appliquer la théorie tel quel
+== Dans la réalité ?
 
-== On reprend notre exemple
+[NOTE.speaker]
+====
+[NGI]
 
-== Application de la théorie
+* Ok, on a vu un peu le foutoir que ça peut être
 
-* Clean arch pur
-* Schéma
+* Pour que les équipes, même les plus aguerri, il est facile de faire n'importe quoi, dont des débordements de couche.
+====
 
-== Démo sans découpage domaine
-
-* Organisation "au doigt mouillé" des fichiers en package
-
-== Stratégie de découpage
-
-* DDD
-
-== Démo découpage domaine
-
-== Mise en place de l'organisation du code : Thomas/Nico
-
-* Organisation en module/package
-** Schéma
-
-== Démo
 
 == Code défensif : Nico
 
 * Sous découpage, limitation aux interfaces
 
-== Démo
+[NOTE.speaker]
+====
+[NGI]
+
+* Principes du code défensif
+====
+
+== Démo ?
+
+[NOTE.speaker]
+====
+[NGI]
+
+* Demo ?
+====
 
 == Métriques
 
+[NOTE.speaker]
+====
+[NGI]
+
+Comptez les classes, éléments de code en plus.
+====
+
 == Prise de recul
+
+[NOTE.speaker]
+====
+[NGI]
 
 * On sort les mauvaises pratiques
 * Globalement, les mauvaises pratiques sont surtout des applications à l'aveugle de la théorie => approche dogmatique
+
+Transition : On a listé tout un tas de mauvaises pratiques en vue ce qu'on vient de vous montrer, Yann tu peux introduire le sujet ?
+====

@@ -2608,5 +2608,5 @@ Transition : Mais surtout
 
 * On l'a dit plus tôt, les patterns d'archi ne parlent pas d'organisation de code
 
-Transition : Implémentons ça maintenant
+Transition : On a vu l'implem' by the book, donc sans structure, mais il y a point à faire avec la réalité : Nico ?
 ====
