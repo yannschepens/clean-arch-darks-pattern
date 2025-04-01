@@ -1,7 +1,5 @@
 [%notitle]
 = Welcome
-:imagesbasepath: ../..
-:imagesdir: {imagesbasepath}/assets/default/images/
 
 image::_all/abeille.png[Une abeille dans une alvéole]
 

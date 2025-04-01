@@ -1,6 +1,4 @@
 = Clean architecture
-:imagesbasepath: ../..
-:imagesdir: {imagesbasepath}/assets/default/images/
 
 [.image--cover]
 image::clean-archi/clean-archi-book.jpg[]

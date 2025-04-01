@@ -1,6 +1,4 @@
 = Clean archi VS Hexa
-:imagesbasepath: ../..
-:imagesdir: {imagesbasepath}/assets/default/images/
 
 == Une autre archi très utilisé
 

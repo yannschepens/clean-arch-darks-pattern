@@ -4,7 +4,7 @@
 :imagesdir: {imagesbasepath}/assets/default/images/
 :toc:
 
-image::clean-archi/clean-archi/clean-archi.png[]
+image::clean-archi/clean-archi.png[]
 
 [NOTE.speaker]
 ====
