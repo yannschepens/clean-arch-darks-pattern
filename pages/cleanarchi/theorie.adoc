@@ -4,7 +4,7 @@
 :imagesdir: {imagesbasepath}/assets/default/images/
 :toc:
 
-image::clean-archi/clean-archi.png[]
+image::clean-archi/clean-archi/clean-archi.png[]
 
 [NOTE.speaker]
 ====
@@ -38,7 +38,7 @@ Au nombre de 4, ce sont les bases principales pour le développement, la créati
 * DCI (Data, Context and Interaction)
 * BCE (Boundary, Control, Entity)
 
-Transition : commençons par l'onion/hexa, et c'est Thomas qui prend le relai
+Prenons-les dans l'ordre...
 ====
 
 == Hexagonal / Onion
@@ -46,11 +46,12 @@ Transition : commençons par l'onion/hexa, et c'est Thomas qui prend le relai
 image::clean-archi/hexa-base.png[]
 
 
-[cols=2,frame=none]
-|===
-a|image:clean-archi/hexa.png[]
-a|image:clean-archi/onion.png[]
-|===
+//TODO: @Yann On n'explique pas vraiment l'onion, et balancer les deux schéma comme ça c'est indigeste :/
+//[cols=2,frame=none]
+//|===
+//a|image:clean-archi/hexa.png[]
+//a|image:clean-archi/onion.png[]
+//|===
 
 [NOTE.speaker]
 ====
@@ -60,7 +61,7 @@ Dans l'immédiat, retenons que c'est une organisation qui, comme le Domain Drive
 
 Elle s'appuie sur l'inversion de dépendance, le D dans les pratiques SOLID, pour casser les liaisons fortes entre le métier et les couches techniques.
 
-Pourtant, Yann va profiter de ce moment pour identifier les impacts de ces principes, et pour ça, partons d'un modèle MVC...
+Profitons de ce moment pour identifier les impacts de ces premiers principes, et pour ça, partons d'un modèle MVC...
 ====
 
 [%notitle]
@@ -97,7 +98,7 @@ Service -> Repository: "Use to store data"
 
 [NOTE.speaker]
 ====
-[TBL] +
+[NGI] +
 C'est un model MVC concret et globalement utilisé. Pas le MVC d'école
 
 Explication du schema en partant du front controller à base de "dépend de l'implementation de".
@@ -134,7 +135,7 @@ Business -> DataAccess: depends on
 
 [NOTE.speaker]
 ====
-[TBL] +
+[NGI] +
 Si on suit la suite des dépendances, on voit que tout dépend de l'implémentation du DataAccess (les ORM globalement).
 
 On va chercher à remettre le business au centre, pour plein de bonne raison, mais on va partir du principe dans cette présentation que vous en êtes convaincu.
@@ -155,7 +156,7 @@ package BusinessLayer {
 package DataAccess {}
 
 Entrypoints -> BusinessLayer
-DataAccess .|> DataAccessInterface
+DataAccessInterface <|. DataAccess
 
 @enduml
 ....
@@ -165,15 +166,14 @@ image::clean-archi/hexa-onion.png[width=60%]
 
 [NOTE.speaker]
 ====
-[TBL] +
-
+[NGI] +
 Voici globalement l'approche de l'architecture en onion.
 
 On va s'appuyer sur l'inversion de dépendances pour casser la dépendance du coeur vers l'access aux données.
 
-[NGI] +
 Et ce pourquoi on rapproche l'onion de l'hexagonal dans notre présentation c'est que si on reprend le schéma, on a bien ces éléments.
-Transition : si on reprend notre diagramme de classe ça donne ça.
+
+Reprenons le diagramme MVC d'orgine et voyons les changements...
 ====
 
 [%notitle]
@@ -189,6 +189,7 @@ package Entrypoints {
         class Controller
         interface ViewInterface
     }
+
     package ViewLayer {
         class View
     }
@@ -204,42 +205,44 @@ package DataAccess {
     }
 }
 
-Repository ..|> DataAccessInterface
-View ..|> ViewInterface
 
-FrontController --> Controller: "Use to respond user request"
+View .|> ViewInterface
+
 Controller -> Service: "Use to manipulate model"
+FrontController --> Controller: "Use to respond user request"
 Service ..> Model: "Manipulate model"
 Service .> DataAccessInterface: "Use to store data"
 Controller .> ViewInterface: "Use to present"
+
+Repository .|> DataAccessInterface
 
 @enduml
 ....
 
 [NOTE.speaker]
 ====
-[TBL] +
+[NGI] +
 Concrètement, ça donne ça, on voit qu'on pose de l'inversion de dépendances entre les couches.
 
 Explication du schéma en partant du front controller.
 
 Expliquer la partie inversion de dépendance avec la view qui peut permettre d'avoir plusieurs façons de présenter l'information. (ex. XML, JSON, HTML, Command, etc...)
 
-Transition : bon l'architecture en onion vous devriez connaitre, passons sur un des 4 patterns un peu moins connu, Nico enchaine.
+Voilà ce qu'on peut dire sur le pattern Onion. Nous reviendrons uin peu plus tard de facon plus détaillé sur l'éhexagone, mais avant ça on commence à voir un problème se poser : Notre architecture comporte beaucoup de nommages techniques, potentiellement complexe.  +
+Une idée pour y remédier ?
 ====
 
 == Screaming archi
 
+[%step]
 __"Your architectures should tell readers about the system, not about the frameworks you used in your system."__ Uncle Bob
 
 [NOTE.speaker]
 ====
-[NGI] +
+[TBL] +
 * On nomme les choses pour comprendre de quoi il s'agit et ce qu'elles font
 
-source : https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html
-
-Transition : je rajouterai même un élément supplémentaire
+Et Yann rajouterait même un élément supplémentaire...
 ====
 
 == Screaming archi
@@ -248,8 +251,7 @@ __"Your architectures should tell readers about the system, not about the framew
 
 [NOTE.speaker]
 ====
-[NGI] +
-
+[TBL] +
 Le nommage doit être fonctionnel et adapté à la couche d'abstraction. Si vous avez besoin d'être technique, c'est que ce n'est pas clair ou que ça doit aller dans la documentation.
 
 Transition : l'aspect screaming peut s'appliquer dans au moins 2 aspects du code
@@ -277,7 +279,7 @@ package ScreamingNaming {
 
 [NOTE.speaker]
 ====
-[NGI] +
+[TBL] +
 
 D'abord dans le nommage des classes.
 
@@ -305,13 +307,13 @@ package BasicNaming {
 
 package ScreamingNaming {
     package ProductRestApi {}
-    package ProductManagementBusiness {}
+    package ProductManagement {}
     package ProductStorage {}
-    package ProductNotificationProvider {}
+    package NotificationProvider {}
 
-    ProductRestApi --[hidden]> ProductManagementBusiness
-    ProductManagementBusiness --[hidden]> ProductStorage
-    ProductStorage -[hidden]> ProductNotificationProvider
+    ProductRestApi --[hidden]> ProductManagement
+    ProductManagement --[hidden]> ProductStorage
+    ProductStorage -[hidden]> NotificationProvider
 }
 
 @enduml
@@ -327,11 +329,14 @@ Au lieu de controller, qui veut tout est rien dire, on va privilegier ProductRes
 
 Idem pour le business, etc...
 
-Transition : Le screaming, c'est hyper compliqué, comme tout challenge autour du nommage. Passons au pattern suivant et c'est Yann qui va vous présenter ça.
+Vous l'avez vu, si nommer semble toujours évident, nous savons que c'est un des éléments les plus difficiles de notre métier. Le screaming ne fait donc pas exception, et vous demandera de la réflexion permanante dans vos réalisations.
+
+Et pourtant la complexité arrive...
 ====
 
 == DCI Paradigm
 
+[%step]
 * Data : Domain model
 * Context : Use cases
 * Interaction : Roles thats objects play
@@ -340,7 +345,6 @@ Transition : Le screaming, c'est hyper compliqué, comme tout challenge autour d
 [NOTE.speaker]
 ====
 [YSC] +
-
 DCI, c'est pas vraiment un pattern, c'est plutôt un paradygm, une façon d'aborder la conception
 
 Data, context and interaction
@@ -350,25 +354,21 @@ Data, context and interaction
 * To help software developers reason about system-level state and behavior instead of only object state and behavior;
 * To support an object style of thinking that is close to programmers' mental models, rather than the class style of thinking that overshadowed object thinking early in the history of object-oriented programming languages.
 
-Source : https://en.wikipedia.org/wiki/Data,_context_and_interaction
-
-Transition : Donc un des aspects les plus important dans ce paradygm ce sont les roles, et on va faire une digression assez importante nécessaire pour la compréhension de la clean archi.
+Transition : Donc un des aspects les plus importants dans ce paradigme ce sont les roles, et on va faire une digression assez importante nécessaire pour la compréhension de la clean archi.
 ====
 
 == Role oriented programming
 
 [NOTE.speaker]
 ====
-[YSC] +
+[YSC] - Source Wikipedia
 
 * On retrouve ici un aspect de SOLID : le côté single responsabilité. Cette object n'a qu'un et seul role/raison de changer. Et, ici, on applique cette règle dans un contexte.
-* On va réflechir notre nommage en fonction du role d'un élément dans une action précise
+* On va réfléchir notre nommage en fonction du role d'un élément dans une action précise
 * Qui intéragisse les uns avec les autres
 * De ma compréhension, c'est surtout une logique de nommage
-* Mais aussi le fait que nos models redeviennent intelligent, on sort des habitudes d'utiliser des entités/modeles anémique.
+* Mais aussi le fait que nos models redeviennent intelligent, on sort des habitudes d'utiliser des entités/modèles anémiques.
 * On peut pousser la logique jusqu'à la ségrégation d'interface de SOLID et les principes de séparation of concern
-
-* Source : https://en.wikipedia.org/wiki/Role-oriented_programming
 
 Transition : Voyons comment appliquer cette approche sur un exemple
 ====
@@ -529,10 +529,10 @@ Transition : On va plutôt se concentrer sur les deux autres éléments, dont le
 ====
 [YSC] +
 
-Le paradygm est assez clair cette partie :
+Le paradigme est assez clair cette partie :
 
 * Context : Un ou plusieurs use cases
-* Contiennent des algorithmes qui utilise des objects avec un certain role
+* Contiennent des algorithmes qui utilisent des objects avec un certain role
 * Un object peut avoir plusieurs roles
 
 Transition : mais prenons un exemple quand même
@@ -664,14 +664,15 @@ package Model {
     class Product {}
 }
 
-ProductProxy -> Product
-ProductProxy -|> Product
 
 ProductProxy ..|> SourceProduct
 ProductProxy ..|> TargetProduct
 
 ProductCopier ..> SourceProduct: Product with role : source
 ProductCopier ..> TargetProduct: Product with role : target
+
+ProductProxy ---> Product
+ProductProxy --|> Product
 
 @enduml
 ....
@@ -912,13 +913,14 @@ La structure et le découpage des différentes couches de la clean archi découl
 [NOTE.speaker]
 ====
 [YSC] +
+Lire le texte
 
-* Lire le texte
-* Transition : on a presque fini de revoir les pattern principaux, on y est presque, mais d'abord un petit pas de côté. Allez j'arrète et laisse la main Thomas.
+Transition : on a presque fini de revoir les pattern principaux, on y est presque, mais d'abord un petit pas de côté. Allez j'arrète et laisse la main Thomas.
 ====
 
 == DDD : Petit pas de côté
 
+[%step]
 * Patterns Stratégiques
 * Patterns Tactiques
 
@@ -940,41 +942,43 @@ https://vaadin.com/blog/ddd-part-2-tactical-domain-driven-design
 https://redis.io/glossary/domain-driven-design-ddd/
 ====
 
-== DDD : Petit pas de côté
+== DDD : Patterns Stratégiques
 
-* Patterns Stratégiques
-** Les Usages (par les utilisateur, client, employés...)
-** Les Termes et leur sens (Language Domaine)
-** Les Exigences et Contraintes
-** Les Personnes qui exploitent le métier
+* Les Usages (par les utilisateur, client, employés...)
+* Les Termes et leur sens (Language Domaine)
+* Les Exigences et Contraintes
+* Les Personnes qui exploitent le métier
 
-Découpage en Domaines et Sous Domaines
+[%step]
+=> Découpage en Domaines et Sous Domaines
 
 [NOTE.speaker]
 ====
 [TBL] +
+Alors malheureusement, nous n'auront pas le temps de rentrer dans les détails.
 
 Les patterns stratégiques du DDD sont complétement applicables à la clean archi
 ====
 
-== DDD : Petit pas de côté
+== DDD : Patterns Tactiques
 
-* Patterns Tactiques
-** Modelisation du domaine et Ubiquitous Language: La colonne vertébrale
-** Bounded Context: limite le cadre d'application d'un modèle domaine
-** Context Map: décrit le flux de modèles entres contextes. Vue d'ensemble du système
+* Modelisation du domaine et Ubiquitous Language: La colonne vertébrale
+* Bounded Context: limite le cadre d'application d'un modèle domaine
+* Context Map: décrit le flux de modèles entres contextes. Vue d'ensemble du système
 
 [NOTE.speaker]
 ====
 [TBL] +
+Et les patterns tactiques...
 
+Mais ici, le but est de vous mettre en avant qu'une clean archi étant orienté Métier, et plus précisément Domaine (Bounded Context), c'est un complément indispensable dans vos conceptions si vous voulez tendre vers les clean archi.
 
-Transition : il est grand Temps de parler de clean archi avec Nico.
+Transition : Maintenant assemblons tout celà...
 ====
 
 == Retour sur la clean archi
 
-image::clean-archi/clean-archi.png[]
+image::../../assets/default/images/clean-archi/clean-archi/clean-archi.png[]
 
 [NOTE.speaker]
 ====
@@ -1026,7 +1030,7 @@ Transition : Comme on va chercher à vraiment concevoir un programme, on va part
 
 == Entreprises business rules
 
-image::clean-archi/clean-archi-layered-step-1.png[]
+image::../../assets/default/images/clean-archi/clean-archi/clean-archi-layered-step-1.png[]
 
 [NOTE.speaker]
 ====
@@ -1090,7 +1094,7 @@ Transition : Allons voir niveau code ce que ça donne, et c'est Thomas au clavie
 
 [NOTE.speaker]
 ====
-[TBL] +
+[NGI] +
 
 * Mise en place de la structure
 * Mise en place du core business
@@ -1100,7 +1104,7 @@ Transition : Passons au code qui défini la raison d'exister de notre applicatio
 
 == Application business rules
 
-image::clean-archi/clean-archi-layered-step-2.png[]
+image::../../assets/default/images/clean-archi/clean-archi/clean-archi-layered-step-2.png[]
 
 
 [NOTE.speaker]
@@ -1277,7 +1281,6 @@ class Product {
 [NOTE.speaker]
 ====
 [YSC] +
-
 Généralement, vu qu'on est dans de la programmation pur POO, les entités ne sont pas juste des porteuses d'informations, elles portent aussi la logique métier => comme indiqué dans l'exemple.
 
 Transition : Pourquoi tu cherches à nous perdre alors ?
@@ -1288,7 +1291,6 @@ Transition : Pourquoi tu cherches à nous perdre alors ?
 [NOTE.speaker]
 ====
 [YSC] +
-
 Ce qu'on cherche à faire comprendre ici, c'est que la couche business peut aussi contenir des algorithmes, des process, mais aussi de la gestion de droits, etc.
 
 Mon exemple (Yann) n'est pas ouf, car peu représentatif.
@@ -1333,7 +1335,7 @@ Transition : Passons à la couche suivante avec Nico
 
 == Interface adapters
 
-image::clean-archi/clean-archi-layered-step-3.png[]
+image::../../assets/default/images/clean-archi/clean-archi/clean-archi-layered-step-3.png[]
 
 [NOTE.speaker]
 ====
@@ -1396,13 +1398,9 @@ package interfaceadapters {
 [NOTE.speaker]
 ====
 [NGI] +
-
-Un controller pour accueillir les requètes.
-
-Une commande pour les lignes de commandes.
-
-Un repo pour le stockage.
-
+Un controller pour accueillir les requètes. +
+Une commande pour les lignes de commandes. +
+Un repo pour le stockage. +
 Tout dans la même couche.
 
 Le nommage des paramètres est naze mais sinon le schéma est illisible.
@@ -1793,7 +1791,6 @@ Transition : Voyons notre implementation de tout ça, Thomas ?
 ====
 [TBL] +
 
-
 * Mise en place des Controllers et repository concrete
 
 Transition : Ok, l'application, au sens Clean Archi, est prête, maintenant branchons ça avec le framework. Vas-y Nico
@@ -1801,7 +1798,7 @@ Transition : Ok, l'application, au sens Clean Archi, est prête, maintenant bran
 
 == Frameworks & Drivers
 
-image::clean-archi/clean-archi-layered-step-4.png[]
+image::../../assets/default/images/clean-archi/clean-archi/clean-archi-layered-step-4.png[]
 
 [NOTE.speaker]
 ====
@@ -2106,7 +2103,6 @@ Transition : maintenant on a fini avec la couche framework, Voyons notre impleme
 ====
 [TBL] +
 
-
 * Mise en place du branchement avec les controllers et le framework
 
 Transition : Ok, l'application, au sens Clean Archi, est prête, maintenant branchons ça avec le framework. Yann tu prend la suite ?
@@ -2135,7 +2131,7 @@ Transition : dans les steps
 
 == Revue du Flow de control
 
-image::clean-archi/clean-archi-layered-step-5.png[]
+image::../../assets/default/images/clean-archi/clean-archi/clean-archi-layered-step-5.png[]
 
 [NOTE.speaker]
 ====

@@ -8,5 +8,8 @@
 ** http://www.plainionist.net/Implementing-Clean-Architecture/[Plainionist - How to implement the Clean Architecture?]
 ** https://marabesi.com/software-engineering/clean-architecture.html[Clean architecture - Hexagonal architecture, Screaming architecture, DCI, BCE]
 ** https://kahere.academy/tutorial/comprendre-la-clean-architecture[Comprendre la clean architecture]
+* Ressources :
+** https://en.wikipedia.org/wiki/Data,_context_and_interaction[Data, context and interaction - Wikpaedia]
+** https://en.wikipedia.org/wiki/Role-oriented_programming[Role-oriented programming - Wikipedia]
 * Conférences :
 ** https://www.youtube.com/watch?v=3Zl6kA1uilU[Adoptez la clean archigonale - Christophe Breheret-Girardin]

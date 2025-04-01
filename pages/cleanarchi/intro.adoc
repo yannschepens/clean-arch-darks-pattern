@@ -26,15 +26,12 @@ image::clean-archi/clean-archi-book.jpg[]
 ====
 [NGI] +
 
-* Curiosité
-* Experience
-* BEAUCOUP DE QUESTIONS !
-
 * Attention, on a pas lu le livre
 * Mais
-** On s'appuie sur nos lectures, d'article sur des blogs comme le clean coder, de Robert Martin également applications
-** Des tests multiples dans des implémentations.
-** Quelques conférences sur le sujet, mais ce sera plus dans la dernière partie du deepdive
+** On s'appuie sur nos lectures, d'article sur des blogs comme le clean coder, de Robert Martin également
+** De multiples tests dans des implémentations d'application.
+** Quelques conférences sur le sujet, un peu plus pour la dernière partie de la présentation
+* Exercice inspiré par : Curiosité / Experience / BEAUCOUP DE QUESTIONS !
 ====
 
 == Prisme du cas d'usage
