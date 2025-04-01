@@ -4,6 +4,8 @@ Source principale : https://blog.octo.com/architecture-hexagonale-trois-principe
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 Dans nos habitudes de travail, on utilise plus facilement un autre pattern d'architecture. Il est assez plébiscité et globalement plus simple à apréhender. Et il est inclus dans la clean archi.
 
 Transition : Il s'agit de ....
@@ -13,6 +15,8 @@ Transition : Il s'agit de ....
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 Pensé et exposer en 2005 par Alistair Cockburn.
 
 * Résoud les problèmatiques principales du MVC
@@ -25,6 +29,8 @@ __"Allow an application to equally be driven by users, programs, automated test 
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 "Permettre à une application d’être pilotée aussi bien par des utilisateurs que par des programmes, des tests automatisés ou des scripts batchs, et d’être développée et testée en isolation de ses éventuels systèmes d’exécution et bases de données."
 
 Transition : pour mettre en oeuvre ce principe, l'architecture hexagonale, se modélise de la façon suivante.
@@ -58,12 +64,15 @@ package serverside {
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 Globalement, pas de pattern sous jacents compliqué, on sépare le code en 3 parties et plus en 4. Et on va voir ça a une importance.
 
 Une couche de point d'entrée, une couche métier et une couche pour les communications sortante.
 
 
 Transition : Donc, ces trois couches
+
 ====
 
 == 3 couches
@@ -75,6 +84,9 @@ Transition : Donc, ces trois couches
 
 [NOTE.speaker]
 ====
+[NGI] +
+
+
 Ici, on se retrouve donc une séparation en trois partie. Généralement, on les nomme de la façon suivante .
 
 * Step 1 : Le business ben le business
@@ -94,6 +106,8 @@ Transition : Regardons un peu chaque couche en reprenant mon exemple
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 On va reprendre mon exemple.
 
 -> Lire le slide
@@ -129,6 +143,8 @@ package business {
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 On a donc notre produit "Product", une classe de service métier "le datacopier" et nos deux interfaces :
 
 * ProductDataCopier : Qui sert de port pour l'usage du business
@@ -136,7 +152,7 @@ On a donc notre produit "Product", une classe de service métier "le datacopier"
 
 On voit aussi que le copier utilise directement le repository, c'est une classe de service métier.
 
-Transition : très bien, notre metier est prêt, commençons par brancher la partie ServerSide, partie SPI
+Transition : très bien, notre metier est prêt, commençons par brancher la partie ServerSide, partie SPI, Yann
 ====
 
 == SPI
@@ -150,6 +166,8 @@ package spi {
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 Côté SPI, on va pouvoir utiliser directement une implémentation du repo, même si driver par un ORM.
 
 Transition : si on branche ça avec le business, ça donne quoi.
@@ -187,6 +205,8 @@ package spi {
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 Le branchement est relativement simple, on pose fait implémenter l'interface par la classe. Et au pire, si ce n'est pas simple, on peut poser un adapter, une facade ou autre.
 
 Transition : ça donnerait quelque chose, comme ça
@@ -226,11 +246,13 @@ package spi {
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 On rajoute une classe intermédiaire, ça fait du boilerplate et de la copie de fonction mais bon tant pis.
 
 C'est d'ailleurs ce qu'on va souvent retrouver et d'autant plus dans du code défensif mais Nico vous en dira plus.
 
-Transition : Côté SPI et server side, c'est bon. Passons à la couche API
+Transition : Côté SPI et server side, c'est bon. Passons à la couche API avec Nico
 ====
 
 == API
@@ -241,6 +263,8 @@ Transition : Côté SPI et server side, c'est bon. Passons à la couche API
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 On a donc deux points d'entrée possible vers le business.
 
 Transition : on va donc faire deux API
@@ -261,6 +285,8 @@ package commandlineapi {
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 On va donc monter deux controllers qui gèreront les accès via HTTP et les accès par la ligne de commande.
 
 Transition : Et si on branche le tout ensemble
@@ -308,6 +334,8 @@ package commandlineapi {
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 Plantuml n'aide pas beaucoup, mais vous pouvez visualiser un hexagone ^^.
 
 Globalement, voici à quoi l'architecture ressemblerait.
@@ -317,6 +345,9 @@ On a bien nos couches d'API qui attaque l'interface du business et la SPI qui im
 Et c'est tout.
 
 Toute la partie usage du framework est dans la partie SPI et API. Seul le business reste "framework free".
+
+Transition : globalement, il y a un pattern derrière tout ça. Yann ?
+
 ====
 
 == Les patterns de base
@@ -325,6 +356,8 @@ Toute la partie usage du framework est dans la partie SPI et API. Seul le busine
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 On appelle aussi cette architecture, l'architecture port-adapter. C'est le principe de base des communications entre les couches, c'est un pattern plutôt simple mais avec un sens métaphoriquement interessant.
 
 Le business propose des ports (les interfaces) que les autres couches peuvent, s'il le souhaite, utiliser. Et ils peuvent se brancher dessus avec des adapters.
@@ -364,6 +397,8 @@ package spi {
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 * Implémentation franche avec une implémentation Logic, Le port est une interface et on l'implémente avec tout l'outillage technique
 * Aussi appelé Secondary Drivers
 * Exemple classique : Pattern repositories
@@ -403,6 +438,8 @@ package api {
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 * Moins naturel, les ports servent d'interface de communication avec le business.
 
 * Usage direct de port.
@@ -451,14 +488,23 @@ package api {
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 Globalement, la logique est là, et l'exemple représente une bonne partie de ce qu'on fait.
 
-Transition : voyons un peu comment faire pour implémenter ça avec springboot.
+Transition : voyons un peu comment faire pour implémenter ça avec springboot. Et pour le coup, je ne fais pas de Java, donc je vous laisse avec un spécialiste
 ====
 
 == Implementation dans springboot
 
 TODO : Nico
+
+[NOTE.speaker]
+====
+[NGI] +
+
+Transition : Malgré tout, on voit pas mal de point commun avec la clean archi. Yann tu nous expliques ça.
+====
 
 == Les points commun avec la clean archi
 
@@ -589,6 +635,8 @@ package commandlineapi {
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 Bon déjà, on distingue bien les couches entre les deux archi.
 
 * Les flèches vers centre
@@ -609,6 +657,8 @@ Transition : Et niveau divergence alors ?
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 On voit surtout une approche beaucoup plus technique sur le découpage. La disparation des use cases et du pattern presenter simplifie énormement l'architecture. Mais on perd le fonctionnel.
 
 L'architecture n'est plus opionated !
@@ -620,9 +670,11 @@ On est beaucoup libre. Ce sont des patterns de découpage, plus une philosophie 
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 * C'est quand même vachement plus court que la clean archi.
 * On est pas du tout sur les même paradygm.
 * La clean arch, c'est pas juste une hexa avec des couches en plus.
 * La clean archi = hexa plus complexe et orienté fonctionnel
-* Transition : malgré tout quelques mauvaises pratiques relatives à l'archi hexagonale
+* Transition : malgré tout allons plus loin dans la comparaison et quelques mauvaises pratiques relatives à l'archi hexagonale, Thomas
 ====

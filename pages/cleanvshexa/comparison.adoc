@@ -1,7 +1,9 @@
-= Comparaison et mauvaise pratique
+= Comparaison et mauvaises pratiques
 
 [NOTE.speaker]
 ====
+[TBL] +
+
 Il y a pas mal mauvaise pratique en hexa qu'on a déjà vu en sur les mauvaises pratiques clean, donc on ne va pas revenir dessus.
 
 Donc, on va plutôt prendre une approche par comparaison, avantage/inconvenient.
@@ -15,6 +17,8 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 
 [NOTE.speaker]
 ====
+[TBL] +
+
 * L'obligation de ne pas traverser les couches, vers l'interieur toujours, disparait.
 * Donc, on peut se permettre d'utiliser les objets du modèle
 * On ne parle pas de tout mettre dedans, mais ça permet de ne pas mettre des mappers partout
@@ -24,6 +28,8 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 
 [NOTE.speaker]
 ====
+[TBL] +
+
 * Alléluia !
 * On peut redonner la main à nos controllers
 * Attention, ça ne veut pas dire que le pattern presenter n'est pas intéressant, mais pour faire du web/synchrone, c'est clairement overkill
@@ -33,6 +39,8 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 
 [NOTE.speaker]
 ====
+[TBL] +
+
 * On va pouvoir réutiliser notre framework : WOUHOU
 * Plus précisement, on va pouvoir l'utiliser dans les couches API/SPI, qui portent les controllers.
 * Dans la cleanarchi, on n'avait pas le droit d'utiliser les annotations des frameworks dans les controllers et les implémentations des repos.
@@ -44,6 +52,8 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 
 [NOTE.speaker]
 ====
+[TBL] +
+
 * En revenant de la clean archi, c'est sur que l'archi hexa est plus simple à lire et demande moins de mapping inter couche
 * Moins de question à la conception et moins d'erreurs possibles.
 ====
@@ -52,8 +62,12 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 
 [NOTE.speaker]
 ====
+[TBL] +
+
 * Au revoir Screaming by the book !
 * L'approche hexagonale est plutôt orienté technique donc, on peut donc poser des bases réutilisables
+
+Transition : Voyons les inconvenients ou pertes par rapport à la clean. Avec Yann
 ====
 
 == Inconvenient
@@ -62,6 +76,8 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 * Et oui, inconvénient aussi.
 * Autant en cleanarchi, on avait une dépendance entre deux couches maximum.
 * Mais là, on les couches externes peuvent être dépendantes de plusieurs niveaux de couche en dessous.
@@ -74,6 +90,8 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 * La disparation des use case est, à mon sens, une perte assez importante.
 * Malgré tout, cette couche donnait du sens et surtout du lien entre le metier et le code.
 * Pour du CRUD, c'est vrai que c'est compliqué et qu'on se retrouve avec des use cases très bateau mais c'est dommage.
@@ -83,6 +101,8 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 * Dans le cas d'application qui porte beaucoup de règles métier, ou des algorithmes "forts", cette séparation était la bienvenue.
 * L'isolation du code "d'entreprise", même si elle entraine beaucoup de débat sur la localisation du code, permet de bien différencier les deux et d'amener des discussions avec les POs et aux organes métiers.
 * De plus, elle permet, d'avoir des librairies métiers utilisables dans plusieurs projets et testé unitairement sur et uniquement sur les règles métier sans notion d'application.
@@ -92,6 +112,8 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 
 * On remet des liaisons fortes avec le framework sur la partie stockage et la partie point d'entrée (au sens controller).
 * Donc, on doit se caler sur les pratiques du framework pour organiser et concevoir son code sur les couches API et SPI.
@@ -102,6 +124,8 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 * Globalement, on gagne en flexibilité mais on perd en robustesse.
 * Chose qui n'est pas une surprise, c'est le but de la clean archi.
 * Par contre, le point le plus important, c'est qu'on peut s'appuyer beaucoup plus sur notre framework.
