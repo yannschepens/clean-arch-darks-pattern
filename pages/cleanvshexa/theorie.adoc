@@ -1,4 +1,5 @@
 = La théorie
+:toc:
 
 Source principale : https://blog.octo.com/architecture-hexagonale-trois-principes-et-un-exemple-dimplementation
 
@@ -152,7 +153,15 @@ On a donc notre produit "Product", une classe de service métier "le datacopier"
 
 On voit aussi que le copier utilise directement le repository, c'est une classe de service métier.
 
-Transition : très bien, notre metier est prêt, commençons par brancher la partie ServerSide, partie SPI, Yann
+Transition : très bien, notre metier est prêt, commençons par brancher la partie ServerSide, partie SPI, Démo avec Thomas ?
+====
+
+== DEMO TIME
+
+[NOTE.speaker]
+====
+[TBL] +
+
 ====
 
 == SPI
@@ -252,7 +261,16 @@ On rajoute une classe intermédiaire, ça fait du boilerplate et de la copie de 
 
 C'est d'ailleurs ce qu'on va souvent retrouver et d'autant plus dans du code défensif mais Nico vous en dira plus.
 
-Transition : Côté SPI et server side, c'est bon. Passons à la couche API avec Nico
+Transition : Côté SPI et server side, c'est bon. Démo avec Thomas ?
+
+====
+
+== DEMO TIME
+
+[NOTE.speaker]
+====
+[TBL] +
+
 ====
 
 == API
@@ -265,6 +283,7 @@ Transition : Côté SPI et server side, c'est bon. Passons à la couche API avec
 ====
 [NGI] +
 
+La couche API
 On a donc deux points d'entrée possible vers le business.
 
 Transition : on va donc faire deux API
@@ -346,9 +365,18 @@ Et c'est tout.
 
 Toute la partie usage du framework est dans la partie SPI et API. Seul le business reste "framework free".
 
-Transition : globalement, il y a un pattern derrière tout ça. Yann ?
+Transition : Thomas Demo ?
 
 ====
+
+== DEMO TIME
+
+[NOTE.speaker]
+====
+[TBL] +
+
+====
+
 
 == Les patterns de base
 
