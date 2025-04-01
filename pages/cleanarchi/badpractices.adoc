@@ -3,7 +3,7 @@
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 Que ce soit dans la complexité de la théorie ou dans sa mise en application, on voit que les pièges sont nombreux.
 
@@ -20,7 +20,7 @@ Transition : on a essayé de les catégoriser en 5 types, mais avant ça, on ren
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 On rencontre un problème de base avec cette architecture dans nos cas d'usage qui est assez vicieux.
 
@@ -40,7 +40,7 @@ Transition : Malgré l'importance de problème, on va se focaliser sur les erreu
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 Dérouler les steps
 
@@ -55,7 +55,7 @@ TODO : image de secte
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 Transition : alors Thomas, qu'a-tu pensé de cette implémentation ?
 ====
@@ -148,7 +148,7 @@ package infrastructure-api {
 
 [NOTE.speaker]
 ====
-[TBL]
+[TBL] +
 
 Comme tout pattern, il a des cas d'usages. Vous avez pu constater la complexité de sa mise en oeuvre,imaginez la maintenance avec une équipe mal formée.
 
@@ -165,7 +165,7 @@ Et ça implique souvent de :
 
 [NOTE.speaker]
 ====
-[TBL]
+[TBL] +
 
 Si votre besoin, c'est un CRUD REST pour un micro/macro services, faites du MVC. Aucun interet d'utiliser une archi aussi compliqué.
 
@@ -176,7 +176,7 @@ Vous allez pourrir votre parc applicatif en mettant de la clean arch partout.
 
 [NOTE.speaker]
 ====
-[TBL]
+[TBL] +
 
 Le pattern presenter est hyper interessant, mais globalement si vous n'avez besoin de faire plusieurs types/format de retours. Appuyez-vous sur vos framework !
 
@@ -226,7 +226,7 @@ Controller -> EntiteDTO
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 * Le BCE impose des règles de robutesse qui interdit de faire traverser les objects de couche en couche.
 * Donc ça implique de ne pas pouvoir faire transitier les objects sur coeur vers l'exterieur
@@ -242,7 +242,7 @@ TODO : illustration anémique
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 Les entités anémiques, c'est très bien quand il y a des DTO ou des transferts intercouche, mais faite de l'objet en fait ! VOs entités métiers peuvent et doivent porter leur logique et algorithmes métiers.
 ====
@@ -253,7 +253,7 @@ TODO : illustration jackson pollock
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 C'est un défi pour tout archi applicatif, mais ici, la clean archi est déjà assez complexe comme ça. Evitez les excès de zèle dans la découpe. Garder YAGNI et KISS en tête.
 ====
@@ -264,7 +264,7 @@ TODO : illustration maxiburger avec trop de truc
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 J'adore les patterns, mais pour des POCs, dans la réalité mélanger les patterns ça ne marche pas toujours.
 
@@ -278,7 +278,7 @@ Transition : on a fini avec les dogmes, mais vu la complexité, on peut se gourr
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 ====
 
@@ -288,7 +288,7 @@ Transition : on a fini avec les dogmes, mais vu la complexité, on peut se gourr
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * Par ex.: le controle de permission
 ** Doit se faire dans le model et p-e dans les controller, mais les permissions, c'est une contrainte principalement métier, donc elle doit être à minima dans le coeur.
@@ -298,7 +298,7 @@ Transition : on a fini avec les dogmes, mais vu la complexité, on peut se gourr
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * Incompatible avec l'approche fonctionnelle et le côté role based/screaming
 * Une archi est au service d'un besoin et pas l'inverse
@@ -308,7 +308,7 @@ Transition : on a fini avec les dogmes, mais vu la complexité, on peut se gourr
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * Qui dit 3000 mille couches dit 3000 gestion d'erreur, et oui, chaque couche a son propre jeu d'erreur à gérer.
 * Si vous avez l'habitude d'utiliser des exceptions, même fonctionnel, faites gaffe à bien choisir entre les exceptions et les runtime exceptions. La gestion des try catch peut être funky dans le premier cas et la perte de la connaissance des runtimeexceptions au travers des couches peut aussi poser problème.
@@ -322,7 +322,7 @@ Transition : on a fini avec les dogmes, mais vu la complexité, on peut se gourr
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * Un des plus gros sujet de débat entre Nico et Yann.
 
@@ -381,7 +381,7 @@ PersonEmployeeDataSource -> GetPersonsUseCase: uses
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * On reparlera de mélange de pattern d'architecture, mais un cas sympa.
 
@@ -399,7 +399,7 @@ PersonEmployeeDataSource -> GetPersonsUseCase: uses
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 On va surtout parler d'erreur d'application de l'architecture, plutôt sur les aspects applications des patterns et une mécompréhension globale de l'archi.
 ====
@@ -424,7 +424,7 @@ On va surtout parler d'erreur d'application de l'architecture, plutôt sur les a
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 * Ca : non merci
 * Ex.: Nommer tous les inputport : <UseCase>InputPort
@@ -444,7 +444,7 @@ On va surtout parler d'erreur d'application de l'architecture, plutôt sur les a
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 * Rien de pire qu'un pattern à moitié appliqué. Ca va, à coup sur induire tout le monde en erreur, et globalement, ça va encore rajouter du bordel car on ne sait pas en fait si les patterns sont bien respecté.
 * Vaut mieux ne pas les appliquer et faire un truc maison.
@@ -458,7 +458,7 @@ On va surtout parler d'erreur d'application de l'architecture, plutôt sur les a
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 * Vu la complexité de l'architecture, prevenez les débordements de couche
 * Même si vous êtes un EXPERT, arrivez à un moment vous vous perdrez, surtout avec l'autocomplétion
@@ -471,7 +471,7 @@ On va surtout parler d'erreur d'application de l'architecture, plutôt sur les a
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 * Concevez bien avant de commencer à développer, prenez le temps de challenger.
 * Vu la quantité de couche, chaque erreur d'architecture ou de positionnement peut impacter une quantité considérable de classe et de code.
@@ -484,7 +484,7 @@ Transition : Et le framework dans tout ça, Thomas ?
 
 [NOTE.speaker]
 ====
-[TBL]
+[TBL] +
 
 * Pour rappel, la clean archi n'est pas une archi dédié au web, c'est une approche du génie logiciel général.
 * Et globalement, nos frameworks web sont spécialisés dans les MVC et dans la gestion d'échanges synchrones en mode client serveur (donc requètes <-> réponses), c'est un cas particulier dans le monde du développement logiciel.
@@ -499,7 +499,7 @@ Transition : Et le framework dans tout ça, Thomas ?
 
 [NOTE.speaker]
 ====
-[TBL]
+[TBL] +
 
 * Dans la théorie, les layers interface adapters, application et domaine ne doivent pas être dépendant du framework mais peut exploiter le langage à fond.
 * Ce qui sous-entendu : Pas d'annotations framework dans les classes, et je répère framework, on peut s'appuyer sur le langage.
@@ -510,7 +510,7 @@ Transition : Et le framework dans tout ça, Thomas ?
 
 [NOTE.speaker]
 ====
-[TBL]
+[TBL] +
 
 * Avec spring, ça va, même si, avec l'application du pattern presenter, on ressort des trucs couches basses du framework, alors qu'on a pas trop l'habitude et qu'on sort des cas d'usage habituelle.
 ====
@@ -519,7 +519,7 @@ Transition : Et le framework dans tout ça, Thomas ?
 
 [NOTE.speaker]
 ====
-[TBL]
+[TBL] +
 
 * Parfois oublier des trucs, c'est pas bien grave, ou ça peut être fait à posteriori.
 * Dans le cas, de la clean, ces oublis sont exacerbés
@@ -532,7 +532,7 @@ x 30000
 
 [NOTE.speaker]
 ====
-[TBL]
+[TBL] +
 
 * Que ce soit avec l'approche théorique ou avec l'exemple
 * Que ce soit d'un point de vue réalisation, conception ou tests
@@ -551,7 +551,7 @@ Transition : ce qui m'emmène sur le point suivant
 
 [NOTE.speaker]
 ====
-[TBL]
+[TBL] +
 
 * Si vous arrivez dans un projet en clean archi, même si vous connaissez les patterns, vous allez vous retrouver au milieu de dizaines voir centaines de classes qui intéragissent les unes avec les autres.
 * Le code, même si bien écrit, compréhensible et structurer, ne suffira pas.
@@ -563,7 +563,7 @@ Transition : ce qui m'emmène sur le point suivant
 
 [NOTE.speaker]
 ====
-[TBL]
+[TBL] +
 
 The last but not least.
 
@@ -575,7 +575,7 @@ The last but not least.
 
 [NOTE.speaker]
 ====
-[TBL]
+[TBL] +
 
 * Malgré tout ça, on peut mettre en place quelques contremesures et ou protection pour éviter le drame.
 

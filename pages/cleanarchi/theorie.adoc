@@ -1,8 +1,10 @@
 [%notitle]
 = Clean archi
+:imagesbasepath: ../..
+:imagesdir: {imagesbasepath}/assets/default/images/
 :toc:
 
-image::../../assets/default/images/clean-archi.png[]
+image::clean-archi/clean-archi.png[]
 
 [NOTE.speaker]
 ====
@@ -41,13 +43,13 @@ Transition : commençons par l'onion/hexa, et c'est Thomas qui prend le relai
 
 == Hexagonal / Onion
 
-image::../../assets/default/images/clean-archi/hexa-base.png[]
+image::clean-archi/hexa-base.png[]
 
 
 [cols=2,frame=none]
 |===
-a|image:../../assets/default/images/clean-archi/hexa.png[]
-a|image:../../assets/default/images/clean-archi/onion.png[]
+a|image:clean-archi/hexa.png[]
+a|image:clean-archi/onion.png[]
 |===
 
 [NOTE.speaker]
@@ -159,11 +161,11 @@ DataAccess .|> DataAccessInterface
 ....
 
 [%step]
-image::../../assets/default/images/clean-archi/hexa-onion.png[width=60%]
+image::clean-archi/hexa-onion.png[width=60%]
 
 [NOTE.speaker]
 ====
-[TBL]
+[TBL] +
 
 Voici globalement l'approche de l'architecture en onion.
 
@@ -216,7 +218,7 @@ Controller .> ViewInterface: "Use to present"
 
 [NOTE.speaker]
 ====
-[TBL]
+[TBL] +
 Concrètement, ça donne ça, on voit qu'on pose de l'inversion de dépendances entre les couches.
 
 Explication du schéma en partant du front controller.
@@ -246,7 +248,7 @@ __"Your architectures should tell readers about the system, not about the framew
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 Le nommage doit être fonctionnel et adapté à la couche d'abstraction. Si vous avez besoin d'être technique, c'est que ce n'est pas clair ou que ça doit aller dans la documentation.
 
@@ -275,7 +277,7 @@ package ScreamingNaming {
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 D'abord dans le nommage des classes.
 
@@ -317,7 +319,7 @@ package ScreamingNaming {
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 Ici, on va essayer de donner du sens fonctionnel à nos packages. L'idée est de savoir, sans ouvrir le code de quoi traite ce qu'il y a dedans.
 
@@ -337,7 +339,7 @@ Transition : Le screaming, c'est hyper compliqué, comme tout challenge autour d
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 DCI, c'est pas vraiment un pattern, c'est plutôt un paradygm, une façon d'aborder la conception
 
@@ -357,7 +359,7 @@ Transition : Donc un des aspects les plus important dans ce paradygm ce sont les
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * On retrouve ici un aspect de SOLID : le côté single responsabilité. Cette object n'a qu'un et seul role/raison de changer. Et, ici, on applique cette règle dans un contexte.
 * On va réflechir notre nommage en fonction du role d'un élément dans une action précise
@@ -395,7 +397,7 @@ ProductRepository ..> Product: manipulate
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * Exemple avec un côté repository
 ** Un object domaine et le repo qui va avec pour la persistence
@@ -434,7 +436,7 @@ ProductRepository ..> Product: manipulate
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * On va donner des role à notre produit, un "sens" dans le contexte de la persistence
 * Approche role based : On spécifie le role du produit dans ce contexte
@@ -480,7 +482,7 @@ Product ..|> CreatableProduct
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * En poussant le bouchon un peu loin et surtout en évitant de dupliquer des objets. On peut mettre poser des interfaces.
 * On arrive à paradygm où le contract based development est orienté role/action. Donc sur un aspect vraiment fonctionnel et qui défini exactement à quoi, ou ce qu'est l'object et à quoi il sert dans ce contexte.
@@ -492,7 +494,7 @@ Transition : Fin de la digression, revenons au DCI
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 Globalement, ce qu'on en comprend :
 
@@ -509,7 +511,7 @@ Transition : DCI comprend 3 concepts, Data, Context et Interaction, commençons 
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * La partie data :c'est globalement le métier pur avec sa modélisation (au sens conceptuelle) de la réalité. Avec ses entités et ses algorithmes métiers.
 
@@ -525,7 +527,7 @@ Transition : On va plutôt se concentrer sur les deux autres éléments, dont le
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 Le paradygm est assez clair cette partie :
 
@@ -557,7 +559,7 @@ ProductCopier ..> Product: Product with role : target
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 Ici, on a un classe qui copie les données d'un produit dans un autre avec des règles métier spécifique
 
@@ -593,7 +595,7 @@ ProductCopier ..> TargetProduct: Product with role : target
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * En plus du nommage, on peut orienter la conception avec le concept de role en utilisant des interfaces comme contract
 * On passe du nommage simple avec un vrai contract
@@ -633,7 +635,7 @@ ProductCopier ..> TargetProduct: Product with role : target
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * Si on reprend les principes de l'onion : Les flèches/dépendances vont dans le mauvais sens. Le coeur devient dépendant des services .
 
@@ -676,7 +678,7 @@ ProductCopier ..> TargetProduct: Product with role : target
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * On peut mettre un proxy pour gérer. Soit en composition, soit en héritage.
 
@@ -692,7 +694,7 @@ Transition : Bref, on commence à voir le bordel que ça peut être. Mais passon
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * De ma compréhension, c'est l'approche Use case.
 * On reste sur nommage à première vue
@@ -724,7 +726,7 @@ Services ..> Interaction: On donne un "sens" au service
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 On reprend notre exemple des données d'un produit qu'on peut copier vers sur un autre.
 
@@ -747,7 +749,7 @@ Transition : Bref, on a en a fini avec la DCI, pour récapituler
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 Lire les slides
 
@@ -762,7 +764,7 @@ Transition : Normalement, c'est plus clair maintenant, passons au suivant. Le pa
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * "On déroule les steps du slide"
 * Source https://fr.wikipedia.org/wiki/Entity-control-boundary
@@ -780,7 +782,7 @@ Transition : Dans la définition, on parle de role regardons les
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * Définition et explication wikipedia : qu'on ne va pas lire, chaque phrase est trop complexe à comprendre tel quel
 
@@ -840,7 +842,7 @@ Control <-> Entity: communicate
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * Diagramme de type déploiement pour la réprésentation officielle du pattern (on utilise les idéogrammes officiels de la doc)
 * Diagramme de type classe pour voir explicitement ce que ça donne
@@ -892,7 +894,7 @@ GetProduct -> Product
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * Décrire chaque élément en fonction de son role.
 
@@ -909,7 +911,7 @@ La structure et le découpage des différentes couches de la clean archi découl
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * Lire le texte
 * Transition : on a presque fini de revoir les pattern principaux, on y est presque, mais d'abord un petit pas de côté. Allez j'arrète et laisse la main Thomas.
@@ -922,7 +924,7 @@ La structure et le découpage des différentes couches de la clean archi découl
 
 [NOTE.speaker]
 ====
-[TBL]
+[TBL] +
 
 L'implication de DDD est sur l'approche théorique pas pratique.
 
@@ -950,7 +952,7 @@ Découpage en Domaines et Sous Domaines
 
 [NOTE.speaker]
 ====
-[TBL]
+[TBL] +
 
 Les patterns stratégiques du DDD sont complétement applicables à la clean archi
 ====
@@ -964,7 +966,7 @@ Les patterns stratégiques du DDD sont complétement applicables à la clean arc
 
 [NOTE.speaker]
 ====
-[TBL]
+[TBL] +
 
 
 Transition : il est grand Temps de parler de clean archi avec Nico.
@@ -976,7 +978,7 @@ image::clean-archi.png[]
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 * Avec une compréhension des pattern sous-jacents, normalement le role de chaque couche est beaucoup plus clair du schéma doit être plus clair
 
@@ -994,7 +996,7 @@ Transition : reprenons les couches une par une avec cette nouvelle compréhensio
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 * On peut reconstruire le schéma à partir des patterns
 * => On repasse sur chaque couche avec le pattern associé et l'implication
@@ -1013,7 +1015,7 @@ Transition : Comme on va chercher à vraiment concevoir un programme, on va part
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 * Les données d'un produit qu'on peut copier dans un autre et qu'on peut persister
 * On mettra des packages pour la clarté de lecture, mais à aucun moment vous n'avez besoin de ça.
@@ -1028,7 +1030,7 @@ image::clean-archi-layered-step-1.png[]
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 Rappel des concepts :
 
@@ -1065,7 +1067,7 @@ package business {
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 Pour bien aborder cette couche : il faut oublier tout ce qui va être après et se concentrer sur le code metier
 
@@ -1088,7 +1090,7 @@ Transition : Allons voir niveau code ce que ça donne, et c'est Thomas au clavie
 
 [NOTE.speaker]
 ====
-[TBL]
+[TBL] +
 
 * Mise en place de la structure
 * Mise en place du core business
@@ -1103,7 +1105,7 @@ image::clean-archi-layered-step-2.png[]
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 Role BCE : Control
 
@@ -1130,7 +1132,7 @@ package application {
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 On retrouve nos besoins métier, un simple use case.
 
@@ -1168,7 +1170,7 @@ package application {
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 On commence à voir les couches se dessiner. On voit bien le use case qui attaque la classe de service métier.
 
@@ -1215,7 +1217,7 @@ package application {
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 Ici : on remet l'abstraction fonctionnel, comme on a pu le voir avec le côté role du paradygm DCI.
 
@@ -1234,7 +1236,7 @@ Transition : On va prendre quelques minutes pour bien détailler la différence 
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 Alors, le principe est simple, le code lié à l'application dans l'application layer et le code lié au métier dans la partie business.
 
@@ -1247,7 +1249,7 @@ Transition : on va reprendre l'exemple puis un autre pour être clair
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * ProductDataCopier :
 
@@ -1274,7 +1276,7 @@ class Product {
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 Généralement, vu qu'on est dans de la programmation pur POO, les entités ne sont pas juste des porteuses d'informations, elles portent aussi la logique métier => comme indiqué dans l'exemple.
 
@@ -1285,7 +1287,7 @@ Transition : Pourquoi tu cherches à nous perdre alors ?
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 Ce qu'on cherche à faire comprendre ici, c'est que la couche business peut aussi contenir des algorithmes, des process, mais aussi de la gestion de droits, etc.
 
@@ -1298,7 +1300,7 @@ Transition : Et le use case alors, juste un passe plat ?
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * C de BCE :
 ** Traitement pour l'exécution du cas d'utilisation
@@ -1321,7 +1323,7 @@ Transition : Allons voir niveau code ce que ça donne, de retour avec Thomas
 
 [NOTE.speaker]
 ====
-[TBL]
+[TBL] +
 
 
 * Mise en place des Use cases
@@ -1335,7 +1337,7 @@ image::clean-archi-layered-step-3.png[]
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 Role BCE : Boundary
 
@@ -1362,7 +1364,7 @@ Transition : Pour être plus explicatifs dans les exemples, on va devoir être u
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 Lire le slides
 
@@ -1393,7 +1395,7 @@ package interfaceadapters {
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 Un controller pour accueillir les requètes.
 
@@ -1437,7 +1439,7 @@ package spi {
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 On sépare la partie input et output.
 
@@ -1481,7 +1483,7 @@ package spi {
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 Voila, c'est mieux
 
@@ -1552,7 +1554,7 @@ package spi {
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 Voila voila.
 
@@ -1600,7 +1602,7 @@ CopyDataFromProductToAnotherUseCase --> ProductRepository: use
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 * Une question reste ouverte ici
 ** On a une incompabitilité de signature et de logique.
@@ -1651,7 +1653,7 @@ ProductCommandController --> ProductRepository: use to fetch by String
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 On pourrait laisser les controllers attaquer les repos pour récuperer des objects. Mais les règles de robustesse BCE nous interdit de traverser des couches, donc non.
 
@@ -1704,7 +1706,7 @@ CopyDataFromProductToAnotherUseCase --> ProductRepository: use to fetch by Strin
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 * On modifie le use case pour qu'il accepte des identifiants.
 * Ca nous fait déplacer la notion d'identifiant produit dans la partie application, mais d'un point de vue couche d'abstraction, c'est pas déconnant.
@@ -1777,7 +1779,7 @@ package spi {
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 Même si chaque couche est plutôt propre et clair, on voit que la structure se complexifie.
 Mais on regarde attentivement, les flèches vont bien dans le bon sens, on respecte le principe de role et on a des inversion de dépendances aux bons endroits.
@@ -1789,7 +1791,7 @@ Transition : Voyons notre implementation de tout ça, Thomas ?
 
 [NOTE.speaker]
 ====
-[TBL]
+[TBL] +
 
 
 * Mise en place des Controllers et repository concrete
@@ -1803,7 +1805,7 @@ image::clean-archi-layered-step-4.png[]
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 Sur cette dernière couche, on va trouver l'ensemble des usages des frameworks et des lib externes.
 
@@ -1822,7 +1824,7 @@ Transition : un petit disclaimer sur la partie framework et drivers
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 Sur cet aspect, quelques doutes subsistent sur l'interpretation et la frontière entre la couche précedente.
 
@@ -1867,7 +1869,7 @@ package infrastructure {
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 Quelques exemples, dont le kernel qui va utiliser le configuration manager pour instancier et configurer les différents éléments.
 
@@ -1911,7 +1913,7 @@ User --> CommandLineClient
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 On commence par brancher l'infra sur la partie front, c'est le framework qui assure que les requètes arrivent sur le bon controller. Idem pour la ligne de commande.
 
@@ -1941,7 +1943,7 @@ package infrastructure {
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 Ici, c'est un peu plus étrange : le DB Client qui utilise le repo. D'où le questionnement sur le positionnement du Repo,
 
@@ -1973,7 +1975,7 @@ package infrastructure {
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 En posant un interface utilisable par le repository et implémenter par la couche infrastructure.
 
@@ -2059,7 +2061,7 @@ package infrastructure-api {
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 Pour ce soit "lisible", on a enlevé la partie kernel du framework et coupé en deux la partie api et spi.
 
@@ -2086,7 +2088,7 @@ Controller -> Annotation
 
 [NOTE.speaker]
 ====
-[NGI]
+[NGI] +
 
 
 Les annotations sont gérés par le framework, donc la couche interface adapters utilisent des éléments du framework .... S'pa bon.
@@ -2102,7 +2104,7 @@ Transition : maintenant on a fini avec la couche framework, Voyons notre impleme
 
 [NOTE.speaker]
 ====
-[TBL]
+[TBL] +
 
 
 * Mise en place du branchement avec les controllers et le framework
@@ -2120,7 +2122,7 @@ Transition : Ok, l'application, au sens Clean Archi, est prête, maintenant bran
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 Steps à dérouler
 
@@ -2137,7 +2139,7 @@ image::clean-archi-layered-step-5.png[]
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 
 Son role dans les principes BCE : Boundary
@@ -2191,7 +2193,7 @@ package after {
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 Use case input port : l'interface du Use case
 
@@ -2225,7 +2227,7 @@ Transition : partie suivante : l'interactor
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * C'est l'implémentation du use case
 * Changement de paradigme par rapport à nos habitudes =>
@@ -2268,7 +2270,7 @@ Controller -> "Use Case": call
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 Lire les deux schémas avec un avant/après
 
@@ -2281,7 +2283,7 @@ Transition : maintenant qu'on a vu l'interactor, il est temps de se pencher sur 
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 C'est globalement le pattern presenter, prenons le temps de regarder ce qu'il fait.
 
@@ -2310,7 +2312,7 @@ DataPresenter <|.. InMessageQueuePresenter
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * On peut utiliser ce pattern pour avoir plusieurs formats de sortie
 * Mais aussi sur des moyens de sortie différents, why not ?!
@@ -2338,7 +2340,7 @@ DataPresenter <|.. JSONOnlyIdsDataPresenter
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * Expliquer succintement le schéma
 * Il peut permettre On peut aussi l'utiliser pour modifier les données qui sortent en fonction des demandes.
@@ -2356,7 +2358,7 @@ Transition : et donc ce pattern presenter ?
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 Bref, c'était une rapide présentation du pattern presenter
 
@@ -2388,7 +2390,7 @@ package api {
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 On voit bien sur le schéma que la presentation est du rôle de de l'application et non pas de la couche interface adapter (api).
 
@@ -2430,7 +2432,7 @@ package api {
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 On rajoute nos deux implémentation, une en JSON pour le controller rest et un avec un format adapté (text) pour la partie ligne de commande.
 
@@ -2443,7 +2445,7 @@ Transition : Voyons l'implem' du flow de control, Thomas, bon courage !
 
 [NOTE.speaker]
 ====
-[TBL]
+[TBL] +
 
 
 * Mise en place du branchement avec les controllers et le framework
@@ -2540,7 +2542,7 @@ package infrastructure-api {
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 Honnetement, ce schéma est inexploitable. Je l'affiche juste pour montrer la complexité applicative lié à un appel REST et une ligne de commande.
 
@@ -2558,7 +2560,7 @@ Transition : Et tout ça pour ....
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 Relire le besoin.
 
@@ -2573,7 +2575,7 @@ Transition : si on prend quelques métriques, ça donne quoi .
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 Imaginez avec les tests unitaires !
 
@@ -2593,7 +2595,7 @@ Transition : Mais surtout
 
 [NOTE.speaker]
 ====
-[YSC]
+[YSC] +
 
 * On l'a dit plus tôt, les patterns d'archi ne parlent pas d'organisation de code
 
