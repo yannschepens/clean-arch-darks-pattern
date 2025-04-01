@@ -2,6 +2,8 @@
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 On a pu voir ensemble tout un tas de problème, ou difficulté lié à la mise en place de la clean archi. Nous ne les traiterons pas un par un mais les approches qu'on va vous fournir les reglerons, ou au moins mitigerons dans leur ensemble.
 
 Transition : commençons par un gros morceau.
@@ -17,13 +19,15 @@ TODO : A integrer avec les bad practices ?
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 * Si vous voulez, ou pensez qu'il est indispensable de passer par une clean archi, ou au moins gardez la notion de usecase. Une approche CQRS peut être interessante.
 * A la base, c'est surtout pour avoir une API non bloquante (globalement), mais l'approche Command est plus proche du pattern UseCase
 * Et surtout les actions asynchrone, on pourrait très bien s'appuyer sur le flow de control et le pattern presenter pour gérer cette problématique et ainsi se détacher du côté "Synchrone" du controller
 
 * C'est une surtout une histoire de representation mentale, mais ça évitera de vouloir faire de la ressources management à la CRUD/REST alors qu'on a un archi orienté fonctionnalité.
 
-* Transition : en parlant de flow control.
+* Transition : en parlant de flow control. Je laisse la main à Yann
 ====
 
 == Garder les élements indispensables
@@ -32,6 +36,8 @@ TODO : A integrer avec les bad practices ?
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 * On a vu ensemble l'implémentation by the book de la clean archi. Sur le papier c'est génial, dans la vraie vie, beaucoup moins.
 * Donc n'utilisez que ce qui a du sens pour vous et votre application.
 * Vous me traiterez surement d'HERETIQUE, et là est tout le problème, on rentre dans le dogme. Alors que le but d'une architecture et de nos jobs de manière générale, c'est surtout de rendre service... bref
@@ -93,6 +99,8 @@ package api {
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 * Comme je le disais, on ne parle ici de faire n'importe quoi. Mais par exemple, l'implémentation du flow control avec le pattern presenter, alors que vous n'allez renvoyer que du JSON ou à la limite un 200 en synchrone. Est-ce que ça vaut le coup de le garder ? Vu toute la complexité, pas sur.
 
 * Transition : Idem pour un autre point
@@ -144,10 +152,12 @@ package api {
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 * L'inversion de dépendance sur le use case, serieux ... Hormis si y'a un vrai pattern strategie avec une modification de use case à la volée ou une volonté très forte de conservation du controller. Je ne vois vraiment pas l'interet.
 * Attention : je ne dis pas qu'il n'y en a pas. Mais dans le cas des applications avec lesquels nous travaillons. Généralement, si on modifie les use case, on touche au controller. Et c'est pas grave
 
-Transition : On pourrait prendre pas mal de cas comme ça, mais continuons sur un autre conseil.
+Transition : On pourrait prendre pas mal de cas comme ça, mais continuons sur un autre conseil, Thomas ?
 ====
 
 == Ne rajouter pas de couche/pattern non nécessaire
@@ -159,6 +169,8 @@ Transition : On pourrait prendre pas mal de cas comme ça, mais continuons sur u
 
 [NOTE.speaker]
 ====
+[TBL] +
+
 * Franchement, c'est pas assez compliqué comme ça ?
 * Vous voulez vraiment rajouter des couches ?
 * Quelques exemples de trucs pas forcement utile (et je dis bien pas forcement)
@@ -180,6 +192,8 @@ Transition : On pourrait prendre pas mal de cas comme ça, mais continuons sur u
 
 [NOTE.speaker]
 ====
+[TBL] +
+
 * Dérouler les steps
 * Serieusement, on ne va pas se passer des annotations du framework dans les controllers, on a trop l'habitude, c'est hyper pratique et facilement maintenable et développable.
 * Je ne parle pas de traverser les couches de bout en bout. Mais au moins de se permettre d'utiliser le framework dans la couche d'interface layer.
@@ -193,12 +207,14 @@ Transition : Un point important pour la suite
 
 [NOTE.speaker]
 ====
+[TBL] +
+
 * Que ce soit pour partir by the book, malgré nos précos Ou se permettre des écards
 * Un fois la stratégie/architecture choisit, il sera difficile d'en sortir sans mettre des verrues partout
 * Comme tout pattern, mal utilisé ou vérolé, c'est pire que pas de pattern du tout.
 * Prenez le temps de concevoir, documenter et faites challenger vos reflextions
 
-Transition : d'ailleurs sur les choix de conception
+Transition : d'ailleurs sur les choix de conception, Yann ?
 ====
 
 == Se permettre d'appliquer tel ou tel règles en fonction du domaine
@@ -207,6 +223,9 @@ Transition : d'ailleurs sur les choix de conception
 
 [NOTE.speaker]
 ====
+[YSC] +
+
+
 * Comme on l'a dit à plusieurs reprises, une architecture pour un besoin
 * Si vous avez une séparation franche par domaine, ben permettez-vous d'appliquer certains pattern dans un domaine et pas dans l'autre
 * Ex.: Si vous deux domaines, et qu'un des deux n'est un qu'un référentiel, ben ne faites pas de clean archi du tout pour le premier.
@@ -221,18 +240,24 @@ Anticorruption layer
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 * Depuis tout à l'heure, on vous dit surtout d'enlever des couches
 * Ben là on va plutôt vous conseillez d'en rajouter.
 * Si deux domaines doivent discuter, évitez les liaisons fortes de l'un vers l'autre.
 * Pour faire simple, on peut faire des concessions sur les liaisons fortes au sein d'un même domaine (vertical), mais gardons quand même les domaines séparés.
 * Pour les faire communiquer, utiliser des ACL
 * Concernant ce point, je vous conseil l'excellent talk "Model mitosis" de Julien Topcu, Josian Chevalier
+
+Transition : Et quelques points un peu plus simple mais tout aussi important, Nico
 ====
 
 == Documenter
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 * Est-ce que j'ai besoin d'en dire plus ?
 * Bon, un peu.
 
@@ -250,6 +275,8 @@ Anticorruption layer
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 Topo sur Yagni
 
 Transition : suivi par son acolyte
@@ -262,6 +289,8 @@ Transition : suivi par son acolyte
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 Topo sur Kiss
 
 Transition : Mais surtout
@@ -273,6 +302,8 @@ Dont nos frameworks
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 Ces outils sont là pour nous simplifier la tache, utilisons les.
 
 Intelligement, mais utilisez-on les.
