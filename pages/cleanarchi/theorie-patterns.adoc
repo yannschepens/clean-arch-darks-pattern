@@ -1,0 +1,977 @@
+[%notitle]
+= Clean archi
+:imagesbasepath: ../..
+:imagesdir: {imagesbasepath}/assets/default/images/
+:toc:
+
+image::clean-archi/clean-archi/clean-archi.png[]
+
+[NOTE.speaker]
+====
+[YSC] +
+Le schéma le plus connu. On va le reprendre en détails.
+
+Mais avant, il faut comprendre quelques patterns d'archi important sur lequels sont basé la clean archi.
+
+Note importante : on va parler principalement de théorie, mais pour des questions pratiques et de compréhension, on va utiliser des exemples.
+
+Dans ces exemples, on va utiliser la notion de package, c'est surtout pour s'y retrouver un minimum et organisé. On parle de package au sens UML, c'est tout. Pas de question de langage, etc. N'y voyais pas une proposition d'implémentation.
+
+Ceci dit, continuons.
+====
+
+== Les patterns à la base de la clean archi
+
+[%step]
+* Hexagonal architecture / Onion architecture
+* Screaming architecture
+* DCI (Data, Context and Interaction)
+* BCE (Boundary, Control, Entity)
+
+[NOTE.speaker]
+====
+[YSC] +
+Au nombre de 4, ce sont les bases principales pour le développement, la création et compréhension de la clean archi. C'est un peu la base de la clean archi.
+
+* Hexagonal architecture / Onion architecture
+* Screaming architecture
+* DCI (Data, Context and Interaction)
+* BCE (Boundary, Control, Entity)
+
+Prenons-les dans l'ordre...
+====
+
+== Hexagonal / Onion
+
+image::clean-archi/hexa-base.png[]
+
+
+//TODO: @Yann On n'explique pas vraiment l'onion, et balancer les deux schéma comme ça c'est indigeste :/
+//[cols=2,frame=none]
+//|===
+//a|image:clean-archi/hexa.png[]
+//a|image:clean-archi/onion.png[]
+//|===
+
+[NOTE.speaker]
+====
+[NGI] +
+Par contre, en ce qui concerne l'archi hexa, nous entrerons dans les détails un peu plus tard, +
+Dans l'immédiat, retenons que c'est une organisation qui, comme le Domain Driven Design, vise à remettre le code métier au centre.
+
+Elle s'appuie sur l'inversion de dépendance, le D dans les pratiques SOLID, pour casser les liaisons fortes entre le métier et les couches techniques.
+
+Profitons de ce moment pour identifier les impacts de ces premiers principes, et pour ça, partons d'un modèle MVC...
+====
+
+[%notitle]
+== Onion : From MVC
+
+[plantuml]
+....
+@startuml
+
+package ViewLayer {
+    class View
+}
+package ControllerLayer {
+    class FrontController
+    class Controller
+}
+package BusinessLayer {
+    class Service
+    class Model
+}
+package DataAccessLayer {
+    class Repository
+}
+
+Controller --> View: "Use to present"
+FrontController -> Controller: "Use to respond user request"
+Controller -> Service: "Use to manipulate model"
+Service ..> Model: "Manipulate model"
+Service -> Repository: "Use to store data"
+
+@enduml
+....
+
+
+[NOTE.speaker]
+====
+[NGI] +
+C'est un model MVC concret et globalement utilisé. Pas le MVC d'école
+
+Explication du schema en partant du front controller à base de "dépend de l'implementation de".
+
+Focus sur la partie dataaccesslayer :
+
+* La dépendence va de la vue vers la dataaccesslayer, donc :
+* si la DataAccessLayer changent, tout peut potentielle changer, View incluse : liaisons fortes
+
+Globalement, le core immuable ici, c'est la partie stockage
+
+Transition : D'un point de vue plus globale, ça donne ça.
+====
+
+[%notitle]
+== Onion : From MVC - dependency view
+
+[plantuml]
+....
+@startuml
+
+package Controller {}
+
+package Business {}
+package View {}
+package DataAccess {}
+
+Controller --> View: depends on
+Controller -> Business: depends on
+Business -> DataAccess: depends on
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[NGI] +
+Si on suit la suite des dépendances, on voit que tout dépend de l'implémentation du DataAccess (les ORM globalement).
+
+On va chercher à remettre le business au centre, pour plein de bonne raison, mais on va partir du principe dans cette présentation que vous en êtes convaincu.
+
+Transition : C'est une des origines de l'architecture en onion
+====
+
+[%notitle]
+== Onion : dependencies view
+
+[plantuml]
+....
+@startuml
+package Entrypoints {}
+package BusinessLayer {
+    interface DataAccessInterface
+}
+package DataAccess {}
+
+Entrypoints -> BusinessLayer
+DataAccessInterface <|. DataAccess
+
+@enduml
+....
+
+[%step]
+image::clean-archi/hexa-onion.png[width=60%]
+
+[NOTE.speaker]
+====
+[NGI] +
+Voici globalement l'approche de l'architecture en onion.
+
+On va s'appuyer sur l'inversion de dépendances pour casser la dépendance du coeur vers l'access aux données.
+
+Et ce pourquoi on rapproche l'onion de l'hexagonal dans notre présentation c'est que si on reprend le schéma, on a bien ces éléments.
+
+Reprenons le diagramme MVC d'orgine et voyons les changements...
+====
+
+[%notitle]
+== Onion : class diagram
+
+[plantuml]
+....
+@startuml
+
+package Entrypoints {
+    package ControllerLayer {
+        class FrontController
+        class Controller
+        interface ViewInterface
+    }
+
+    package ViewLayer {
+        class View
+    }
+}
+package BusinessLayer {
+    class Service
+    class Model
+    interface DataAccessInterface
+}
+package DataAccess {
+    package DataAccessLayer {
+        class Repository
+    }
+}
+
+
+View .|> ViewInterface
+
+Controller -> Service: "Use to manipulate model"
+FrontController --> Controller: "Use to respond user request"
+Service ..> Model: "Manipulate model"
+Service .> DataAccessInterface: "Use to store data"
+Controller .> ViewInterface: "Use to present"
+
+Repository .|> DataAccessInterface
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[NGI] +
+Concrètement, ça donne ça, on voit qu'on pose de l'inversion de dépendances entre les couches.
+
+Explication du schéma en partant du front controller.
+
+Expliquer la partie inversion de dépendance avec la view qui peut permettre d'avoir plusieurs façons de présenter l'information. (ex. XML, JSON, HTML, Command, etc...)
+
+Voilà ce qu'on peut dire sur le pattern Onion. Nous reviendrons uin peu plus tard de facon plus détaillé sur l'éhexagone, mais avant ça on commence à voir un problème se poser : Notre architecture comporte beaucoup de nommages techniques, potentiellement complexe.  +
+Une idée pour y remédier ?
+====
+
+== Screaming archi
+
+[%step]
+__"Your architectures should tell readers about the system, not about the frameworks you used in your system."__ Uncle Bob
+
+[NOTE.speaker]
+====
+[TBL] +
+* On nomme les choses pour comprendre de quoi il s'agit et ce qu'elles font
+
+Et Yann rajouterait même un élément supplémentaire...
+====
+
+== Screaming archi
+
+__"Your architectures should tell readers about the system, not about the frameworks *and pattern* you used in your system."__ Uncle Bob & Yann Schepens
+
+[NOTE.speaker]
+====
+[TBL] +
+Le nommage doit être fonctionnel et adapté à la couche d'abstraction. Si vous avez besoin d'être technique, c'est que ce n'est pas clair ou que ça doit aller dans la documentation.
+
+Transition : l'aspect screaming peut s'appliquer dans au moins 2 aspects du code
+====
+
+[%notitle]
+== Screaming naming class
+
+[plantuml]
+....
+@startuml
+package BasicNaming {
+    interface ProductUseCaseInputPort
+    class ProductUseCaseInputPortImpl
+    ProductUseCaseInputPortImpl .up.|> ProductUseCaseInputPort
+}
+package ScreamingNaming {
+    interface ProductPresenter
+    class ProductJsonPresenter
+    ProductJsonPresenter .up.|> ProductPresenter
+}
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[TBL] +
+
+D'abord dans le nommage des classes.
+
+Ici : On sait, ou on lit dans la doc, que c'est un pattern input port. A la limite, on peut suffixer. Mais en fait, ce que fait la classe c'est présenter l'information. Le fait que ce soit un inputport, c'est un aspect technique
+
+Transition : mais ça s'applique aussi au niveau de l'organisation du code et du nommage des packages
+====
+
+[%notitle]
+== Screaming package naming
+
+[plantuml]
+....
+@startuml
+package BasicNaming {
+    package Controller {}
+    package Business {}
+    package DataAccess {}
+    package NotificationServices {}
+
+    Controller --[hidden]> Business
+    Business --[hidden]> DataAccess
+    DataAccess -[hidden]> NotificationServices
+}
+
+package ScreamingNaming {
+    package ProductRestApi {}
+    package ProductManagement {}
+    package ProductStorage {}
+    package NotificationProvider {}
+
+    ProductRestApi --[hidden]> ProductManagement
+    ProductManagement --[hidden]> ProductStorage
+    ProductStorage -[hidden]> NotificationProvider
+}
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[NGI] +
+
+Ici, on va essayer de donner du sens fonctionnel à nos packages. L'idée est de savoir, sans ouvrir le code de quoi traite ce qu'il y a dedans.
+
+Au lieu de controller, qui veut tout est rien dire, on va privilegier ProductRestApi qui annonce bien que c'est ici qu'on gère les points d'entrée de l'API Rest pour les produit.
+
+Idem pour le business, etc...
+
+Vous l'avez vu, si nommer semble toujours évident, nous savons que c'est un des éléments les plus difficiles de notre métier. Le screaming ne fait donc pas exception, et vous demandera de la réflexion permanante dans vos réalisations.
+
+Et pourtant la complexité arrive...
+====
+
+== DCI Paradigm
+
+[%step]
+* Data : Domain model
+* Context : Use cases
+* Interaction : Roles thats objects play
+** Roles : Roles oriented programming
+
+[NOTE.speaker]
+====
+[YSC] +
+DCI, c'est pas vraiment un pattern, c'est plutôt un paradygm, une façon d'aborder la conception
+
+Data, context and interaction
+
+* To improve the readability of object-oriented code by giving system behavior first-class status;
+* To cleanly separate code for rapidly changing system behavior (what a system does) versus slowly changing domain knowledge (what a system is), instead of combining both in one class interface;
+* To help software developers reason about system-level state and behavior instead of only object state and behavior;
+* To support an object style of thinking that is close to programmers' mental models, rather than the class style of thinking that overshadowed object thinking early in the history of object-oriented programming languages.
+
+Transition : Donc un des aspects les plus importants dans ce paradigme ce sont les roles, et on va faire une digression assez importante nécessaire pour la compréhension de la clean archi.
+====
+
+== Role oriented programming
+
+[NOTE.speaker]
+====
+[YSC] - Source Wikipedia
+
+* On retrouve ici un aspect de SOLID : le côté single responsabilité. Cette object n'a qu'un et seul role/raison de changer. Et, ici, on applique cette règle dans un contexte.
+* On va réfléchir notre nommage en fonction du role d'un élément dans une action précise
+* Qui intéragisse les uns avec les autres
+* De ma compréhension, c'est surtout une logique de nommage
+* Mais aussi le fait que nos models redeviennent intelligent, on sort des habitudes d'utiliser des entités/modèles anémiques.
+* On peut pousser la logique jusqu'à la ségrégation d'interface de SOLID et les principes de séparation of concern
+
+Transition : Voyons comment appliquer cette approche sur un exemple
+====
+
+[%notitle]
+== DCI Paradigm : Role oriented programming classical
+
+[plantuml]
+....
+@startuml
+
+interface ProductRepository {
+    public void modifyProduct(Product product)
+    public Product getProduct(ProductIdentifier productId)
+    public void createProduct(Product product)
+}
+
+class Product {}
+class ProductIdentifier {}
+Product -> ProductIdentifier
+
+ProductRepository ..> Product: manipulate
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* Exemple avec un côté repository
+** Un object domaine et le repo qui va avec pour la persistence
+** On peut créer, modifier et récupérer un produit
+
+* Généralement, on modélise, nomme de cette façon.
+
+Transition : Essayons d'apporter la notion de role là dedans.
+====
+
+[%notitle]
+== DCI Paradigm : Role oriented programming Step 1
+
+[plantuml]
+....
+@startuml
+
+interface ProductRepository {
+    public void modifyProduct(ProductToModify product)
+    public Product getProduct(ProductIdentifier productId)
+    public void createProduct(NewProductToCreate product)
+}
+
+class Product {}
+class ProductToModify {}
+class NewProductToCreate {}
+class ProductIdentifier {}
+Product -> ProductIdentifier
+
+ProductRepository ..> ProductToModify: manipulate
+ProductRepository ..> NewProductToCreate: manipulate
+ProductRepository ..> Product: manipulate
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* On va donner des role à notre produit, un "sens" dans le contexte de la persistence
+* Approche role based : On spécifie le role du produit dans ce contexte
+* Ce n'est plus juste un produit, c'est un produit qui doit/peut être modifier, son rôle c'est d'être modifier dans ce contexte.
+* Ou un produit qui peut être créer
+* Quid du lien entre les objects, héritage/interface
+** Là, ça ressemble vachement à des DTOs
+* Quid du type de retour sur le Get.
+
+Transition : on peut même aller un peu loin en poussant le pattern, rendre ça plus clair
+====
+
+[%notitle]
+== DCI Paradigm : Role oriented programming Step 2
+
+[plantuml]
+....
+@startuml
+
+interface ProductRepository {
+    public void modifyProduct(UpdatableProduct product)
+    public Product getProduct(ProductIdentifier productId)
+    public void createProduct(CreatableProduct product)
+
+}
+
+
+interface UpdatableProduct {}
+interface CreatableProduct {}
+class Product {}
+class ProductIdentifier {}
+Product -> ProductIdentifier
+
+
+ProductRepository .u.> UpdatableProduct: manipulate
+ProductRepository .u.> CreatableProduct: manipulate
+ProductRepository .u.> Product: manipulate
+Product ..|> UpdatableProduct
+Product ..|> CreatableProduct
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* En poussant le bouchon un peu loin et surtout en évitant de dupliquer des objets. On peut mettre poser des interfaces.
+* On arrive à paradygm où le contract based development est orienté role/action. Donc sur un aspect vraiment fonctionnel et qui défini exactement à quoi, ou ce qu'est l'object et à quoi il sert dans ce contexte.
+
+Transition : Fin de la digression, revenons au DCI
+====
+
+== DCI Paradigm : In french
+
+[NOTE.speaker]
+====
+[YSC] +
+
+Globalement, ce qu'on en comprend :
+
+* Théorisation du nommage contextuelle
+* Mise en relation de ce que fais un object dans tel ou tel contexte
+* Transition de nommage du modèle de données vers l'aspect fonctionnel de l'application
+
+Transition : DCI comprend 3 concepts, Data, Context et Interaction, commençons par le plus simple
+====
+
+== DCI Paradigm : Data
+
+* Data : Modèle de données et business rules
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* La partie data :c'est globalement le métier pur avec sa modélisation (au sens conceptuelle) de la réalité. Avec ses entités et ses algorithmes métiers.
+
+* Point important, quand on parle de modèle ici, on parle de métier, on ne parle pas de modélisation du stockage.
+
+* On en reparlera un peu plus tard
+
+Transition : On va plutôt se concentrer sur les deux autres éléments, dont le Contexte
+====
+
+== DCI Paradigm : Context
+
+
+[NOTE.speaker]
+====
+[YSC] +
+
+Le paradigme est assez clair cette partie :
+
+* Context : Un ou plusieurs use cases
+* Contiennent des algorithmes qui utilisent des objects avec un certain role
+* Un object peut avoir plusieurs roles
+
+Transition : mais prenons un exemple quand même
+====
+
+[%notitle]
+== DCI Paradigm : Exemple
+
+[plantuml]
+....
+@startuml
+
+class ProductCopier {
+    public void copyProductData(Product sourceProduct, Product targetProduct);
+}
+
+class Product {}
+
+ProductCopier ..> Product: Product with role : source
+ProductCopier ..> Product: Product with role : target
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[YSC] +
+
+Ici, on a un classe qui copie les données d'un produit dans un autre avec des règles métier spécifique
+
+Dans ce cas, on va surtout jouer avec le nommage des variables pour leur donnée un role. C'est assez classique, mais ça pose des mots/théorie sur nos pratiques.
+
+Transition : mais on peut aller plus loin
+====
+
+[%notitle]
+== DCI Paradigm : Poussons le bouchon
+
+[plantuml]
+....
+@startuml
+
+class ProductCopier {
+    public void copyProductData(SourceProduct sourceProduct, TargetProduct targetProduct);
+}
+
+class Product {}
+
+interface SourceProduct {}
+interface TargetProduct {}
+
+Product ..|> SourceProduct
+Product ..|> TargetProduct
+
+ProductCopier ..> SourceProduct: Product with role : source
+ProductCopier ..> TargetProduct: Product with role : target
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* En plus du nommage, on peut orienter la conception avec le concept de role en utilisant des interfaces comme contract
+* On passe du nommage simple avec un vrai contract
+
+Transition : par contre, ça entraine un souci de sens de dépendances.
+====
+
+[%notitle]
+== DCI Paradigm : conflict with dependencies
+
+[plantuml]
+....
+@startuml
+
+package Services {
+    class ProductCopier {
+        public void copyProductData(SourceProduct sourceProduct, TargetProduct targetProduct);
+    }
+    interface SourceProduct {}
+    interface TargetProduct {}
+
+}
+
+package Model {
+    class Product {}
+}
+
+
+Product ..|> SourceProduct
+Product ..|> TargetProduct
+
+ProductCopier ..> SourceProduct: Product with role : source
+ProductCopier ..> TargetProduct: Product with role : target
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* Si on reprend les principes de l'onion : Les flèches/dépendances vont dans le mauvais sens. Le coeur devient dépendant des services .
+
+* de l'interieur vers l'exterieur de l'onion, c'est interdit. Donc on a un problème
+
+Transition : mais on peut regler ça
+====
+
+[%notitle]
+== DCI Paradigm : conflict with dependencies
+
+[plantuml]
+....
+@startuml
+
+package Services {
+    class ProductCopier {
+        public void copyProductData(SourceProduct sourceProduct, TargetProduct targetProduct);
+    }
+    interface SourceProduct {}
+    interface TargetProduct {}
+    class ProductProxy {}
+}
+
+package Model {
+    class Product {}
+}
+
+
+ProductProxy ..|> SourceProduct
+ProductProxy ..|> TargetProduct
+
+ProductCopier ..> SourceProduct: Product with role : source
+ProductCopier ..> TargetProduct: Product with role : target
+
+ProductProxy ---> Product
+ProductProxy --|> Product
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* On peut mettre un proxy pour gérer. Soit en composition, soit en héritage.
+
+* Ca remet les dépendances dans le bon, et pour le coup, l'ensemble de la notion de role est recentralisé dans la partie service, donc dans le contexte et ne déborde plus sur le modèle.
+
+Transition : Bref, on commence à voir le bordel que ça peut être. Mais passons au dernier concept de la DCI
+====
+
+== DCI Paradigm : Interaction
+
+* "Ce que le system fait"
+* Voir clairement ce que fait le system
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* De ma compréhension, c'est l'approche Use case.
+* On reste sur nommage à première vue
+
+Transition : mais prenons encore un exemple pour voir les implications.
+====
+
+[%notitle]
+== DCI Paradigm : Interaction sample
+
+[plantuml]
+....
+@startuml
+
+package Services {
+    class ProductCopier {
+        public void copyProductData(SourceProduct, TargetProduct);
+    }
+}
+
+package Interaction {
+    class CopyProductToAnotherUseCase {
+        public void invoke(SourceProduct, TargetProduct);
+    }
+}
+
+Services ..> Interaction: On donne un "sens" au service
+....
+
+[NOTE.speaker]
+====
+[YSC] +
+
+On reprend notre exemple des données d'un produit qu'on peut copier vers sur un autre.
+
+* On passe d'un package service classique avec une classe plutôt orienté algorithme niveae nommage
+* A un approche "interaction" qui indique ce qu'il va se passer, on donne une "intention" à la class
+
+En gros :
+
+* On indique les interactions entre les objects
+* Et on doit même pouvoir virer le nom des méthodes, sans perdre le sens
+
+Transition : Bref, on a en a fini avec la DCI, pour récapituler
+====
+
+== DCI Paradigm : Context
+
+* Context : Un ou plusieurs use cases
+* Contiennent des algorithmes qui utilise des objects avec un certain role
+* Un object peut avoir plusieurs roles
+
+[NOTE.speaker]
+====
+[YSC] +
+
+Lire les slides
+
+Transition : Normalement, c'est plus clair maintenant, passons au suivant. Le pattern suivent m'a personnellement (Yann), m'a déclenché une épiphanie sur la compréhension de la clean archi.
+====
+
+== BCE
+
+[%step]
+* "Structuration des classes selon leur responsabilité leur rôle dans la réalisation de cas d'utilisation"
+* **B**oundary - **C**ontrol - **E**ntity
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* "On déroule les steps du slide"
+* Source https://fr.wikipedia.org/wiki/Entity-control-boundary
+
+Transition : Dans la définition, on parle de role regardons les
+====
+
+== BCE : Les 3 types de roles
+
+* Entité : information de longues durées (Le domaine, souvent persisté)
+* Frontière (Boundary) : encapsulation de l'interaction avec les acteurs externes (Humain, Système externe)
+* Controle :
+** Traitement pour l'exécution du cas d'utilisation
+** Coordination des interactions entre les autres objects
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* Définition et explication wikipedia : qu'on ne va pas lire, chaque phrase est trop complexe à comprendre tel quel
+
+"
+Dans un premier temps, les classes ECB sont identifiées lors de l'analyse des cas d'utilisation :
+
+* Chaque cas d'utilisation est représenté par une classe de contrôle;
+* Chaque relation distincte entre un cas d'utilisation et un acteur est représentée par une classe de frontière;
+* les entités sont dérivées du récit narratif du cas d'utilisation.
+
+Les classes sont ensuite affinées et restructurées ou réorganisées selon les besoins de la conception, par exemple:
+
+* en factorisant les comportements communs à plusieurs contrôles;
+* en définissant une classe frontière centrale pour chaque type d'acteur humain et pour chaque système externe afin de fournir au monde extérieur une interface cohérente et homogène.
+"
+
+Transition : Le BCE amène aussi la notion de contrainte de robustesse, schématisons-ça de deux manières différentes
+====
+
+== BCE : les contraintes de robustesse
+
+[plantuml]
+....
+@startuml
+
+cloud Cloud
+
+actor Actor
+boundary Boundary
+control Control
+entity Entity
+
+Actor -> Boundary
+Boundary -> Control
+Control -> Boundary
+Control -> Entity
+Entity -> Control
+
+@enduml
+....
+
+[plantuml]
+....
+@startuml
+
+class Actor
+class Boundary
+class Control
+class Entity
+
+Actor <-> Boundary: communicate
+Boundary <-> Control: communicate
+Control <-> Entity: communicate
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* Diagramme de type déploiement pour la réprésentation officielle du pattern (on utilise les idéogrammes officiels de la doc)
+* Diagramme de type classe pour voir explicitement ce que ça donne
+* Note : chaque élément peut communiquer tout ou partie des autres éléments avec le même roles.
+
+A lire tel quel :
+"
+Les contraintes de robustesse suivantes s'appliquent:
+
+* Les acteurs connaissent uniquement les frontières avec lesquelles ils peuvent communiquer;
+* Les frontières ne peuvent communiquer qu'avec les acteurs et les contrôles.
+* Les contrôles peuvent se référer à et communiquer avec les frontières, les entités et, si nécessaire, d'autres contrôles;
+* Les entités peuvent se référer à d'autres entités. Les entités peuvent communiquer entre elles et avec les contrôles;
+
+En principe, il n'y a pas de relation navigable des entités vers les frontières et les contrôles. Cependant, dans la pratique, certaines variantes du patron ECB permettent aux entités, aux frontières et aux contrôles de s’abonner en tant qu’observateur à une entité."
+
+Transition : bon, c'est sympa la théorie, mais on a rien compris, comment on applique ça.
+====
+
+[%notitle]
+== BCE : Un EXEMPLE, Un EXEMPLE !
+
+Besoin fonctionnel simple : Récupérer un produit
+
+[plantuml]
+....
+@startuml
+
+class Actor
+
+package Boundary {
+    class ProductRestController
+}
+
+package Control {
+    class GetProduct
+}
+
+package Entity {
+    class Product
+}
+
+Actor -> ProductRestController
+ProductRestController -> GetProduct
+GetProduct -> Product
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* Décrire chaque élément en fonction de son role.
+
+* J'utilise volontairement le terme UseCase provenant de la DCI et de toute façon sous-entendu par le pattern BCE. Puis bon arretons de tourner autour du pot.
+
+* Mon épiphanie : "Vous la voyez la structure de la clean archi ?"
+
+Transition : Si non, voici le lien entre BCE en la clean archi en une phrase
+====
+
+== BCE : Le rapport avec la clean archi
+
+La structure et le découpage des différentes couches de la clean archi découle directement de ce pattern.
+
+[NOTE.speaker]
+====
+[YSC] +
+Lire le texte
+
+Transition : on a presque fini de revoir les pattern principaux, on y est presque, mais d'abord un petit pas de côté. Allez j'arrète et laisse la main Thomas.
+====
+
+== DDD : Petit pas de côté
+
+[%step]
+* Patterns Stratégiques
+* Patterns Tactiques
+
+[NOTE.speaker]
+====
+[TBL] +
+
+L'implication de DDD est sur l'approche théorique pas pratique.
+
+* Patterns Stratégiques
+** Analyse et structuration de l'espace du problème
+***
+* Patterns Tactiques
+** Analyse et structuration de l'espace de la solution
+*** Solutions techniques (Entity, Agregates, Value Object, ...)
+
+https://digital-portfolio.opengroup.org/oaa-standard/latest/part2-building-blocks/DDD-strategic-patterns.html
+https://vaadin.com/blog/ddd-part-2-tactical-domain-driven-design
+https://redis.io/glossary/domain-driven-design-ddd/
+====
+
+== DDD : Patterns Stratégiques
+
+* Les Usages (par les utilisateur, client, employés...)
+* Les Termes et leur sens (Language Domaine)
+* Les Exigences et Contraintes
+* Les Personnes qui exploitent le métier
+
+[%step]
+=> Découpage en Domaines et Sous Domaines
+
+[NOTE.speaker]
+====
+[TBL] +
+Alors malheureusement, nous n'auront pas le temps de rentrer dans les détails.
+
+Les patterns stratégiques du DDD sont complétement applicables à la clean archi
+====
+
+== DDD : Patterns Tactiques
+
+* Modelisation du domaine et Ubiquitous Language: La colonne vertébrale
+* Bounded Context: limite le cadre d'application d'un modèle domaine
+* Context Map: décrit le flux de modèles entres contextes. Vue d'ensemble du système
+
+[NOTE.speaker]
+====
+[TBL] +
+Et les patterns tactiques...
+
+Mais ici, le but est de vous mettre en avant qu'une clean archi étant orienté Métier, et plus précisément Domaine (Bounded Context), c'est un complément indispensable dans vos conceptions si vous voulez tendre vers les clean archi.
+
+Transition : Maintenant assemblons tout celà...
+====

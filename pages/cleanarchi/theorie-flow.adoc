@@ -1,0 +1,483 @@
+[%notitle]
+= Flow de control
+
+image::clean-archi/clean-archi-layered-step-5.png[]
+
+[NOTE.speaker]
+====
+[YSC] +
+On oublie souvent ce petit schéma +
+Son role dans les principes BCE : Boundary
+
+Globalement :
+
+* Se situe entre la couche Interface Adapters et Application business rules
+* Sert à décorreler complèment le businns de l'app avec l'affichage et la liaison forte controller -> usecase
+* Dans l'idée : Permet de changer le core sans changer le framework et la couche externe
+
+Transition : commençons le use case input port
+====
+
+[%notitle]
+== Use case input port : l'interface du Use case
+
+[plantuml]
+....
+@startuml
+package before {
+    package application {
+        class CopyDataFromProductToAnotherUseCase {}
+    }
+
+    package api {
+        class ProductHTTPController {}
+        class ProductCommandController {}
+        ProductHTTPController --> CopyDataFromProductToAnotherUseCase
+        ProductCommandController --> CopyDataFromProductToAnotherUseCase
+    }
+}
+
+package after {
+    package application {
+        class CopyDataFromProductToAnotherUseCase {}
+        interface CopyDataFromProductToAnotherUseCaseInputPort {}
+
+        CopyDataFromProductToAnotherUseCaseInputPort <|.. CopyDataFromProductToAnotherUseCase
+    }
+
+    package api {
+        class ProductHTTPController {}
+        class ProductCommandController {}
+        ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
+        ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
+    }
+}
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[YSC] +
+
+Use case input port : l'interface du Use case
+
+Avant : ce qu'on a jusqu'à maintenant
+
+Après :
+On va appliquer tel quel le pattern port adapter pour décorreler les deux couches.
+
+Honnetement, hormis l'aspect décorrelation et abstraction, j'ai toujours du mal avec l'interet de briser cette relation forte.
+
+C'est comme si on voulait permettre de modifier le core sans modifier l'exterieur. Ca peut se tenir mais c'est vraiment rare.
+
+Transition : partie suivante : l'interactor
+====
+
+== Use case interactor
+
+[plantuml]
+....
+@startuml
+    package application {
+        class CopyDataFromProductToAnotherUseCase {}
+        interface CopyDataFromProductToAnotherUseCaseInputPort {
+            public CopyData...InputPort(CopyPresenter presenter)
+        }
+
+        CopyDataFromProductToAnotherUseCaseInputPort <|.. CopyDataFromProductToAnotherUseCase
+    }
+@enduml
+....
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* C'est l'implémentation du use case
+* Changement de paradigme par rapport à nos habitudes =>
+** C'est lui qui est responsable de renvoyer les informations
+** En tout cas, déclencher l'affichage ou le renvoie, etc.
+** Alors que d'habitude, on laisse nos controllers le faire.
+** On remet la responsabilité à l'application et plus au framework/adapters
+** Ca ne veut pas dire qu'on sait comment à ça va être présenté/renvoyé
+
+Transition : Avec un diag de séquence c'est plus simple
+====
+
+[%notitle]
+== Use case interactor : changement d'approche
+
+[cols=2]
+|===
+a|[plantuml]
+....
+@startuml
+
+Controller -> "Use Case": call
+"Use Case" -> "Use Case": do job
+"Use Case" --> Controller: return data
+
+@enduml
+....
+a|[plantuml]
+....
+@startuml
+
+Controller -> "Use Case": call
+"Use Case" -> "Use Case": do job
+"Use Case" -> Presenter: present
+
+@enduml
+....
+|===
+
+
+[NOTE.speaker]
+====
+[YSC] +
+
+Lire les deux schémas avec un avant/après
+
+* Globalement, on applique le pattern presenter.
+
+Transition : maintenant qu'on a vu l'interactor, il est temps de se pencher sur ce fameux presenter
+====
+
+== Presenter / Use case Output port
+
+[NOTE.speaker]
+====
+[YSC] +
+
+C'est globalement le pattern presenter, prenons le temps de regarder ce qu'il fait.
+
+La pattern presenter permet de décorreler la donnée de son affichage et la façon dont elle est affiché/distribuer.
+
+Transition : prenons un exemple plutôt technique
+====
+
+[%notitle]
+== Presenter : exemple technique
+
+[plantuml]
+....
+interface DataPresenter {
+    public presentData()
+}
+class JSONPresenter {}
+class HTMLPresenter {}
+class InMessageQueuePresenter {}
+
+DataPresenter <|.. JSONPresenter
+DataPresenter <|.. HTMLPresenter
+DataPresenter <|.. InBrokerPresenter
+DataPresenter <|.. InMessageQueuePresenter
+....
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* On peut utiliser ce pattern pour avoir plusieurs formats de sortie
+* Mais aussi sur des moyens de sortie différents, why not ?!
+* On peut s'appuyer sur le mimetype par exemple pour changer le presenter à la réception de la requète
+
+Transition : Mais ce pattern peut être aussi utile d'un point de vue fonctionnel
+====
+
+[%notitle]
+== Presenter : exemple fonctionnel
+
+[plantuml]
+....
+interface DataPresenter {
+    public presentData()
+}
+class JSONFullDataPresenter {}
+class JSONLightDataPresenter {}
+class JSONOnlyIdsDataPresenter {}
+
+DataPresenter <|.. JSONFullDataPresenter
+DataPresenter <|.. JSONLightDataPresenter
+DataPresenter <|.. JSONOnlyIdsDataPresenter
+....
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* Expliquer succintement le schéma
+* Il peut permettre On peut aussi l'utiliser pour modifier les données qui sortent en fonction des demandes.
+* On peut s'appuyer sur les filter dans les appels par exemple (query string fields par exemple).
+
+Transition : et donc ce pattern presenter ?
+====
+[%notitle]
+== Presenter : avantage/inconvenient
+
+[cols="3,3",frame=none,grid=none]
+|===
+<a| Avantages
+>a| Inconvénients
+<a|
+[%step]
+Découplage data/affichage
+[%step]
+Découplage avec le comportement standard du framework
+>a|
+[%step]
+Lourd à porter si généralisé
+[%step]
+Inutile dans la plupart de nos cas
+
+
+
+
+|===
+
+[NOTE.speaker]
+====
+[YSC] +
+
+Bref, c'était une rapide présentation du pattern presenter
+
+Transition : Revenons sur notre flow de control et la partie output port avec la mise en place de structure de code
+====
+
+[%notitle]
+== Output port : Mise en place
+
+[plantuml]
+....
+package application {
+    class CopyDataFromProductToAnotherUseCase {}
+    interface CopyDataFromProductToAnotherUseCaseInputPort {}
+    interface CopyDataPresenter {
+        public void presentCopy()
+    }
+    CopyDataFromProductToAnotherUseCase -> CopyDataPresenter
+    CopyDataFromProductToAnotherUseCaseInputPort <|.. CopyDataFromProductToAnotherUseCase
+}
+
+package api {
+    class ProductHTTPController {}
+    class ProductCommandController {}
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
+    ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
+}
+....
+
+[NOTE.speaker]
+====
+[YSC] +
+
+On voit bien sur le schéma que la presentation est du rôle de de l'application et non pas de la couche interface adapter (api).
+
+Attention, selon le schéma le presenter est lié à l'implémentation (au sens classe), pas à l'interface.
+
+On sous-entend qu'on a pas forcement de presenteur en fonction de l'implémentation du use case. Ce qui peut être logique, bizarre mais possible.
+
+Transition : c'est bien les interface, mais on rajoute les vrais présenter, ça donne quoi ?
+====
+
+[%notitle]
+== Output port : mise en application
+
+[plantuml]
+....
+package application {
+    class CopyDataFromProductToAnotherUseCase {}
+    interface CopyDataFromProductToAnotherUseCaseInputPort {}
+    interface CopyDataPresenter {
+        public void presentCopy()
+    }
+    CopyDataFromProductToAnotherUseCase -> CopyDataPresenter
+    CopyDataFromProductToAnotherUseCaseInputPort <|.. CopyDataFromProductToAnotherUseCase
+}
+
+package api {
+    class ProductHTTPController {}
+    class ProductCommandController {}
+    class JSONPresenter {}
+    class CommandLinePresenter {}
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
+    ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
+    ProductHTTPController -> JSONPresenter
+    ProductCommandController -> CommandLinePresenter
+    JSONPresenter --|> CopyDataPresenter
+    CommandLinePresenter --|> CopyDataPresenter
+}
+....
+
+[NOTE.speaker]
+====
+[YSC] +
+
+On rajoute nos deux implémentation, une en JSON pour le controller rest et un avec un format adapté (text) pour la partie ligne de commande.
+
+Pour le coup, le presenter a du sens ici.
+
+Transition : Voyons l'implem' du flow de control, Thomas, bon courage !
+====
+
+== DEMO TIME !
+
+[NOTE.speaker]
+====
+[TBL] +
+
+
+* Mise en place du branchement avec les controllers et le framework
+
+Transition :  maintenant ce flow de control mis en place, branchons le avec le reste. Yann tu nous montre l'ensemble ?
+====
+
+[%notitle]
+== Visu globale
+
+[plantuml]
+....
+@startuml
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+
+    class ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ProductDataCopier .> Product: handle
+    Product<.. ProductRepository: handle
+}
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(SourceProductId, TargetProductId)
+    }
+    interface CopyDataFromProductToAnotherUseCaseInputPort {
+        public CopyData...InputPort(CopyPresenter presenter)
+        public invoke(SourceProductId, SourceProductId)
+    }
+    interface CopyDataPresenter {}
+
+    CopyDataFromProductToAnotherUseCaseInputPort <|.. CopyDataFromProductToAnotherUseCase
+
+
+    class ProductProxy {}
+    interface SourceProduct {}
+    interface TargetProduct {}
+    class SourceProductId {}
+    class TargetProductId {}
+    SourceProduct -u-> SourceProductId
+    TargetProduct -u-> TargetProductId
+    CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
+    CopyDataFromProductToAnotherUseCase --> ProductRepository: use
+    ProductProxy --|> Product
+    SourceProduct <|.. ProductProxy
+    TargetProduct <|.. ProductProxy
+}
+package api {
+    class ProductHTTPController {
+        public void copy(SourceProductId src, TargetProductId tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(SourceProductId src, TargetProductId tgt)
+    }
+    class JSONPresenter {}
+    class CommandLinePresenter {}
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
+    ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
+    JSONPresenter --|> CopyDataPresenter
+    CommandLinePresenter --|> CopyDataPresenter
+}
+
+package spi {
+    class ProductDBRepository {}
+    interface DBInteractor {}
+    ProductRepository <|. ProductDBRepository
+    ProductDBRepository -> DBInteractor: use
+}
+
+
+package infrastructure-spi {
+    class DBClient {}
+    DBInteractor <|. DBClient : implement
+}
+
+package infrastructure-api {
+    class HttpRouter {}
+    class CommandLineClient {}
+    HttpRouter --> ProductHTTPController
+    CommandLineClient --> ProductCommandController
+}
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[YSC] +
+
+Honnetement, ce schéma est inexploitable. Je l'affiche juste pour montrer la complexité applicative lié à un appel REST et une ligne de commande.
+
+Par contre, si on le prend en petit bout et surtout sur les transitions intercouches, c'est complètement logique.
+
+Ce que montre ce schéma, c'est surtout que cette architecture, prise par petit bout, est logique et justifié. Mais  chercher à avoir la vision globale d'un point de vue Diagramme de classe est juste perturbant et n'aide pas à la compréhension.
+
+Transition : Et tout ça pour ....
+====
+
+== Rappel du besoin
+
+* Les données d’un produit qu’on peut copier dans un autre et qu’on peut persister
+* Via une ligne de commande et un appel REST
+
+[NOTE.speaker]
+====
+[YSC] +
+
+Relire le besoin.
+
+Transition : si on prend quelques métriques, ça donne quoi .
+====
+
+== Métrique d'implémentation
+
+* 12 classes
+* 6 interfaces
+* 4/5 couches
+
+[NOTE.speaker]
+====
+[YSC] +
+
+Imaginez avec les tests unitaires !
+
+Et il manque des classes, pour "AMELIORER" la lisibilité !
+
+
+Un autre truc rigolo, c'est que et si on a qu'une API rest et qu'on enlève la partie ligne de commande, ca n'enlève QUE 3 classes !!!!
+
+Bref, c'est pas drole.
+
+Et il n'y a pas de DTO et mapper.
+
+Transition : Mais surtout
+====
+
+== Rien sur la façon d'organiser le code
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* On l'a dit plus tôt, les patterns d'archi ne parlent pas d'organisation de code
+
+Transition : On a vu l'implem' by the book, donc sans structure, mais il y a point à faire avec la réalité : Nico ?
+====

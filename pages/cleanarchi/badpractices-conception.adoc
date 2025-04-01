@@ -1,0 +1,120 @@
+= Les erreurs de compréhension
+
+[NOTE.speaker]
+====
+[YSC] +
+
+====
+
+== Se tromper de couche
+
+
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* Par ex.: le controle de permission
+** Doit se faire dans le model et p-e dans les controller, mais les permissions, c'est une contrainte principalement métier, donc elle doit être à minima dans le coeur.
+====
+
+== Avoir un standard clean arch
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* Incompatible avec l'approche fonctionnelle et le côté role based/screaming
+* Une archi est au service d'un besoin et pas l'inverse
+====
+
+== Attention à la gestion d'erreur
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* Qui dit 3000 mille couches dit 3000 gestion d'erreur, et oui, chaque couche a son propre jeu d'erreur à gérer.
+* Si vous avez l'habitude d'utiliser des exceptions, même fonctionnel, faites gaffe à bien choisir entre les exceptions et les runtime exceptions. La gestion des try catch peut être funky dans le premier cas et la perte de la connaissance des runtimeexceptions au travers des couches peut aussi poser problème.
+* D'autant plus si vous utilisez le pattern presenter.
+* Si vous utilisez le pattern Result, vous allez devoir aussi être vigilent à ne pas mélanger les vocabulaires entre les couches
+* Pour conclure, peu importe la technique employée (le débat entre sur la bonne manière de faire n'est pas le but de ce talk), pensez la dès la conception
+* De toute façon, vous allez avoir un paquet de code en plus à gérer et le découpage en niveau d'abstration des jeux d'erreurs est aussi, voir plus, complexe que le code en lui même.
+====
+
+== Confondre code défensif et l'application du pattern
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* Un des plus gros sujet de débat entre Nico et Yann.
+
+* Il y a le pattern d'un côté et comment se prémunir des erreurs de l'autre.
+* Le fait d'avoir plusieurs packages avec contrôle de débordement de couche, c'est du code défensif, ce n'est pas du ressort de l'architecture.
+====
+
+== Attention avec le DDD et le niveau d'isolation : Yann
+
+
+[plantuml]
+.Component
+----
+@startuml
+!include <C4/C4_Container>
+
+Container_Boundary(domain, "fr.gouv.diplomatie.forge.referential.<domain>") {
+    Container_Boundary(core, "core") {
+        Container(usecase, "Usecase")
+        Container(entity, "Entity")
+    }
+    Container_Boundary(restapi, "restapi") {
+        Container(controler, "Controler")
+    }
+    Container_Boundary(storage, "storage") {
+        Container(repository, "Repository")
+        Container(client, "External system clients")
+    }
+}
+@enduml
+----
+
+[plantuml]
+.ACL de communication inter domaine
+----
+@startuml
+package product.storage {
+    interface EmployeeDataSource
+    class ExternalEmployeeRepository
+}
+
+package person.usecase {
+    class GetPersonsUseCase
+}
+
+package api.productacl {
+    class  PersonEmployeeDataSource
+}
+
+ExternalEmployeeRepository -> EmployeeDataSource: uses
+PersonEmployeeDataSource -|> EmployeeDataSource
+PersonEmployeeDataSource -> GetPersonsUseCase: uses
+
+@enduml
+----
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* On reparlera de mélange de pattern d'architecture, mais un cas sympa.
+
+* J'ai essayé de faire du DDD "complet", c'est à dire de séparer en domaine la totalité du code pour 3 domaine dans un appli (pour les rendre le plus autonome possible).
+
+* Ca me fait 3 trois clean archi à implémenter en m'interdisant de mettre de la dépendances entre les domaines, franchement, c'est fun à faire .... au début.
+* 2 aspects complexes :
+** La communication inter domaine : Je me suis retrouvé à faire des packages d'ACL avec de l'inversion de dépendances franchement tiré par les cheveux pour ne perdre de sens dans mon nommage et ne pas mettre de relation forte
+** La configuration générale : Idem, inversion de dépendances sur des trucs simple dans les 3 domaines pour pouvoir être implémenter par le code commun, c'était horrible.
+
+* Un conseil : appliquez une séparation sur les couches application et business, mais pas sur les interfaces adapters ni le framework. C'est joli mais rarement utile. Nico, la suite ?
+====

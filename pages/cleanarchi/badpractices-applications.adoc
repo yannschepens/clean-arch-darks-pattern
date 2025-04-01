@@ -1,0 +1,85 @@
+= Les erreurs d'application
+
+[NOTE.speaker]
+====
+[NGI] +
+
+On va surtout parler d'erreur d'application de l'architecture, plutôt sur les aspects applications des patterns et une mécompréhension globale de l'archi.
+====
+
+== Utiliser un nommage technique et non fonctionnel
+
+[source, shellscript]
+....
+|- project
+|--- infrastructure
+|    - impl
+|    - exception
+|--- interfaceadapter
+|    - in
+|    - out
+|--- application
+|    - in
+|    - mapper
+|--- domain
+|    - entities
+....
+
+[NOTE.speaker]
+====
+[NGI] +
+
+* Ca : non merci
+* Ex.: Nommer tous les inputport : <UseCase>InputPort
+** C'est non screaming
+** Nommer en fonction de ce que fait la classe : ProductJsonPresenter
+** C'est la base du nommage mais c'est d'autant plus important ici
+** Sinon on se retrouve avec un bordel de classe et packages qui porte le même nom
+====
+
+== Appliquer les patterns à moitié ou en inter couche
+
+[%step]
+* Les entités avec les annotations dans le domaine
+* Les use case qui utilise en direct les impl de repo
+* Les exceptions qui transitent du storage au controller
+* Les controllers qui font des actions
+
+[NOTE.speaker]
+====
+[NGI] +
+
+* Rien de pire qu'un pattern à moitié appliqué. Ca va, à coup sur induire tout le monde en erreur, et globalement, ça va encore rajouter du bordel car on ne sait pas en fait si les patterns sont bien respecté.
+* Vaut mieux ne pas les appliquer et faire un truc maison.
+====
+
+== Ne pas se protéger des débordements de couche
+
+[%step]
+* Blocage par module
+* ArchUnit
+
+[NOTE.speaker]
+====
+[NGI] +
+
+* Vu la complexité de l'architecture, prévenez les débordements de couche
+* Même si vous êtes confirmé, arrivez à un moment vous vous perdrez, surtout avec l'autocomplétion
+* Pour ça deux solutions : dérouler les steps
+** Blocage concret au build
+** Ou des outils de tests d'architecture
+====
+
+== Chaque erreur entraine une charge considérable de correction
+
+[NOTE.speaker]
+====
+[NGI] +
+
+* Concevez bien avant de commencer à développer, prenez le temps de challenger.
+* Vu la quantité de couche, chaque erreur d'architecture ou de positionnement peut impacter une quantité considérable de classe et de code.
+* Exemples classiques : Partir sur des Exception au lieu des runtimes, mettre des DTOs et mapper partout et oublier un élément du modèle.
+
+Transition : Et le framework dans tout ça, Thomas ?
+====
+

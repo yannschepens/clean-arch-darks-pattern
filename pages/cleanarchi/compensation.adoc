@@ -227,8 +227,6 @@ Anticorruption layer
 * Pour faire simple, on peut faire des concessions sur les liaisons fortes au sein d'un même domaine (vertical), mais gardons quand même les domaines séparés.
 * Pour les faire communiquer, utiliser des ACL
 * Concernant ce point, je vous conseil l'excellent talk "Model mitosis" de Julien Topcu, Josian Chevalier
-
-* Sources : https://www.youtube.com/watch?v=HNQJW5iMZgQ
 ====
 
 == Documenter

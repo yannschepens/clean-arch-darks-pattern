@@ -17,10 +17,15 @@ Bonjour à tous et bienvenu dans cette session grand format autour de nos archit
 ====
 
 include::pages/intro/index.adoc[]
+
 include::pages/cleanarchi/index.adoc[]
+
 include::pages/cleanvshexa/index.adoc[]
+
 include::pages/together/index.adoc[]
+
 include::pages/conclusion/index.adoc[]
+
 include::pages/end.adoc[leveloffset=+1]
 
 

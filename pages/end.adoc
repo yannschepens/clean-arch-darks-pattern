@@ -12,4 +12,5 @@
 ** https://en.wikipedia.org/wiki/Data,_context_and_interaction[Data, context and interaction - Wikpaedia]
 ** https://en.wikipedia.org/wiki/Role-oriented_programming[Role-oriented programming - Wikipedia]
 * Conférences :
+** https://www.youtube.com/watch?v=HNQJW5iMZgQ[Model Mitosis : ne plus se tromper entre les microservices et le monolithe - Julien Topcu, Josian Chevalier]
 ** https://www.youtube.com/watch?v=3Zl6kA1uilU[Adoptez la clean archigonale - Christophe Breheret-Girardin]

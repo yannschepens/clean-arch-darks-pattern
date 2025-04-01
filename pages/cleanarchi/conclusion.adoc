@@ -1,5 +1,8 @@
+[%notitle]
 = Conclusion
 
+[%notitle]
+== En synthèse
 * Eviter l'approche dogmatique
 * Approche framework d'implémentation plus que pattern à appliquer tel quel
 ** Respect des règles de base

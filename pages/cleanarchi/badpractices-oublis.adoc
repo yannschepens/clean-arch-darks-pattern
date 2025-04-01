@@ -1,0 +1,67 @@
+= Les oublis tragiques
+
+[NOTE.speaker]
+====
+[TBL] +
+
+* Parfois oublier des trucs, c'est pas bien grave, ou ça peut être fait à posteriori.
+* Dans le cas, de la clean, ces oublis sont exacerbés
+* Deux trois élements important en plus de ce qu'on a dis avant.
+====
+
+== Le temps de réalisation
+
+x 30000
+
+[NOTE.speaker]
+====
+[TBL] +
+
+* Que ce soit avec l'approche théorique ou avec l'exemple
+* Que ce soit d'un point de vue réalisation, conception ou tests
+* Il y beaucoup beaucoup beaucoup de code à écrire et de question à se poser
+* Ca va être bien plus long à développer
+* Même si la maintenabilité, à terme, sera meilleure
+* Le cout de mise en place et d'onboarding est très important
+
+Transition : ce qui m'emmène sur le point suivant
+====
+
+== Ne pas documenter
+
+* Vu la complexité et les choix à faire
+* La doc est l'élément clé !
+
+[NOTE.speaker]
+====
+[TBL] +
+
+* Si vous arrivez dans un projet en clean archi, même si vous connaissez les patterns, vous allez vous retrouver au milieu de dizaines voir centaines de classes qui intéragissent les unes avec les autres.
+* Le code, même si bien écrit, compréhensible et structurer, ne suffira pas.
+* Documenter les patterns et paradygm principaux, histoire de comprendre la logique sous-jacente
+* FAITES DES SCHEMAS !
+====
+
+== Les compétences de vos équipes
+
+[NOTE.speaker]
+====
+[TBL] +
+
+The last but not least.
+
+* Posez-vous la question : "Mon équipe va t'elle saisir, comprendre et surtout être capable d'appliquer correctement cette architecture ?"
+* La quantité de connaissance théorique à avoir est assez importante, et partir avec une équipe pas assez mature, c'est aller dans le mur.
+====
+
+== Bon, on fait quoi maintenant ?
+
+[NOTE.speaker]
+====
+[TBL] +
+
+* Malgré tout ça, on peut mettre en place quelques contremesures et ou protection pour éviter le drame.
+
+Transition : allons parler de méthode compensatoire avec Nico
+
+====

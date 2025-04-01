@@ -1,0 +1,34 @@
+= Fight with framework
+
+[NOTE.speaker]
+====
+[TBL] +
+
+* Pour rappel, la clean archi n'est pas une archi dédié au web, c'est une approche du génie logiciel général.
+* Et globalement, nos frameworks web sont spécialisés dans les MVC et dans la gestion d'échanges synchrones en mode client serveur (donc requètes <-> réponses), c'est un cas particulier dans le monde du développement logiciel.
+
+====
+
+== Ne pas utiliser les services ou refaire ce que propose le framework
+
+* Ajout d'un truc de chargement des services : un enfer
+* Les mécanismes d'injection de dépendances
+* Value Object et optional
+
+[NOTE.speaker]
+====
+[TBL] +
+
+* Dans la théorie, les layers interface adapters, application et domaine ne doivent pas être dépendant du framework mais peut exploiter le langage à fond.
+* Ce qui sous-entendu : Pas d'annotations framework dans les classes, et je répère framework, on peut s'appuyer sur le langage.
+* Donc, si on veut bénéficier d'injection de dépendances, etc, il faut le faire sur la couche extérieure (.i.e. framework).
+====
+
+== Tordre le framework
+
+[NOTE.speaker]
+====
+[TBL] +
+
+* Avec spring, ça va, même si, avec l'application du pattern presenter, on ressort des trucs couches basses du framework, alors qu'on a pas trop l'habitude et qu'on sort des cas d'usage habituelle.
+====

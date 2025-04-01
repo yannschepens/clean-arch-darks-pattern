@@ -1,0 +1,226 @@
+= Les dogmes
+
+TODO : image de secte
+
+[NOTE.speaker]
+====
+[YSC] +
+
+Transition : alors Thomas, qu'a-tu pensé de cette implémentation ?
+====
+
+[%notitle]
+== Application de la théorie brute
+
+[plantuml]
+....
+@startuml
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+
+    class ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ProductDataCopier .> Product: handle
+    Product<.. ProductRepository: handle
+}
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(SourceProductId, TargetProductId)
+    }
+    interface CopyDataFromProductToAnotherUseCaseInputPort {
+        public CopyData...InputPort(CopyPresenter presenter)
+        public invoke(SourceProductId, SourceProductId)
+    }
+    interface CopyDataPresenter {}
+
+    CopyDataFromProductToAnotherUseCaseInputPort <|.. CopyDataFromProductToAnotherUseCase
+
+
+    class ProductProxy {}
+    interface SourceProduct {}
+    interface TargetProduct {}
+    class SourceProductId {}
+    class TargetProductId {}
+    SourceProduct -u-> SourceProductId
+    TargetProduct -u-> TargetProductId
+    CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
+    CopyDataFromProductToAnotherUseCase --> ProductRepository: use
+    ProductProxy --|> Product
+    SourceProduct <|.. ProductProxy
+    TargetProduct <|.. ProductProxy
+}
+package api {
+    class ProductHTTPController {
+        public void copy(SourceProductId src, TargetProductId tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(SourceProductId src, TargetProductId tgt)
+    }
+    class JSONPresenter {}
+    class CommandLinePresenter {}
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
+    ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
+    JSONPresenter --|> CopyDataPresenter
+    CommandLinePresenter --|> CopyDataPresenter
+}
+
+package spi {
+    class ProductDBRepository {}
+    interface DBInteractor {}
+    ProductRepository <|. ProductDBRepository
+    ProductDBRepository -> DBInteractor: use
+}
+
+
+package infrastructure-spi {
+    class DBClient {}
+    DBInteractor <|. DBClient : implement
+}
+
+package infrastructure-api {
+    class HttpRouter {}
+    class CommandLineClient {}
+    HttpRouter --> ProductHTTPController
+    CommandLineClient --> ProductCommandController
+}
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[TBL] +
+Comme tout pattern, il a des cas d'usages ! +
+Vous avez pu constater la complexité de sa mise en œuvre, imaginez la maintenance avec une équipe réduite ou peu formée.
+
+Pour nos cas d'utilisation c'est souvent : ::
+* Trop complexe
+* Souvent on sous-exploite le framework (et c'est un peu le but)
+
+=> Donc, il y a un équilibre, un compromis à trouver.
+====
+
+== Une architecture par défaut ?
+
+[NOTE.speaker]
+====
+[TBL] +
+Si votre besoin, c'est un CRUD REST pour un micro/macro services, faites du MVC. Aucun interet d'utiliser une archi aussi compliqué.
+
+Vous allez pourrir votre parc applicatif en mettant de la clean arch partout.
+====
+
+== Le pattern presenter et le flow de control
+
+[NOTE.speaker]
+====
+[TBL] +
+Le pattern presenter est hyper intéressant.
+Il est cependant adapté à des cas où avez besoin de faire plusieurs types/format de retours. + Et il peut vous empecher de vous appuyer sur vos frameworks !
+
+=> Challengez le besoin avant de partir sur ces principes !
+
+Transition : Mais si ça s'arrêtait là...
+====
+
+== L'enfer des mappers ?
+
+|===
+a|
+[plantuml]
+....
+package interfaceadapter {
+    class Controller {}
+}
+package application {
+    class UseCase {}
+}
+package business {
+    class Entite
+}
+Controller -> UseCase
+Controller -> Entite #red: interdit
+....
+a|
+[plantuml]
+....
+package interfaceadapter {
+    class Controller {}
+}
+package application {
+    class UseCase {}
+    class EntiteDTO {}
+    class Mapper {}
+}
+package business {
+    class Entite {}
+}
+Controller -> UseCase
+UseCase -> Entite
+Mapper -> Entite
+Mapper -l-> EntiteDTO
+Controller -> EntiteDTO
+....
+|===
+
+
+[NOTE.speaker]
+====
+[NGI] +
+
+* Le BCE implique des règles qui interdisent de faire traverser les objects de couche en couche.
+* Ça implique de ne pas pouvoir faire transiter les objects du cœur vers l'extérieur
+* Ça implique des mappers et des objets de transfert  un peu partout (les fameux DTO).
+* Vous allez rajouter des couches de transformations qui risquent encore ce complexifier votre organisation
+* Utiliser la POO à base d'héritage, d'interface et de générique risquerait de vous simplifier vous la vie, alors utilisez là !
+====
+
+== Quid des entités anémiques ?
+
+TODO : illustration anémique
+
+[NOTE.speaker]
+====
+[NGI] +
+
+Les entités anémiques, c'est très bien quand il y a des DTO ou des transferts inter-couche, mais faite de l'objet en fait ! +
+Vos entités métiers peuvent et doivent porter leur logique et algorithmes métiers.
+====
+
+== Découper (trop) le code
+
+TODO : illustration jackson pollock
+
+[NOTE.speaker]
+====
+[NGI] +
+
+C'est un défi pour toute archi applicatif, mais ici, la clean archi est déjà assez complexe comme ça. +
+Évitez les excès de zèle dans la découpe. Garder YAGNI et KISS en tête.
+
+//TODO Slide Vraiment utile ?
+====
+
+== Attention aux mélanges
+
+TODO : illustration maxiburger avec trop de truc
+
+[NOTE.speaker]
+====
+[NGI] +
+
+Le mélange de pattern d'architecture ou d'implementation c'est une cascade à reproduire en milieu sécurisé ! +
+On peut s'amuser avec les patterns, mais pour des POCs. +
+Dans la réalité mélanger les patterns ça ne marche pas souvent (surtout que clean est déjà un assemblage).
+
+Transition : on a fini avec les dogmes, mais vu la complexité, on peut se tromper assez facilement...
+====

@@ -1,0 +1,1149 @@
+[%notitle]
+= Retour sur la clean archi
+
+image::clean-archi/clean-archi.png[]
+
+[NOTE.speaker]
+====
+[NGI] +
+
+* Avec une compréhension des pattern sous-jacents, normalement le role de chaque couche est beaucoup plus clair du schéma doit être plus clair
+
+Transition : reprenons les couches une par une avec cette nouvelle compréhension
+====
+
+== Revue des couches et de notre compréhension de chacune
+
+[%step]
+* Approche globale : onion/hexagonale
+* Nombre de couche et roles : BCE
+* Approche use case : DCI
+* Nommage et orga : Screaming
+* Découpage du coeur et global : DDD
+
+[NOTE.speaker]
+====
+[NGI] +
+
+* On peut reconstruire le schéma à partir des patterns
+* => On repasse sur chaque couche avec le pattern associé et l'implication
+
+Transition : Comme on va chercher à vraiment concevoir un programme, on va partir sur un besoin fonctionnel unique qu'on va chercher à modéliser.
+
+====
+
+== Exemple sous-jacent pour les explications
+
+[plantuml]
+....
+:User: -> (Copier les données d'un produit dans un autre) : HTTP
+:User: -> (Copier les données d'un produit dans un autre) : Command line
+....
+
+[NOTE.speaker]
+====
+[NGI] +
+
+* Les données d'un produit qu'on peut copier dans un autre et qu'on peut persister
+* On mettra des packages pour la clarté de lecture, mais à aucun moment vous n'avez besoin de ça.
+* Disclaimer, on va faire de la conception, donc ça veut evidemment dire que ce ne sera implémenter tel quel, on va surtout présenter les concepts.
+
+* Transition : aller on plonge
+====
+
+== Entreprises business rules
+
+image::clean-archi/clean-archi-layered-step-1.png[]
+
+[NOTE.speaker]
+====
+[NGI] +
+
+Rappel des concepts :
+
+* Dans le pattern BCE : Role Entity
+* ici, on va retrouver le code metier pur
+* Détaché du framework, language pur
+* On comprend les notions de Business Rules (règles métier)
+
+Transition : niveau modélisation, on obtient ça
+====
+
+[%notitle]
+== Entreprises business rules: exemple
+
+[plantuml]
+....
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+
+    class ProductDataCopier {
+        public void copyProductData(Product sourceProduct, Product targetProduct);
+    }
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ProductDataCopier .> Product: handle
+    Product<.. ProductRepository: handle
+}
+....
+
+[NOTE.speaker]
+====
+[NGI] +
+
+Pour bien aborder cette couche : il faut oublier tout ce qui va être après et se concentrer sur le code metier
+
+
+On va prendre un cas métier simple, un product qui peut être copier et un système qui fait la copie du produit.
+
+Attention : Le copier pourrait tout simplement être une méthode de classe.
+ATTENTION : Ici, on est dans la partie métier, le DataCopier contient les règles métier de copie de l'object, tel que le controle de possibilité de le faire, de la conversion, pas du usecase ni d'orchestration de l'action. C'est de la pure règle métier, on fera un point de détails sur cette partie.
+
+On pourrait d'ailleurs se poser la question d'application des règles DCI (avec le nommage et le contract d'interface, mais on est dans le core. Donc ça se n'applique pas forcement. Rien de vous empèche de le faire, mais vous rajouterez des couches).
+
+On pose un pattern repository, normalement vous le connaissez tous, on va pas passer trois plombes dessus.
+
+Cette couche est relativement simple d'un point de vue modélisation mais attention à ne pas mélanger le code métier et le code de l'application (Data VS Interaction d'un point de vue DCI ou BCE)
+
+Transition : Allons voir niveau code ce que ça donne, et c'est Thomas au clavier. Changement d'écran, etc.
+====
+
+== DEMO TIME !
+
+[NOTE.speaker]
+====
+[NGI] +
+
+* Mise en place de la structure
+* Mise en place du core business
+
+Transition : Passons au code qui défini la raison d'exister de notre application. Avec Nico
+====
+
+== Application business rules
+
+image::clean-archi/clean-archi-layered-step-2.png[]
+
+
+[NOTE.speaker]
+====
+[NGI] +
+
+Role BCE : Control
+
+** Traitement pour l'exécution du cas d'utilisation
+** Coordination des interactions entre les autres objects
+
+Approche pur DCI
+
+Ici, on retrouve l'expression de besoin de l'application, ce qu'elle fait. Orchestrer la copie des données d'un produit dans un autre.
+====
+
+[%notitle]
+== Application business rules : Exemple
+
+[plantuml]
+....
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public copyProductDataToAnother(Product sourceProduct, Product targetProduct)
+    }
+}
+
+....
+
+[NOTE.speaker]
+====
+[NGI] +
+
+On retrouve nos besoins métier, un simple use case.
+
+Transition : Maintenant, on va le brancher avec la partie Business
+====
+
+[%notitle]
+== Application business rules : Exemple
+
+[plantuml]
+....
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+
+    class ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ProductDataCopier .> Product: handle
+    Product<.. ProductRepository: handle
+}
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public copyProductDataToAnother(Product, Product)
+    }
+    CopyDataFromProductToAnotherUseCase --> ProductDataCopier
+}
+....
+
+[NOTE.speaker]
+====
+[NGI] +
+
+On commence à voir les couches se dessiner. On voit bien le use case qui attaque la classe de service métier.
+
+Rappel : les packages sont seulement à destination visuel, ce ne sont pas des "vrai" package, on verra ça après.
+
+Transition : Mais quitte à être dans un deepdive, on va pousser le concept sur l'aspect DCI
+====
+
+[%notitle]
+== Application business rules : Exemple
+
+[plantuml]
+....
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+
+    class ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ProductDataCopier .> Product: handle
+    Product<.. ProductRepository: handle
+}
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(SourceProduct, TargetProduct)
+    }
+    class ProductProxy {}
+    interface SourceProduct {}
+    interface TargetProduct {}
+    CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
+    CopyDataFromProductToAnotherUseCase --> ProductRepository: use
+    ProductProxy --|> Product
+    SourceProduct <|.. ProductProxy
+    TargetProduct <|.. ProductProxy
+}
+....
+
+[NOTE.speaker]
+====
+[NGI] +
+
+Ici : on remet l'abstraction fonctionnel, comme on a pu le voir avec le côté role du paradygm DCI.
+
+Ici, ça marche parce que le ProductProxy implemente Source et Target, donc c'est bon pour passer l'object directement du usecase au service sans mapper ou DTO, mais sinon, une couche en plus.
+
+On voit que ça pique un peu déjà.
+
+Transition : On va prendre quelques minutes pour bien détailler la différence entre application layer et business layer. Principalement sur ce qu'on entend par code métier, c'est Yann qui va détaillé ce point.
+====
+
+== Le code métier : Business Layer ou Application Layer
+
+[%step]
+* Business Layer ou Application layer
+* Code pur business ou code relatif à l'application
+
+[NOTE.speaker]
+====
+[YSC] +
+
+Alors, le principe est simple, le code lié à l'application dans l'application layer et le code lié au métier dans la partie business.
+
+A appliquer, c'est une autre paire de manche. Et on vous en parle car on a passé des heures de débat d'expert à savoir si du code était du business ou de l'application.
+
+Transition : on va reprendre l'exemple puis un autre pour être clair
+====
+
+== Dans l'exemple : pourquoi le ProductDataCopier dans la partie business
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* ProductDataCopier :
+
+** une classe permettant de copier les données d'un produit à un autre en respectant les règles de l'entreprise
+** C'est un algorithme métier critique, immuable, peu importe l'application
+** Si on le faisait sur papier, ce serait la même chose
+
+Transition : Et le use case alors, juste un passe plat ?
+====
+
+== Les pratiques préconisées dans la couche business
+
+* Les entités portent la logique métier
+* B de BCE : Business rules
+
+[plantuml]
+....
+class Product {
+    public Product();
+    public bool canBeCopied();
+    public void copyDataFromAnotherProduct(Product);
+}
+....
+
+[NOTE.speaker]
+====
+[YSC] +
+Généralement, vu qu'on est dans de la programmation pur POO, les entités ne sont pas juste des porteuses d'informations, elles portent aussi la logique métier => comme indiqué dans l'exemple.
+
+Transition : Pourquoi tu cherches à nous perdre alors ?
+====
+
+== La couche business : ça peut être des algorithmes
+
+[NOTE.speaker]
+====
+[YSC] +
+Ce qu'on cherche à faire comprendre ici, c'est que la couche business peut aussi contenir des algorithmes, des process, mais aussi de la gestion de droits, etc.
+
+Mon exemple (Yann) n'est pas ouf, car peu représentatif.
+
+Transition : Et le use case alors, juste un passe plat ?
+====
+
+== Et le use case dans ce cas ?
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* C de BCE :
+** Traitement pour l'exécution du cas d'utilisation
+** Coordination des interactions entre les autres objects
+
+* CopyDataFromProductToAnotherUseCase :
+** Il va orchestrer la copie
+** Il appelle l'algorithme métier puis demande une persistance
+
+Oui, c'est presque un passe plat dans ce cas. Mais en vue de ce qu'on a dit précédemment, ça devrait plus clair.
+Pour rappel, son role est d'orchestrer les différents objects pour résoudre le besoin du use case.
+
+On peut très bien avoir des use cases qui font appel à plusieurs classes métier, envoyer des notifications, etc.
+
+
+Transition : Allons voir niveau code ce que ça donne, de retour avec Thomas
+====
+
+== DEMO TIME !
+
+[NOTE.speaker]
+====
+[TBL] +
+
+
+* Mise en place des Use cases
+
+Transition : Passons à la couche suivante avec Nico
+====
+
+== Interface adapters
+
+image::clean-archi/clean-archi-layered-step-3.png[]
+
+[NOTE.speaker]
+====
+[NGI] +
+
+Role BCE : Boundary
+
+C'est ici qu'on va se brancher avec l'exterieur :
+
+* Accueil des requètes
+* Format d'entrée/sortie
+* Connexion avec les systèmes exterieur
+* Si on parle hexa : API / SPI
+* Connexion avec le reel
+* Usage des frameworks
+
+Transition : Pour être plus explicatifs dans les exemples, on va devoir être un peu plus précis.
+====
+
+== Interface adapters
+
+* Deux façons de copier
+** Via appel HTTP
+** Via ligne de commande
+
+* Une solution de stockage
+** Un ORM
+
+[NOTE.speaker]
+====
+[NGI] +
+
+Lire le slides
+
+Transition : et pour l'exemple, on le concevoir deux façons différentes, en onion et en hexa.
+====
+
+[%notitle]
+== Interface adapters : Exemple Onion
+
+[plantuml]
+....
+@startuml
+
+package interfaceadapters {
+    class ProductHTTPController {
+        public void copy(String src, String tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(String src, String tgt)
+    }
+
+    class ProductDBRepository {}
+}
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[NGI] +
+Un controller pour accueillir les requètes. +
+Une commande pour les lignes de commandes. +
+Un repo pour le stockage. +
+Tout dans la même couche.
+
+Le nommage des paramètres est naze mais sinon le schéma est illisible.
+
+Transition : Et regardons côté Hexa
+====
+
+[%notitle]
+== Interface adapters : Exemple Hexa
+
+[plantuml]
+....
+@startuml
+
+package api {
+    class ProductHTTPController {
+        public void copy(String src, String tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(String src, String tgt)
+    }
+}
+
+package spi {
+
+    class ProductDBRepository {
+
+    }
+}
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[NGI] +
+
+On sépare la partie input et output.
+
+Et on rajoute un product Identifier comme valueobject. Ca nous évitera de manipuler des types primaires pour assurer l'openclosed principle.
+
+Pour la suite, on va garder l'approche hexa pour faire plaisir à Nicolas Giraud et on va utiliser des strings comme identifier de produit.
+
+Transition : Voyons ce que ça donne
+====
+
+[%notitle]
+== Interface adapters : Exemple pour la suite
+
+[plantuml]
+....
+@startuml
+
+package api {
+    class ProductHTTPController {
+        public void copy(ProductIdentifier src, ProductIdentifier tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(ProductIdentifier src, ProductIdentifier tgt)
+    }
+
+
+    class ProductIdentifier {}
+    ProductHTTPController .> ProductIdentifier: use
+    ProductCommandController .> ProductIdentifier: use
+}
+
+package spi {
+    class ProductDBRepository {
+
+    }
+}
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[NGI] +
+
+Voila, c'est mieux
+
+Transition : branchons ça avec le reste.
+====
+
+[%notitle]
+== Interface adapters : Branchement avec la couche adapters
+
+[plantuml]
+....
+@startuml
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+
+    class ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ProductDataCopier .> Product: handle
+    Product<.. ProductRepository: handle
+}
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(SourceProduct, TargetProduct)
+    }
+    class ProductProxy {}
+    interface SourceProduct {}
+    interface TargetProduct {}
+    CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
+    CopyDataFromProductToAnotherUseCase --> ProductRepository: use
+    ProductProxy --|> Product
+    SourceProduct <|.. ProductProxy
+    TargetProduct <|.. ProductProxy
+}
+package api {
+    class ProductHTTPController {
+        public void copy(ProductIdentifier src, ProductIdentifier tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(ProductIdentifier src, ProductIdentifier tgt)
+    }
+
+
+    class ProductIdentifier {}
+    ProductHTTPController .> ProductIdentifier: use
+    ProductCommandController .> ProductIdentifier: use
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCase
+    ProductCommandController --> CopyDataFromProductToAnotherUseCase
+}
+
+package spi {
+    class ProductDBRepository {
+
+    }
+    ProductRepository <|- ProductDBRepository
+}
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[NGI] +
+
+Voila voila.
+
+Les controllers attaquent les use cases, et on a bien une dependences vers le centre.
+
+Transition ; Par contre, on voit un truc bizarre ici.
+====
+
+[%notitle]
+== Interface adapters : Le point de blocage/discorde/questionnement
+
+[plantuml]
+....
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(SourceProduct, TargetProduct)
+    }
+    interface SourceProduct {}
+    interface TargetProduct {}
+}
+package api {
+    class ProductHTTPController {
+        public void copy(ProductIdentifier src, ProductIdentifier tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(ProductIdentifier src, ProductIdentifier tgt)
+    }
+
+
+    class ProductIdentifier {}
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCase
+    ProductCommandController --> CopyDataFromProductToAnotherUseCase
+    ProductHTTPController .> ProductIdentifier: use
+    ProductCommandController .> ProductIdentifier: use
+
+}
+package business {
+    interface ProductRepository {
+        public persist(Product)
+    }
+}
+CopyDataFromProductToAnotherUseCase --> ProductRepository: use
+....
+
+[NOTE.speaker]
+====
+[NGI] +
+
+* Une question reste ouverte ici
+** On a une incompabitilité de signature et de logique.
+** Le controller a des value objects et le use case attend des objects
+
+Transition : On fait quoi ?
+====
+
+[%notitle]
+== Interface adapters : Repo use by api
+
+[plantuml]
+....
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(SourceProduct, TargetProduct)
+    }
+    interface SourceProduct {}
+    interface TargetProduct {}
+}
+package api {
+    class ProductHTTPController {
+        public void copy(ProductIdentifier src, ProductIdentifier tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(ProductIdentifier src, ProductIdentifier tgt)
+    }
+
+
+    class ProductIdentifier {}
+    ProductHTTPController .> ProductIdentifier: use
+    ProductCommandController .> ProductIdentifier: use
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCase
+    ProductCommandController --> CopyDataFromProductToAnotherUseCase
+
+}
+package business {
+    interface ProductRepository {
+        public fetchByIdentifier(String)
+        public persist(Product)
+    }
+}
+CopyDataFromProductToAnotherUseCase --> ProductRepository: use to persist
+ProductHTTPController --> ProductRepository: use to fetch by String
+ProductCommandController --> ProductRepository: use to fetch by String
+....
+
+[NOTE.speaker]
+====
+[NGI] +
+
+On pourrait laisser les controllers attaquer les repos pour récuperer des objects. Mais les règles de robustesse BCE nous interdit de traverser des couches, donc non.
+
+Transition : Mais on peut avoir une approche en modifiant le use case
+====
+
+[%notitle]
+== Interface adapters : Modification du use case
+
+[plantuml]
+....
+package application {
+
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(SourceProductId, TargetProductId)
+    }
+    interface SourceProduct {}
+    interface TargetProduct {}
+    class SourceProductId {}
+    class TargetProductId {}
+    SourceProduct -u-> SourceProductId
+    TargetProduct -u-> TargetProductId
+}
+package api {
+    class ProductHTTPController {
+        public void copy(SourceProductId src, TargetProductId tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(SourceProductId src, TargetProductId tgt)
+    }
+
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCase
+    ProductCommandController --> CopyDataFromProductToAnotherUseCase
+    ProductHTTPController .> TargetProductId: use
+    ProductCommandController .> TargetProductId: use
+    ProductHTTPController .> SourceProductId: use
+    ProductCommandController .> SourceProductId: use
+
+}
+package business {
+    interface ProductRepository {
+        public fetchByIdentifier(String)
+        public persist(Product)
+    }
+}
+CopyDataFromProductToAnotherUseCase --> ProductRepository: use to persist
+CopyDataFromProductToAnotherUseCase --> ProductRepository: use to fetch by String
+....
+
+[NOTE.speaker]
+====
+[NGI] +
+
+* On modifie le use case pour qu'il accepte des identifiants.
+* Ca nous fait déplacer la notion d'identifiant produit dans la partie application, mais d'un point de vue couche d'abstraction, c'est pas déconnant.
+* Par contre, on doit conserver l'aspect role, donc deux nouveaux value object.
+* C'est très tiré par les cheveux je vous l'accorde
+
+Transition : et donc, ça donne quoi tout ça ?
+====
+
+[%notitle]
+== Interface adapters : Final approach
+
+[plantuml]
+....
+@startuml
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+
+    class ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ProductDataCopier .> Product: handle
+    Product<.. ProductRepository: handle
+}
+package application {
+   class CopyDataFromProductToAnotherUseCase {
+        public invoke(SourceProductId, TargetProductId)
+    }
+    interface SourceProduct {}
+    interface TargetProduct {}
+    class SourceProductId {}
+    class TargetProductId {}
+    SourceProduct -u-> SourceProductId
+    TargetProduct -u-> TargetProductId
+    CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
+    CopyDataFromProductToAnotherUseCase --> ProductRepository: use
+    ProductProxy --|> Product
+    SourceProduct <|.. ProductProxy
+    TargetProduct <|.. ProductProxy
+}
+package api {
+    class ProductHTTPController {
+        public void copy(SourceProductId src, TargetProductId tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(SourceProductId src, TargetProductId tgt)
+    }
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCase
+    ProductCommandController --> CopyDataFromProductToAnotherUseCase
+
+}
+
+package spi {
+    class ProductDBRepository {
+
+    }
+    ProductRepository <|-- ProductDBRepository
+}
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[NGI] +
+
+Même si chaque couche est plutôt propre et clair, on voit que la structure se complexifie.
+Mais on regarde attentivement, les flèches vont bien dans le bon sens, on respecte le principe de role et on a des inversion de dépendances aux bons endroits.
+
+Transition : Voyons notre implementation de tout ça, Thomas ?
+====
+
+== DEMO TIME !
+
+[NOTE.speaker]
+====
+[TBL] +
+
+* Mise en place des Controllers et repository concrete
+
+Transition : Ok, l'application, au sens Clean Archi, est prête, maintenant branchons ça avec le framework. Vas-y Nico
+====
+
+== Frameworks & Drivers
+
+image::clean-archi/clean-archi-layered-step-4.png[]
+
+[NOTE.speaker]
+====
+[NGI] +
+
+Sur cette dernière couche, on va trouver l'ensemble des usages des frameworks et des lib externes.
+
+Par exemple :
+
+* Les injecteurs de dépendances
+* les connecteurs au DB
+* les routeurs du framework
+* les gestions des logs et technique des erreurs
+* Tout ce qui attrait au framework
+
+Transition : un petit disclaimer sur la partie framework et drivers
+====
+
+== Framework & Drivers : interpretation
+
+[NOTE.speaker]
+====
+[NGI] +
+
+Sur cet aspect, quelques doutes subsistent sur l'interpretation et la frontière entre la couche précedente.
+
+
+Typiquement, sur la partie repository et son positionnement dans les couches, soit interface adapters soit framework et driver.
+
+Cependant, un moyen de choisir où va notre code. C'est que globalement, le code de la couche framework/drivers, ce n'est pas le notre. Nous n'avons pas à y toucher. Donc, en réalité, on ne touche jamais au code de la partie framework/drivers.
+
+On peut la configurer, as code ou as conf. Mais on ne touche pas au code.
+
+Classiquement, avec la plupart des framework récents, on va aller mettre dans annotations dans la couche Interface adapter pour faire le lien avec la partie framework.
+
+Mais généralement, on a le choix entre les trois solutions : annotation, fichier de conf, code.
+
+Transition : Allons voir les exemples.
+====
+
+[%notitle]
+== Framework & Drivers : quelques exemples
+
+[plantuml]
+....
+@startuml
+
+package infrastructure {
+    class ConfigurationManager {}
+    class FrameworkKernel {}
+    class DependencyInjector {}
+    class HttpRouter {}
+    class DBClient {}
+    class CommandLineClient {}
+
+    FrameworkKernel -> ConfigurationManager: use
+    FrameworkKernel --> DependencyInjector: configure
+    FrameworkKernel --> HttpRouter: configure
+    FrameworkKernel --> DBClient: configure
+    FrameworkKernel --> CommandLineClient: configure
+}
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[NGI] +
+
+Quelques exemples, dont le kernel qui va utiliser le configuration manager pour instancier et configurer les différents éléments.
+
+On voit les élements assez classique d'un framework web moderne ici. On va pas s'étendre sur ces points.
+
+Transition : Vu qu'on a une approche hexa, on va le brancher en deux fois côté api puis côté spi. Commençons par l'API.
+====
+
+[%notitle]
+== Framework & Drivers : branchement api
+
+[plantuml]
+....
+@startuml
+
+package api {
+    class ProductHTTPController {
+        public void copy(SourceProductId src, TargetProductId tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(SourceProductId src, TargetProductId tgt)
+    }
+}
+
+package infrastructure {
+    class HttpRouter {}
+    class CommandLineClient {}
+
+    HttpRouter --> ProductHTTPController
+    CommandLineClient --> ProductCommandController
+}
+
+class User
+
+User --> HttpRouter
+User --> CommandLineClient
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[NGI] +
+
+On commence par brancher l'infra sur la partie front, c'est le framework qui assure que les requètes arrivent sur le bon controller. Idem pour la ligne de commande.
+
+On peut enfin vers apparaitre l'utilisateur. (qui est une classe ici, mais je ne peux pas mettre d'acteur en plantuml sur diag de classe)
+
+Transition : Et maintenant la partie spi
+====
+
+[%notitle]
+== Framework & Drivers : branchement spi
+
+[plantuml]
+....
+@startuml
+
+package spi {
+    class ProductDBRepository {}
+}
+
+package infrastructure {
+    class DBClient {}
+    DBClient -> ProductDBRepository : use
+}
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[NGI] +
+
+Ici, c'est un peu plus étrange : le DB Client qui utilise le repo. D'où le questionnement sur le positionnement du Repo,
+
+Transition : Mais ça peut se résoudre avec une interface.
+====
+
+[%notitle]
+== Framework & Drivers : branchement spi step 2
+
+[plantuml]
+....
+@startuml
+
+package spi {
+    class ProductDBRepository {}
+    interface DBInteractor {}
+
+    ProductDBRepository -> DBInteractor: use
+}
+
+package infrastructure {
+    class DBClient {}
+
+    DBInteractor <|.. DBClient : implement
+}
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[NGI] +
+
+En posant un interface utilisable par le repository et implémenter par la couche infrastructure.
+
+Cette inversion de dépendance qui rend l'approche plus logique et conserve le bon sens des dépendances intercouche.
+
+Transition : et maintenant le schéma qui fait saigner les yeux. Le tout ensemble
+====
+
+[%notitle]
+== Framework & Drivers : le tout ensemble
+
+[plantuml]
+....
+@startuml
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+
+    class ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ProductDataCopier .> Product: handle
+    Product<.. ProductRepository: handle
+}
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(SourceProductId, TargetProductId)
+    }
+    class ProductProxy {}
+    interface SourceProduct {}
+    interface TargetProduct {}
+    class SourceProductId {}
+    class TargetProductId {}
+    SourceProduct -u-> SourceProductId
+    TargetProduct -u-> TargetProductId
+    CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
+    CopyDataFromProductToAnotherUseCase --> ProductRepository: use
+    ProductProxy --|> Product
+    SourceProduct <|.. ProductProxy
+    TargetProduct <|.. ProductProxy
+}
+package api {
+    class ProductHTTPController {
+        public void copy(SourceProductId src, TargetProductId tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(SourceProductId src, TargetProductId tgt)
+    }
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCase
+    ProductCommandController --> CopyDataFromProductToAnotherUseCase
+
+}
+
+package spi {
+    class ProductDBRepository {}
+    interface DBInteractor {}
+    ProductRepository <|.. ProductDBRepository
+    ProductDBRepository -> DBInteractor: use
+}
+
+
+package infrastructure-spi {
+    class DBClient {}
+    DBInteractor <|. DBClient : implement
+}
+
+package infrastructure-api {
+    class HttpRouter {}
+    class CommandLineClient {}
+    HttpRouter -> ProductHTTPController
+    CommandLineClient -> ProductCommandController
+}
+
+@enduml
+....
+
+[NOTE.speaker]
+====
+[NGI] +
+
+Pour ce soit "lisible", on a enlevé la partie kernel du framework et coupé en deux la partie api et spi.
+
+Sinon, on ne va pas s'en sortir.
+
+On va pas s'étendre sur ce schéma, c'est juste pour avoir un aperçu. Et promis, on a juste rajouter cette couche.
+
+Transition : Un dernier point sur la couche framework & drivers
+====
+
+== Framework & Drivers : le problème des annotations
+
+[plantuml]
+....
+package interfaceadapter {
+    class Controller {}
+}
+
+package framework {
+    class Annotation {}
+}
+Controller -> Annotation
+....
+
+[NOTE.speaker]
+====
+[NGI] +
+
+
+Les annotations sont gérés par le framework, donc la couche interface adapters utilisent des éléments du framework .... S'pa bon.
+
+Donc en théorie, il faut utiliser les fichiers de configuration ou de la configuration de l'exterieur.
+
+Ou utiliser les annotations du langage.
+
+Transition : maintenant on a fini avec la couche framework, Voyons notre implementation de tout ça : Thomas go
+====
+
+== DEMO TIME !
+
+[NOTE.speaker]
+====
+[TBL] +
+
+* Mise en place du branchement avec les controllers et le framework
+
+Transition : Ok, l'application, au sens Clean Archi, est prête, maintenant branchons ça avec le framework. Yann tu prend la suite ?
+====
+
+== C'est fini ?
+
+[%step]
+* On a fait les quatres couches
+* C'est souvent l'approche employée
+* Mais il manque la gestion du flow de control
+* Qui va encore apporter des modifs (et des nouvelles classes)
+
+[NOTE.speaker]
+====
+[YSC] +
+
+Steps à dérouler
+
+Transition : dans les steps
+====
