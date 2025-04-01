@@ -13,7 +13,7 @@ const options = {safe: 'safe', backend: 'revealjs', to_dir: distDirPath, mkdirs:
         'plantuml-server-url': 'http://plantuml:8080',
         'plantuml-fetch-diagram': true,
         'imagesoutdir': distDirPath,
-        'imagesbasepath': './'
+        'imagesbasepath': '.'
     }
 };
 asciidoctor.convertFile('index.adoc', options);

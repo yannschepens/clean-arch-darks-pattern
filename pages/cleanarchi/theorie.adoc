@@ -974,7 +974,7 @@ Transition : il est grand Temps de parler de clean archi avec Nico.
 
 == Retour sur la clean archi
 
-image::clean-archi.png[]
+image::clean-archi/clean-archi.png[]
 
 [NOTE.speaker]
 ====
@@ -1026,7 +1026,7 @@ Transition : Comme on va chercher à vraiment concevoir un programme, on va part
 
 == Entreprises business rules
 
-image::clean-archi-layered-step-1.png[]
+image::clean-archi/clean-archi-layered-step-1.png[]
 
 [NOTE.speaker]
 ====
@@ -1100,7 +1100,7 @@ Transition : Passons au code qui défini la raison d'exister de notre applicatio
 
 == Application business rules
 
-image::clean-archi-layered-step-2.png[]
+image::clean-archi/clean-archi-layered-step-2.png[]
 
 
 [NOTE.speaker]
@@ -1333,7 +1333,7 @@ Transition : Passons à la couche suivante avec Nico
 
 == Interface adapters
 
-image::clean-archi-layered-step-3.png[]
+image::clean-archi/clean-archi-layered-step-3.png[]
 
 [NOTE.speaker]
 ====
@@ -1801,7 +1801,7 @@ Transition : Ok, l'application, au sens Clean Archi, est prête, maintenant bran
 
 == Frameworks & Drivers
 
-image::clean-archi-layered-step-4.png[]
+image::clean-archi/clean-archi-layered-step-4.png[]
 
 [NOTE.speaker]
 ====
@@ -2135,7 +2135,7 @@ Transition : dans les steps
 
 == Revue du Flow de control
 
-image::clean-archi-layered-step-5.png[]
+image::clean-archi/clean-archi-layered-step-5.png[]
 
 [NOTE.speaker]
 ====

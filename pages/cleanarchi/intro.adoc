@@ -1,7 +1,9 @@
 = Clean architecture
+:imagesbasepath: ../..
+:imagesdir: {imagesbasepath}/assets/default/images/
 
 [.image--cover]
-image::../../assets/default/images/clean-archi/clean-archi-book.jpg[]
+image::clean-archi/clean-archi-book.jpg[]
 
 [NOTE.speaker]
 ====

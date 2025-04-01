@@ -1,5 +1,7 @@
 = Start
+:imagesbasepath: ..
+:imagesdir: {imagesbasepath}/assets/default/images/
 
 == !
 
-image::yann.png[]
+image::intro/yann.png[]

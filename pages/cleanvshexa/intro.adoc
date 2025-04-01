@@ -1,10 +1,10 @@
 = Clean archi VS Hexa
 :imagesbasepath: ../..
-:imagesdir: {imagesbasepath}/assets/default/images/cleanvshexa/
+:imagesdir: {imagesbasepath}/assets/default/images/
 
 == Une autre archi très utilisé
 
-image:hexa.png[]
+image:cleanvshexa/hexa.png[]
 
 [NOTE.speaker]
 ====
