@@ -10,22 +10,22 @@ Transition : Parlons d'une autre architecture,
 
 ====
 
-== Une autre archi très utilisé
+== Une autre archi très utilisée
 
-image:cleanvshexa/hexa.png[]
+[%step]
+Architecture hexagonale
 
 [NOTE.speaker]
 ====
 [YSC] +
 
 * Archi hexa
-* L'image très connu en provenance de chez Octo
 * On la détaillera dans la suite
 
-Transition : mais, on a quelques fois entendu des choses fausse
+Transition : mais, juste avant quelques précisions sur des choses que vous avez peut-être entendues.
 ====
 
-== Les mettre théoriquement en opposition
+== En opposition à la Clean Architecture ?
 
 [%step]
 * C'est faux
@@ -42,11 +42,36 @@ Transition : Par contre, dans le fait de choisir entre l'une ou l'autre des arch
 
 ====
 
-== Mais : Dans l'usage et le choix oui
+== Deux choix pourtant différents
 
-* Approche technique VS approche fonctionnel
-* Moins complexe
-* Adapté à du mono context (au sens DDD)
+
+[cols="4,1,4",frame=none,grid=none]
+|===
+<h| Clean
+^h| VS
+>h| Hexagonale
+|===
+
+[%step]
+[cols="4,4",frame=none,grid=none]
+|===
+<a| Approche fonctionnelle
+>a| Approche technique
+|===
+
+[%step]
+[cols="4,4",frame=none,grid=none]
+|===
+<a| Très complexe
+>a| Complexe
+|===
+
+[%step]
+[cols="4,4",frame=none,grid=none]
+|===
+<a| Multi-contexte
+>a| Mono-contexte
+|===
 
 [NOTE.speaker]
 ====
@@ -58,18 +83,6 @@ Transition : Par contre, dans le fait de choisir entre l'une ou l'autre des arch
 * Elle est moins complexe et surtout adapté adapté à du mono contexte au sens DDD.
 
 
-Transition : Pas de transition
-====
-
-== Jetons un coup d'oeil aux principes de base
-
-[NOTE.speaker]
-====
-[YSC] +
-
-Allons voir tout ça, promis ce sera moins hard core que la clean arch.
-
-Transition : Nico, tu prend le relai ?
-
+Transition : Jetons un coup d'oeil aux principes de base, promis ce sera moins hard core que la clean arch.
 
 ====

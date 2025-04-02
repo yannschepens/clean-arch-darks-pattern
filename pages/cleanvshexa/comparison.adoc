@@ -42,13 +42,12 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 [TBL] +
 
 * On va pouvoir réutiliser notre framework : WOUHOU
-* Plus précisement, on va pouvoir l'utiliser dans les couches API/SPI, qui portent les controllers.
-* Dans la cleanarchi, on n'avait pas le droit d'utiliser les annotations des frameworks dans les controllers et les implémentations des repos.
-* Maintenant, on repeut !
-* Attention, on ne fait pas n'importe quoi non plus, on évite le framework dans l'hexagone.
+* Plus précisément, on va pouvoir l'utiliser dans les couches adapters, qui portent entre autre les controllers.
+* Dans la clean archi, la théorie nous contraignait à ne pas utiliser les annotations des frameworks dans les controllers et les implémentations des repos.
+* Attention, on ne fait pas n'importe quoi non plus ! Idéalement, pas de framework dans l'hexagone.
 ====
 
-== 4. Globalement, réduction du nombre de couches
+== 4. Réduction du nombre de couches
 
 [NOTE.speaker]
 ====
@@ -65,9 +64,9 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 [TBL] +
 
 * Au revoir Screaming by the book !
-* L'approche hexagonale est plutôt orienté technique donc, on peut donc poser des bases réutilisables
+* L'approche hexagonale est plutôt orienté technique donc, on peut poser des bases réutilisables
 
-Transition : Voyons les inconvenients ou pertes par rapport à la clean. Avec Yann
+Transition : Voyons les inconvénients ou pertes par rapport à la clean.
 ====
 
 == Inconvenient
@@ -79,11 +78,13 @@ Transition : Voyons les inconvenients ou pertes par rapport à la clean. Avec Ya
 [YSC] +
 
 * Et oui, inconvénient aussi.
-* Autant en cleanarchi, on avait une dépendance entre deux couches maximum.
-* Mais là, on les couches externes peuvent être dépendantes de plusieurs niveaux de couche en dessous.
+* Autant en clean archi, on avait une dépendance entre deux couches maximum.
+* Mais là, les couches externes peuvent être dépendantes de plusieurs niveaux de couche en dessous.
 * Donc, il faut garder en tête que le côté "intergeangable" du core est perdu
 * => Une modification du code métier aura un impact sur le reste de l'application.
 * Si c'est grave ou pas, à vous de voir.
+
+TODO: Je (NGI) suis pas du tout d'accord avec ça !
 ====
 
 == 2. Pertes de la notion fonctionnelle
@@ -94,7 +95,7 @@ Transition : Voyons les inconvenients ou pertes par rapport à la clean. Avec Ya
 
 * La disparation des use case est, à mon sens, une perte assez importante.
 * Malgré tout, cette couche donnait du sens et surtout du lien entre le metier et le code.
-* Pour du CRUD, c'est vrai que c'est compliqué et qu'on se retrouve avec des use cases très bateau mais c'est dommage.
+* Pour du CRUD, c'est vrai que c'est compliqué et qu'on se retrouve avec des usecases très bateau mais c'est dommage.
 ====
 
 == 3. Pertes de la distinction metier/application
@@ -114,10 +115,9 @@ Transition : Voyons les inconvenients ou pertes par rapport à la clean. Avec Ya
 ====
 [YSC] +
 
-
 * On remet des liaisons fortes avec le framework sur la partie stockage et la partie point d'entrée (au sens controller).
-* Donc, on doit se caler sur les pratiques du framework pour organiser et concevoir son code sur les couches API et SPI.
-* Sinon, il faut remettre une couche interface adapter.
+* Donc, on doit se caler sur les pratiques du framework pour organiser et concevoir son code sur les couches userside serverside.
+* Sinon, il faut remettre une couche interface adaptée.
 ====
 
 == Conclusion

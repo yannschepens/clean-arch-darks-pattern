@@ -8,6 +8,8 @@
 ** http://www.plainionist.net/Implementing-Clean-Architecture/[Plainionist - How to implement the Clean Architecture?]
 ** https://marabesi.com/software-engineering/clean-architecture.html[Clean architecture - Hexagonal architecture, Screaming architecture, DCI, BCE]
 ** https://kahere.academy/tutorial/comprendre-la-clean-architecture[Comprendre la clean architecture]
+** https://blog.octo.com/architecture-hexagonale-trois-principes-et-un-exemple-dimplementation[Architecture Hexagonale : trois principes et un exemple d'implémentation - Sébastien Roccaserra]
+** https://medium.com/wearewaes/ports-and-adapters-as-they-should-be-6aa5da8893b[Ports and Adapters as they should be! - Felipe Flores]
 * Ressources :
 ** https://en.wikipedia.org/wiki/Data,_context_and_interaction[Data, context and interaction - Wikpaedia]
 ** https://en.wikipedia.org/wiki/Role-oriented_programming[Role-oriented programming - Wikipedia]
