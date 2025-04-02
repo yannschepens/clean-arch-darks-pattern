@@ -2,6 +2,8 @@
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 * On va reprendre notre exemple qui nous suit depuis le début
 ====
 
@@ -12,6 +14,8 @@
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 * Allez go
 * Transition : on commence par prendre une base
 ====
@@ -58,6 +62,8 @@ package commandlineapi {
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 * On part de l'hexa car l'architecture est plus flexible et il sera plus simple d'ajouter des couches que d'en virer.
 
 * Transition : on va rajouter un découpage au core
@@ -71,6 +77,8 @@ package commandlineapi {
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 
 * Ici, le but de nous permettre de garder le business en pur langage sans framework.
 * Business en pure code
@@ -120,6 +128,8 @@ package application {
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 * Ca reste très complexe, mais on va pouvoir virer des trucs :
 ** L'interface sur le business, inutile
 ** L'approche Role based, clairement overkill, donc on, va virer le proxy
@@ -164,6 +174,8 @@ package application {
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 * On allège le pattern, mais on garde la séparation entre les deux.
 * Si on enlève ça, on se retrouve
 ** Soit à faire le lien dans les controller, mauvaise pratique et mauvaise idée
@@ -171,7 +183,7 @@ package application {
 
 * L'autre point interessant, c'est qu'on va pouvoir utiliser des notions/outils du framework dans une couche "applicative" sans toucher au métier, mais sans le laisser dans la partie API ou SPI.
 
-* Transition : Et le fait de reprendre cette découpe amène un second point plutôt interessant.
+* Transition : Et le fait de reprendre cette découpe amène un second point plutôt interessant., je laisse Nico prendre le relai
 ====
 
 == Notion de use case
@@ -187,6 +199,8 @@ package application {
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 * La notion de use case réapparait
 * Ok, on a dit que pour du CRUD c'était pas ouf
 * Mais on remet le logiciel et le besoin utilisateur au centre du développement
@@ -204,6 +218,8 @@ Transition : et ça a un autre avantage, interessant d'un point de vue technique
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 * On peut se permettre d'avoir une découpe avec une approche domain dans la partie business sans impacter l'application.
 * Garder l'approche "l'application a un but" et elles peut s'appuyer sur plusieurs domaines métier
 * L'autre avantage qu'on voit avec le schéma, c'est qu'on peut avoir une découpe par domaine (ou une simple isolation) du code metier et utiliser cette couche d'application pour faire la liaison entre les deux.
@@ -253,6 +269,8 @@ package commandlineapi {
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 * Si on reprend notre archi hexagonale standard
 * Et si on veut ajouter une nouvelle notion
 ** Une notion de catalog qui doit être mise à jour après une copie
@@ -310,12 +328,14 @@ package commandlineapi {
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 * On rajoute un objet Catalog et son item
 ** Oui, je ne vais pas expliquer pourquoi on utilise pas l'object product directement, sinon on va rentrer dans une conf sur le DDD ou le S de SOLID
 * Du coup, soit, c'est le copier qui lance l'appel, soit ce sont les controllers
 * On mélange deux notions différentes et on ne sait pas trop qui doit faire quoi
 
-Transition : L'autre solution
+Transition : L'autre solution par Yann
 ====
 
 [%notitle]
@@ -371,6 +391,8 @@ package commandlineapi {
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 * On peut le sortir dans un autre package business
 * Mais dans ce cas :
 ** Soit, on met liaison forte entre le business product. Qui s'en fout franchement du catalog
@@ -424,6 +446,8 @@ package application {
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 * C'est le use case qui orchestre les appels, sans polluer les controllers ni les business
 * On peut même lui faire porter l'intention d'une ACL avec la conversion du product vers le catalog item.
 * Les domains métiers sont conservés et independant
@@ -492,11 +516,13 @@ package commandlineapi {
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 * On a pu rebrancher les controllers sans aucun souci au use case
 * On voit bien, ici la position centrale de cette couche qui represente vraiment côté orchestration des couches métiers au service de l'application et donc des utilisateurs <= C'est trop beau comme phrase
 * Donc, oui, on rajoute une couche, mais le rapport benefice/effort est vraiment interessant ici.
 
-Transition : Pour le reste, on ne va pas rajouter de couche mais quand même quelques considérations liés aux couches interfaceadapter et framework/infra.
+Transition : Pour le reste, on ne va pas rajouter de couche mais quand même quelques considérations liés aux couches interfaceadapter et framework/infra, Nico ?
 ====
 
 == Partie infra
@@ -506,6 +532,8 @@ Transition : Pour le reste, on ne va pas rajouter de couche mais quand même que
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 * On va permettre l'usage des annotations dans la couche API et SPI
 * MAIS
 * On va quand même favoriser la configuration par l'exterieur
@@ -517,6 +545,8 @@ Transition : Pour le reste, on ne va pas rajouter de couche mais quand même que
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 * Si on peut éviter de mettre du code du framework dans le code, ça reste mieux, même si on ne se l'interdit pas.
 * A votre experience de juger
 ====
@@ -527,6 +557,8 @@ TODO : exemple
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 * Serieusement, vous trouvez ça serieux et clair ?
 * Moi, non
 
@@ -537,6 +569,8 @@ Transition : mais surtout
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 * Les 12 factors app demandent à ce que l'application puisse être configuré de l'exterieur
 * Donc moins votre conf sera profonde dans les couches, plus facile elle sera identifiable et surchargeable
 
@@ -549,24 +583,36 @@ TODO : exemple d'un fichier de conf avec les routes
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 * Il sera plus facile de la centraliser à un endroit spécifique et hors code
 * Exemple typique :
 ** les routes vers les controllers
 ** Les stratégie de stockage des object en DB
 
-Transition : Bref, ça a pas mal d'avantages
+Transition : Bref, ça a pas mal d'avantages, et Yann a un dernier point à aborder
 ====
 
 == Passage des object core vers API et SPI
 
 [NOTE.speaker]
 ====
+[YSC] +
+
 * Utiliser vos object du core, quand vous le pouvez
 * Rester intelligent quand même.
 * Mais clairement, sur un crud pur, aucun interet de mapper des trucs
 * A la limite faites des DTOs mais vraiment si nécessaire ou pour formater en sortie.
 
-Transition :
+Transition : D'un point de vue code défensif, ça donne quoi Nico
 ====
 
 == Découpe modulaire => Nico avec challenge Yann
+
+[NOTE.speaker]
+====
+[NGI] +
+
+Transition : Bon, on pourrait débattre des heures autour de comment faire tout ça correctement, mais il est l'heure de conclure. Thomas
+
+====

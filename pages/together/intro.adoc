@@ -2,6 +2,8 @@
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 * OK, donc on a deux pattern cool, avec des avantages/inconvénients.
 * On ne va pas revenir dessus
 * Transition : et si on prenait le meilleur des deux mondes.
@@ -11,6 +13,8 @@
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 * Comme on l'a répété à plusieurs reprises, une architecture doit répondre à un besoin
 * Donc notre approche est plutôt conceptuelle avec une selection des pattern qui nous semblent intéressants dans nos cas d'usage généraux.
 * Attention : Ce n'est pas à prendre tel quel, il faut l'adapter, et globalement faire notre boulot d'architecte.
@@ -26,6 +30,8 @@
 
 [NOTE.speaker]
 ====
+[NGI] +
+
 * On va donc vous proposer une archi pour une application :
 * Step 1 : Dans un context client-serveur web, donc synchrone
 * Step 2 : Utilisant donc le protocole HTTP, honnetement que ce soit du HTML, du JSON, ou autre peu importe
@@ -33,5 +39,5 @@
 
 * Le dernier point est important car en fonction des framework, on peut choisir d'être plus ou moins lié en fonction de ce que propose le framework et surtout du lien qu'on veut garder avec.
 
-Transition : C'est parti.
+Transition : C'est parti avec Yann
 ====

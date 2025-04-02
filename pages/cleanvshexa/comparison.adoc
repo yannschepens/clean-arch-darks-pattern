@@ -131,5 +131,5 @@ Transition : Voyons les inconvenients ou pertes par rapport à la clean. Avec Ya
 * Par contre, le point le plus important, c'est qu'on peut s'appuyer beaucoup plus sur notre framework.
 * C'est un compromis pour chaque élément, calculer l'impact, le bénéfice risque, d'une relation forte entre les couches et le framework.
 
-* Transition : Mais pour ça, on a des propositions à vous faire.
+* Transition : Mais pour ça, on a des propositions à vous faire. Nico ?
 ====

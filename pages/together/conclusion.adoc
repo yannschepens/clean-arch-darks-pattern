@@ -1,5 +1,12 @@
 = Conclusion
 
+[NOTE.speaker]
+====
+[TBL] +
+
+On arrive enfin à la fin de tout ça, commençons par refaire un point sur cette dernière approchje.
+====
+
 == Qu'est ce qui a disparu du coup ?
 
 [%step]
@@ -9,6 +16,8 @@
 
 [NOTE.speaker]
 ====
+[TBL] +
+
 * On a perdu des bouts en chemin, mais lesquels en fait
 * Step 1: Pattern presenter : faites des records et faites des returns dans vos controllers
 * Step 2 : Contrainte de robustesse du BCE
@@ -29,11 +38,40 @@ Transition : Mais du coup, on a fait quoi ?
 
 * Pas vraiment
 
+[NOTE.speaker]
+====
+[TBL] +
+
+* On va plutôt piocher dans les pattern qui nous paraissent pertinent.
+* Plus globalement, on part d'une hexa pour les avantages techniques, mais on va quand même reprendre certains des 5 paradgym de base de la clean arch car dans nos cas d'usage, ils ont du sens.
+* On évite les dogmes, mais on propose quand une architecture adapté et évolutive.
+
+Transition : On pourrait avoir envie de nous traiter d'....
+====
+
 == HERETIQUE !
 
 * Ben non en fait, on choisit les pattern en fonction de besoin
-* On en reparle plus tard
+
+[NOTE.speaker]
+====
+[TBL] +
+
+* Ca pourrait, d'un point de vue théorique
+* Mais de manière pragmatique, autant en maintenance qu'en build, ajuster son architecture en fonction de ses équipes et besoins, ben c'est le boulot d'un architecte.
+
+Transition : Mais est-ce que ça marche ?
+====
 
 == Ca marche plutôt pas mal
 
 * Complexité moyenne : adapté aux équipes mixtes en niveau
+
+[NOTE.speaker]
+====
+[TBL] +
+
+* Plutôt oui, mais à vous d'essayer et d'adapter pour trouver l'archi qui correspond à vos besoins.
+
+Transition : une vrai conclusion à tout ça ? Nico
+====

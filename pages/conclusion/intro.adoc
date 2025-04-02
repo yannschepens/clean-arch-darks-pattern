@@ -1,1 +1,74 @@
 = Conclusion
+
+== Rappel de ce qu'on a vu
+
+[%step]
+* Clean archi
+* Hexa
+* Un mix des deux
+
+[NOTE.speaker]
+====
+[NGI] +
+
+* Déroule les steps, en mode = La théorie, la pratique, les avantages inconvénients des deux
+
+
+Transition : D'autres messages à faire passer, Yann ?
+====
+
+== Les messages principaux
+
+
+== Les patterns sont des outils
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* En aucun cas, un pattern ne devrait être une obligation
+* C'est un outil de réalisation et de conception
+* Il y en a beaucoup
+* Certains très utiles tout le temps : SOLID, Les design pattern
+* D'autres très utiles mais moins souvent : Les pattern de gestion de la concurrence en multi région
+* D'autres clairement naze : Le singleton <=  C'est une blague
+
+Transition : Et ces outils
+====
+
+== Il faut connaitre ces outils
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* Faites votre veille, soyez curieux et non obtus.
+* Restez humble
+* Mais surtout, tester les, faites de POC
+* Confrontez les à la réalité
+* Parfois sur le papier, c'est géniale, mais la confrontation au réelle, c'est indispensable
+
+Transition : tout ça pour...
+====
+
+== Pour pouvoir les utiliser quand c'est nécessaire
+
+[NOTE.speaker]
+====
+[YSC] +
+
+* Plus vous aurez d'outils dans votre malette, plus vous aurez des solutions aux problématiques auquel vous aurez à faire.
+* La connaissance théorie nous permet de ne pas réinventer la roue et d'être plus efficient.
+
+Transition : Mais surtout
+====
+
+== Mais seulement quand c'est nécessaire
+
+[NOTE.speaker]
+====
+[YSC] +
+
+
+====
+
