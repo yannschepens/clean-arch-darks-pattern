@@ -1,3 +1,4 @@
+[.hexa-background]
 = Comparaison et mauvaises pratiques
 
 [NOTE.speaker]
@@ -11,8 +12,10 @@ Donc, on va plutôt prendre une approche par comparaison, avantage/inconvenient.
 Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 ====
 
+[.hexa-background]
 == Avantages
 
+[.hexa-background]
 == 1. Pertes de contraintes de robustesse
 
 [NOTE.speaker]
@@ -24,6 +27,7 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 * On ne parle pas de tout mettre dedans, mais ça permet de ne pas mettre des mappers partout
 ====
 
+[.hexa-background]
 == 2. Pertes du pattern Presenter
 
 [NOTE.speaker]
@@ -35,6 +39,7 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 * Attention, ça ne veut pas dire que le pattern presenter n'est pas intéressant, mais pour faire du web/synchrone, c'est clairement overkill
 ====
 
+[.hexa-background]
 == 3. Lien avec le framework
 
 [NOTE.speaker]
@@ -47,6 +52,7 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 * Attention, on ne fait pas n'importe quoi non plus ! Idéalement, pas de framework dans l'hexagone.
 ====
 
+[.hexa-background]
 == 4. Réduction du nombre de couches
 
 [NOTE.speaker]
@@ -57,6 +63,7 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 * Moins de question à la conception et moins d'erreurs possibles.
 ====
 
+[.hexa-background]
 == 5. Possibilité de standardiser
 
 [NOTE.speaker]
@@ -69,8 +76,10 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 Transition : Voyons les inconvénients ou pertes par rapport à la clean.
 ====
 
+[.hexa-background]
 == Inconvenient
 
+[.hexa-background]
 == 1. Pertes de contraintes de robustesse
 
 [NOTE.speaker]
@@ -87,6 +96,7 @@ Transition : Voyons les inconvénients ou pertes par rapport à la clean.
 TODO: Je (NGI) suis pas du tout d'accord avec ça !
 ====
 
+[.hexa-background]
 == 2. Pertes de la notion fonctionnelle
 
 [NOTE.speaker]
@@ -98,6 +108,7 @@ TODO: Je (NGI) suis pas du tout d'accord avec ça !
 * Pour du CRUD, c'est vrai que c'est compliqué et qu'on se retrouve avec des usecases très bateau mais c'est dommage.
 ====
 
+[.hexa-background]
 == 3. Pertes de la distinction metier/application
 
 [NOTE.speaker]
@@ -109,6 +120,7 @@ TODO: Je (NGI) suis pas du tout d'accord avec ça !
 * De plus, elle permet, d'avoir des librairies métiers utilisables dans plusieurs projets et testé unitairement sur et uniquement sur les règles métier sans notion d'application.
 ====
 
+[.hexa-background]
 == 4. Lien fort avec le framework
 
 [NOTE.speaker]
@@ -120,6 +132,7 @@ TODO: Je (NGI) suis pas du tout d'accord avec ça !
 * Sinon, il faut remettre une couche interface adaptée.
 ====
 
+[.hexa-background]
 == Conclusion
 
 [NOTE.speaker]

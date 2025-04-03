@@ -1,3 +1,4 @@
+[.together-background]
 = On fait quoi du coup ?
 
 [NOTE.speaker]
@@ -9,6 +10,7 @@
 * Transition : et si on prenait le meilleur des deux mondes.
 ====
 
+[.together-background]
 == Le meilleur des deux mondes ?
 
 [NOTE.speaker]
@@ -21,6 +23,7 @@
 * Transition : On va donc proposer une archi qui nous parait pertinente pour un cas d'usage
 ====
 
+[.together-background]
 == Le cas d'usage
 
 [%step]

@@ -1,4 +1,4 @@
-[%notitle]
+[%notitle,role="hexa-background"]
 = La théorie
 :toc:
 
@@ -14,6 +14,7 @@ L'image très connu en provenance de chez Octo
 
 ====
 
+[.hexa-background]
 == Archi hexagonale
 
 
@@ -29,6 +30,7 @@ Pensé et exposer en 2005 par Alistair Cockburn.
 * Suite logique en prenant en compte SOLID
 ====
 
+[.hexa-background]
 == L'intention originelle
 
 __"Allow an application to equally be driven by users, programs, automated test or batch scripts, and to be developed and tested in isolation from its eventual run-time devices and databases."__ Alister Cockburn
@@ -44,6 +46,7 @@ Transition : pour mettre en œuvre ce principe, l'architecture hexagonale, se mo
 NOTE : Rassurez-vous, on ne pas passer autant de temps que sur la clean archi.
 ====
 
+[.hexa-background]
 == Les principes de base
 
 [plantuml]
@@ -80,6 +83,7 @@ Une couche de point d'entrée, une couche métier et une couche pour les communi
 Transition : Regardons un peu chaque couche en reprenant mon exemple
 ====
 
+[.hexa-background]
 == Couche business
 
 [plantuml]
@@ -99,7 +103,8 @@ On va reprendre mon exemple.
 Transition : ça donnerait quoi en hexa ?
 ====
 
-[%notitle]
+
+[%notitle,role="hexa-background"]
 == Couche business : Exemple
 
 [plantuml]
@@ -139,6 +144,7 @@ On voit aussi que le copier utilise directement le repository, c'est une classe 
 Transition : très bien, notre metier est prêt, commençons par brancher la partie ServerSide, partie SPI, Démo avec Thomas ?
 ====
 
+[.hexa-background]
 == Server Side
 
 [plantuml]
@@ -157,7 +163,8 @@ Côté SPI, on va pouvoir utiliser directement une implémentation du repo, mêm
 Transition : si on branche ça avec le business, ça donne quoi.
 ====
 
-[%notitle]
+
+[%notitle,role="hexa-background"]
 == SPI : Exemple
 
 [plantuml]
@@ -196,7 +203,8 @@ Le branchement est relativement simple, on pose fait implémenter l'interface pa
 Transition : ça donnerait quelque chose, comme ça
 ====
 
-[%notitle]
+
+[%notitle,role="hexa-background"]
 == SPI : Exemple with adapter
 
 [plantuml]
@@ -240,6 +248,7 @@ Transition : Côté SPI et server side, c'est bon.
 
 ====
 
+[.hexa-background]
 == User Side
 
 * Deux points d'entrée :
@@ -256,7 +265,8 @@ On a donc deux points d'entrée possible vers le business.
 Transition : on va donc faire deux API
 ====
 
-[%notitle]
+
+[%notitle,role="hexa-background"]
 == User Side : Exemple
 
 [plantuml]
@@ -278,7 +288,8 @@ On va donc monter deux controllers qui gèreront les accès via HTTP et les acc�
 Transition : Et si on branche le tout ensemble
 ====
 
-[%notitle]
+
+[%notitle,role="hexa-background"]
 == API : Branchement avec le tout
 
 [plantuml]
@@ -341,6 +352,7 @@ Transition : Thomas Demo ?
 
 ====
 
+[.hexa-background]
 == Le pattern Port/Adapters
 
 [NOTE.speaker]
@@ -355,6 +367,7 @@ Des classes qui utilisent les ports côté userside et des classes qui implémen
 
 ====
 
+[.hexa-background]
 == Server Side / Secondary Drivers
 
 [cols="2"]
@@ -395,6 +408,7 @@ package serverside {
 Transition : Et l'autre côté maintenant
 ====
 
+[.hexa-background]
 == User Side / Primary Drivers
 
 [cols="2"]
@@ -436,6 +450,7 @@ package userside {
 Transition : une petite vue globale avant de passer à la suite
 ====
 
+[.hexa-background]
 == Vue globale
 
 [cols="2"]
@@ -483,6 +498,7 @@ Globalement, la logique est là, et l'exemple représente une bonne partie de ce
 Transition : voyons un peu comment faire pour implémenter ça avec springboot. Et pour le coup, je ne fais pas de Java, donc je vous laisse avec un spécialiste
 ====
 
+[.hexa-background]
 == Implementation dans springboot
 
 [NOTE.speaker]
@@ -492,7 +508,8 @@ Transition : voyons un peu comment faire pour implémenter ça avec springboot. 
 Transition : Malgré tout, on voit pas mal de point commun avec la clean archi. Yann tu nous expliques ça.
 ====
 
-[%notitle]
+
+[%notitle,role="hexa-background"]
 == Les points communs avec la clean archi
 
 [cols=2]
@@ -638,6 +655,7 @@ Bon déjà, on distingue bien les couches entre les deux archis.
 Transition : Et niveau divergence alors ?
 ====
 
+[.hexa-background]
 == Divergence
 
 [%step]
@@ -657,6 +675,7 @@ On est beaucoup libre.
 Ce sont des patterns de découpage, plus une philosophie complète d'architecture multi pattern.
 ====
 
+[.hexa-background]
 == Conclusion
 
 [NOTE.speaker]

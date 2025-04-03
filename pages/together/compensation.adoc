@@ -1,3 +1,4 @@
+[.together-background]
 = Méthodes compensatoires
 
 Nico ?

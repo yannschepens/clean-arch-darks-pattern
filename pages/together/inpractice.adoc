@@ -1,3 +1,4 @@
+[.together-background]
 = En pratique
 
 [NOTE.speaker]
@@ -7,6 +8,7 @@
 * On va reprendre notre exemple qui nous suit depuis le début
 ====
 
+[.together-background]
 == Rappel sur le besoin
 
 * Les données d’un produit qu’on peut copier dans un autre et qu’on peut persister
@@ -20,7 +22,8 @@
 * Transition : on commence par prendre une base
 ====
 
-[%notitle]
+
+[%notitle,role="together-background"]
 == On part de l'hexa comme structure de base
 
 [plantuml]
@@ -69,6 +72,7 @@ package commandlineapi {
 * Transition : on va rajouter un découpage au core
 ====
 
+[.together-background]
 == Conservation de la découpe business/app
 
 * Pour garder le code metier pur langage
@@ -87,7 +91,8 @@ package commandlineapi {
 Transition : regardons comment s'était fait en clean archi.
 ====
 
-[%notitle]
+
+[%notitle,role="together-background"]
 == Conservation de la découpe business/app : version clean
 
 [plantuml]
@@ -138,7 +143,8 @@ package application {
 Transition : Au final, on va retrouver ça
 ====
 
-[%notitle]
+
+[%notitle,role="together-background"]
 == Conservation de la découpe business/app : version together
 
 [plantuml]
@@ -186,6 +192,7 @@ package application {
 * Transition : Et le fait de reprendre cette découpe amène un second point plutôt interessant., je laisse Nico prendre le relai
 ====
 
+[.together-background]
 == Notion de use case
 
 [plantuml]
@@ -212,6 +219,7 @@ package application {
 Transition : et ça a un autre avantage, interessant d'un point de vue technique, archi, urba et fonctionnel
 ====
 
+[.together-background]
 == Approche domain dans la couche business
 
 * Une application => Un ou plusieurs domaine
@@ -227,7 +235,8 @@ Transition : et ça a un autre avantage, interessant d'un point de vue technique
 Transition : je m'explique
 ====
 
-[%notitle]
+
+[%notitle,role="together-background"]
 == Entraine la notion de découpage par Domain : new sample
 
 [plantuml]
@@ -278,7 +287,8 @@ package commandlineapi {
 * On va avoir plusieurs choix
 ====
 
-[%notitle]
+
+[%notitle,role="together-background"]
 == Entraine la notion de découpage par Domain : case 1 ajout au business
 
 [plantuml]
@@ -338,7 +348,8 @@ package commandlineapi {
 Transition : L'autre solution par Yann
 ====
 
-[%notitle]
+
+[%notitle,role="together-background"]
 == Entraine la notion de découpage par Domain : case 2 deux business
 
 [plantuml]
@@ -401,7 +412,8 @@ package commandlineapi {
 Transition : soit on utilise cette nouvelle couche
 ====
 
-[%notitle]
+
+[%notitle,role="together-background"]
 == Entraine la notion de découpage par Domain : avec le use case
 
 [plantuml]
@@ -457,7 +469,8 @@ package application {
 Transition : Au global, ça donne ça
 ====
 
-[%notitle]
+
+[%notitle,role="together-background"]
 == Entraine la notion de découpage par Domain : Global
 
 [plantuml]
@@ -525,6 +538,7 @@ package commandlineapi {
 Transition : Pour le reste, on ne va pas rajouter de couche mais quand même quelques considérations liés aux couches interfaceadapter et framework/infra, Nico ?
 ====
 
+[.together-background]
 == Partie infra
 
 * Vive la configuration
@@ -541,6 +555,7 @@ Transition : Pour le reste, on ne va pas rajouter de couche mais quand même que
 * Transition : pourquoi
 ====
 
+[.together-background]
 == Cassé les liaisons fortes avec le framework
 
 [NOTE.speaker]
@@ -551,6 +566,7 @@ Transition : Pour le reste, on ne va pas rajouter de couche mais quand même que
 * A votre experience de juger
 ====
 
+[.together-background]
 == Arreter avec le développement par annotation
 
 TODO : exemple
@@ -565,6 +581,7 @@ TODO : exemple
 Transition : mais surtout
 ====
 
+[.together-background]
 == 12 factors app
 
 [NOTE.speaker]
@@ -577,6 +594,7 @@ Transition : mais surtout
 Transition : mais encore
 ====
 
+[.together-background]
 == Centralisation de la configuration
 
 TODO : exemple d'un fichier de conf avec les routes
@@ -593,6 +611,7 @@ TODO : exemple d'un fichier de conf avec les routes
 Transition : Bref, ça a pas mal d'avantages, et Yann a un dernier point à aborder
 ====
 
+[.together-background]
 == Passage des object core vers API et SPI
 
 [NOTE.speaker]
@@ -607,6 +626,7 @@ Transition : Bref, ça a pas mal d'avantages, et Yann a un dernier point à abor
 Transition : D'un point de vue code défensif, ça donne quoi Nico
 ====
 
+[.together-background]
 == Découpe modulaire => Nico avec challenge Yann
 
 [NOTE.speaker]

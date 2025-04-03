@@ -1,3 +1,4 @@
+[.hexa-background]
 = Conclusion
 
 * Plus simple, mais on perd quelques notions quand même.

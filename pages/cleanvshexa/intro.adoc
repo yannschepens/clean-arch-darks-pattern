@@ -10,6 +10,7 @@ Transition : Parlons d'une autre architecture,
 
 ====
 
+[.hexa-background]
 == Une autre archi très utilisée
 
 [%step]
@@ -25,6 +26,7 @@ Architecture hexagonale
 Transition : mais, juste avant quelques précisions sur des choses que vous avez peut-être entendues.
 ====
 
+[.hexa-background]
 == En opposition à la Clean Architecture ?
 
 [%step]
@@ -42,6 +44,7 @@ Transition : Par contre, dans le fait de choisir entre l'une ou l'autre des arch
 
 ====
 
+[.hexa-background]
 == Deux choix pourtant différents
 
 

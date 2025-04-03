@@ -1,3 +1,4 @@
+[.together-background]
 = Conclusion
 
 [NOTE.speaker]
@@ -7,6 +8,7 @@
 On arrive enfin à la fin de tout ça, commençons par refaire un point sur cette dernière approchje.
 ====
 
+[.together-background]
 == Qu'est ce qui a disparu du coup ?
 
 [%step]
@@ -34,6 +36,7 @@ Transition : Mais du coup, on a fait quoi ?
 ====
 
 
+[.together-background]
 == Mélange de pattern ?
 
 * Pas vraiment
@@ -49,6 +52,7 @@ Transition : Mais du coup, on a fait quoi ?
 Transition : On pourrait avoir envie de nous traiter d'....
 ====
 
+[.together-background]
 == HERETIQUE !
 
 * Ben non en fait, on choisit les pattern en fonction de besoin
@@ -63,6 +67,7 @@ Transition : On pourrait avoir envie de nous traiter d'....
 Transition : Mais est-ce que ça marche ?
 ====
 
+[.together-background]
 == Ca marche plutôt pas mal
 
 * Complexité moyenne : adapté aux équipes mixtes en niveau
