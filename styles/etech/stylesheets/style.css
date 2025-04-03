@@ -7,15 +7,23 @@
     --text: var(--black);
     --background: var(--white);
     --title: var(--violet);
+    --added-background-images: none;
+    --added-background-size: 150px;
+    --added-background-position: top right;
+    --added-background-repeat: no-repeat;
 }
 
 .reveal.slide {
-    background-image: url("../images/onepoint-black.png"), url("../images/e-tech-full.svg");
-    background-size: 200px, 200px;
-    background-position:  bottom left, bottom center;
-    background-repeat: no-repeat, no-repeat;
+    background-image: url("../images/onepoint-black.png"), url("../images/e-tech-full.svg"), var(--added-background-images);
+    background-size: 200px, 200px, var(--added-background-size);
+    background-position:  bottom left, bottom center, var(--added-background-position);
+    background-repeat: no-repeat, no-repeat, var(--added-background-repeat);
     color: var(--text);
     background-color: var(--background);
+}
+
+.reveal.slide:has(section.cleanarch-background.present) {
+    --added-background-images: url("../images/clean.svg");
 }
 
 .reveal section img {
