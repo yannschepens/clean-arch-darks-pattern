@@ -1,3 +1,4 @@
+[.cleanarch-background]
 = Clean architecture
 
 [.image--cover]
@@ -13,6 +14,7 @@ image::clean-archi/clean-archi-book.jpg[]
 
 ====
 
+[.cleanarch-background]
 == Nos sources principales
 
 [%step]
@@ -32,6 +34,7 @@ image::clean-archi/clean-archi-book.jpg[]
 * Exercice inspiré par : Curiosité / Experience / BEAUCOUP DE QUESTIONS !
 ====
 
+[.cleanarch-background]
 == Prisme du cas d'usage
 
 Pour la majorité d'entre nous, nous travaillons sur des applications web...
@@ -50,7 +53,7 @@ Sur un cas d'usage très particulier.
 La Clean archi s'adresse à l'ensemble du monde du développement, donc forcement, certains éléments vont nous paraitre inutile, mais il faut garder en tête que c'est de notre fenêtre et pas dans le monde du développement en général.
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Code théorique VS code défensif
 
 [cols="3,1,3",frame=none,grid=none]

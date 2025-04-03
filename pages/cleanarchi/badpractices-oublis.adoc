@@ -1,3 +1,4 @@
+[.cleanarch-background]
 = Les oublis tragiques
 
 [NOTE.speaker]
@@ -9,6 +10,7 @@
 * Deux trois élements important en plus de ce qu'on a dis avant.
 ====
 
+[.cleanarch-background]
 == Le temps de réalisation
 
 x 30000
@@ -27,6 +29,7 @@ x 30000
 Transition : ce qui m'emmène sur le point suivant
 ====
 
+[.cleanarch-background]
 == Ne pas documenter
 
 * Vu la complexité et les choix à faire
@@ -42,6 +45,7 @@ Transition : ce qui m'emmène sur le point suivant
 * FAITES DES SCHEMAS !
 ====
 
+[.cleanarch-background]
 == Les compétences de vos équipes
 
 [NOTE.speaker]
@@ -54,6 +58,7 @@ The last but not least.
 * La quantité de connaissance théorique à avoir est assez importante, et partir avec une équipe pas assez mature, c'est aller dans le mur.
 ====
 
+[.cleanarch-background]
 == Bon, on fait quoi maintenant ?
 
 [NOTE.speaker]

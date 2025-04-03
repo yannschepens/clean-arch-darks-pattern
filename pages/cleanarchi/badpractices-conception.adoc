@@ -1,3 +1,4 @@
+[.cleanarch-background]
 = Les erreurs de compréhension
 
 [NOTE.speaker]
@@ -6,6 +7,7 @@
 
 ====
 
+[.cleanarch-background]
 == Se tromper de couche
 
 
@@ -18,6 +20,7 @@
 ** Doit se faire dans le model et p-e dans les controller, mais les permissions, c'est une contrainte principalement métier, donc elle doit être à minima dans le coeur.
 ====
 
+[.cleanarch-background]
 == Avoir un standard clean arch
 
 [NOTE.speaker]
@@ -28,6 +31,7 @@
 * Une archi est au service d'un besoin et pas l'inverse
 ====
 
+[.cleanarch-background]
 == Attention à la gestion d'erreur
 
 [NOTE.speaker]
@@ -42,6 +46,7 @@
 * De toute façon, vous allez avoir un paquet de code en plus à gérer et le découpage en niveau d'abstration des jeux d'erreurs est aussi, voir plus, complexe que le code en lui même.
 ====
 
+[.cleanarch-background]
 == Confondre code défensif et l'application du pattern
 
 [NOTE.speaker]
@@ -54,6 +59,7 @@
 * Le fait d'avoir plusieurs packages avec contrôle de débordement de couche, c'est du code défensif, ce n'est pas du ressort de l'architecture.
 ====
 
+[.cleanarch-background]
 == Attention avec le DDD et le niveau d'isolation : Yann
 
 
@@ -63,7 +69,7 @@
 @startuml
 !include <C4/C4_Container>
 
-Container_Boundary(domain, "fr.gouv.diplomatie.forge.referential.<domain>") {
+Container_Boundary(domain, "myproj.<domain>") {
     Container_Boundary(core, "core") {
         Container(usecase, "Usecase")
         Container(entity, "Entity")

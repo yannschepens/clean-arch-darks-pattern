@@ -1,7 +1,7 @@
-[%notitle]
+[%notitle,role="cleanarch-background"]
 = Conclusion
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == En synthèse
 * Eviter l'approche dogmatique
 * Approche framework d'implémentation plus que pattern à appliquer tel quel

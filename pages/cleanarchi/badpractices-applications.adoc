@@ -1,3 +1,4 @@
+[.cleanarch-background]
 = Les erreurs d'application
 
 [NOTE.speaker]
@@ -7,6 +8,7 @@
 On va surtout parler d'erreur d'application de l'architecture, plutôt sur les aspects applications des patterns et une mécompréhension globale de l'archi.
 ====
 
+[.cleanarch-background]
 == Utiliser un nommage technique et non fonctionnel
 
 [source, shellscript]
@@ -37,6 +39,7 @@ On va surtout parler d'erreur d'application de l'architecture, plutôt sur les a
 ** Sinon on se retrouve avec un bordel de classe et packages qui porte le même nom
 ====
 
+[.cleanarch-background]
 == Appliquer les patterns à moitié ou en inter couche
 
 [%step]
@@ -53,6 +56,7 @@ On va surtout parler d'erreur d'application de l'architecture, plutôt sur les a
 * Vaut mieux ne pas les appliquer et faire un truc maison.
 ====
 
+[.cleanarch-background]
 == Ne pas se protéger des débordements de couche
 
 [%step]
@@ -70,6 +74,7 @@ On va surtout parler d'erreur d'application de l'architecture, plutôt sur les a
 ** Ou des outils de tests d'architecture
 ====
 
+[.cleanarch-background]
 == Chaque erreur entraine une charge considérable de correction
 
 [NOTE.speaker]

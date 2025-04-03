@@ -1,4 +1,4 @@
-[%notitle]
+[%notitle,role="cleanarch-background"]
 = Retour sur la clean archi
 
 image::clean-archi/clean-archi.png[]
@@ -12,6 +12,7 @@ image::clean-archi/clean-archi.png[]
 Transition : reprenons les couches une par une avec cette nouvelle compréhension
 ====
 
+[.cleanarch-background]
 == Revue des couches et de notre compréhension de chacune
 
 [%step]
@@ -32,6 +33,7 @@ Transition : Comme on va chercher à vraiment concevoir un programme, on va part
 
 ====
 
+[.cleanarch-background]
 == Exemple sous-jacent pour les explications
 
 [plantuml]
@@ -51,6 +53,7 @@ Transition : Comme on va chercher à vraiment concevoir un programme, on va part
 * Transition : aller on plonge
 ====
 
+[.cleanarch-background]
 == Entreprises business rules
 
 image::clean-archi/clean-archi-layered-step-1.png[]
@@ -69,7 +72,7 @@ Rappel des concepts :
 Transition : niveau modélisation, on obtient ça
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Entreprises business rules: exemple
 
 [plantuml]
@@ -113,6 +116,7 @@ Cette couche est relativement simple d'un point de vue modélisation mais attent
 Transition : Allons voir niveau code ce que ça donne, et c'est Thomas au clavier. Changement d'écran, etc.
 ====
 
+[.cleanarch-background]
 == DEMO TIME !
 
 [NOTE.speaker]
@@ -125,6 +129,7 @@ Transition : Allons voir niveau code ce que ça donne, et c'est Thomas au clavie
 Transition : Passons au code qui défini la raison d'exister de notre application. Avec Nico
 ====
 
+[.cleanarch-background]
 == Application business rules
 
 image::clean-archi/clean-archi-layered-step-2.png[]
@@ -144,7 +149,7 @@ Approche pur DCI
 Ici, on retrouve l'expression de besoin de l'application, ce qu'elle fait. Orchestrer la copie des données d'un produit dans un autre.
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Application business rules : Exemple
 
 [plantuml]
@@ -166,7 +171,7 @@ On retrouve nos besoins métier, un simple use case.
 Transition : Maintenant, on va le brancher avec la partie Business
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Application business rules : Exemple
 
 [plantuml]
@@ -206,7 +211,7 @@ Rappel : les packages sont seulement à destination visuel, ce ne sont pas des "
 Transition : Mais quitte à être dans un deepdive, on va pousser le concept sur l'aspect DCI
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Application business rules : Exemple
 
 [plantuml]
@@ -255,6 +260,7 @@ On voit que ça pique un peu déjà.
 Transition : On va prendre quelques minutes pour bien détailler la différence entre application layer et business layer. Principalement sur ce qu'on entend par code métier, c'est Yann qui va détaillé ce point.
 ====
 
+[.cleanarch-background]
 == Le code métier : Business Layer ou Application Layer
 
 [%step]
@@ -272,6 +278,7 @@ A appliquer, c'est une autre paire de manche. Et on vous en parle car on a pass�
 Transition : on va reprendre l'exemple puis un autre pour être clair
 ====
 
+[.cleanarch-background]
 == Dans l'exemple : pourquoi le ProductDataCopier dans la partie business
 
 [NOTE.speaker]
@@ -287,6 +294,7 @@ Transition : on va reprendre l'exemple puis un autre pour être clair
 Transition : Et le use case alors, juste un passe plat ?
 ====
 
+[.cleanarch-background]
 == Les pratiques préconisées dans la couche business
 
 * Les entités portent la logique métier
@@ -309,6 +317,7 @@ Généralement, vu qu'on est dans de la programmation pur POO, les entités ne s
 Transition : Pourquoi tu cherches à nous perdre alors ?
 ====
 
+[.cleanarch-background]
 == La couche business : ça peut être des algorithmes
 
 [NOTE.speaker]
@@ -321,6 +330,7 @@ Mon exemple (Yann) n'est pas ouf, car peu représentatif.
 Transition : Et le use case alors, juste un passe plat ?
 ====
 
+[.cleanarch-background]
 == Et le use case dans ce cas ?
 
 [NOTE.speaker]
@@ -344,6 +354,7 @@ On peut très bien avoir des use cases qui font appel à plusieurs classes méti
 Transition : Allons voir niveau code ce que ça donne, de retour avec Thomas
 ====
 
+[.cleanarch-background]
 == DEMO TIME !
 
 [NOTE.speaker]
@@ -356,6 +367,7 @@ Transition : Allons voir niveau code ce que ça donne, de retour avec Thomas
 Transition : Passons à la couche suivante avec Nico
 ====
 
+[.cleanarch-background]
 == Interface adapters
 
 image::clean-archi/clean-archi-layered-step-3.png[]
@@ -378,6 +390,7 @@ C'est ici qu'on va se brancher avec l'exterieur :
 Transition : Pour être plus explicatifs dans les exemples, on va devoir être un peu plus précis.
 ====
 
+[.cleanarch-background]
 == Interface adapters
 
 * Deux façons de copier
@@ -396,7 +409,7 @@ Lire le slides
 Transition : et pour l'exemple, on le concevoir deux façons différentes, en onion et en hexa.
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Interface adapters : Exemple Onion
 
 [plantuml]
@@ -431,7 +444,7 @@ Le nommage des paramètres est naze mais sinon le schéma est illisible.
 Transition : Et regardons côté Hexa
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Interface adapters : Exemple Hexa
 
 [plantuml]
@@ -471,7 +484,7 @@ Pour la suite, on va garder l'approche hexa pour faire plaisir à Nicolas Giraud
 Transition : Voyons ce que ça donne
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Interface adapters : Exemple pour la suite
 
 [plantuml]
@@ -511,7 +524,7 @@ Voila, c'est mieux
 Transition : branchons ça avec le reste.
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Interface adapters : Branchement avec la couche adapters
 
 [plantuml]
@@ -584,7 +597,7 @@ Les controllers attaquent les use cases, et on a bien une dependences vers le ce
 Transition ; Par contre, on voit un truc bizarre ici.
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Interface adapters : Le point de blocage/discorde/questionnement
 
 [plantuml]
@@ -632,7 +645,7 @@ CopyDataFromProductToAnotherUseCase --> ProductRepository: use
 Transition : On fait quoi ?
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Interface adapters : Repo use by api
 
 [plantuml]
@@ -681,7 +694,7 @@ On pourrait laisser les controllers attaquer les repos pour récuperer des objec
 Transition : Mais on peut avoir une approche en modifiant le use case
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Interface adapters : Modification du use case
 
 [plantuml]
@@ -737,7 +750,7 @@ CopyDataFromProductToAnotherUseCase --> ProductRepository: use to fetch by Strin
 Transition : et donc, ça donne quoi tout ça ?
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Interface adapters : Final approach
 
 [plantuml]
@@ -808,6 +821,7 @@ Mais on regarde attentivement, les flèches vont bien dans le bon sens, on respe
 Transition : Voyons notre implementation de tout ça, Thomas ?
 ====
 
+[.cleanarch-background]
 == DEMO TIME !
 
 [NOTE.speaker]
@@ -819,6 +833,7 @@ Transition : Voyons notre implementation de tout ça, Thomas ?
 Transition : Ok, l'application, au sens Clean Archi, est prête, maintenant branchons ça avec le framework. Vas-y Nico
 ====
 
+[.cleanarch-background]
 == Frameworks & Drivers
 
 image::clean-archi/clean-archi-layered-step-4.png[]
@@ -840,6 +855,7 @@ Par exemple :
 Transition : un petit disclaimer sur la partie framework et drivers
 ====
 
+[.cleanarch-background]
 == Framework & Drivers : interpretation
 
 [NOTE.speaker]
@@ -862,7 +878,7 @@ Mais généralement, on a le choix entre les trois solutions : annotation, fichi
 Transition : Allons voir les exemples.
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Framework & Drivers : quelques exemples
 
 [plantuml]
@@ -898,7 +914,7 @@ On voit les élements assez classique d'un framework web moderne ici. On va pas 
 Transition : Vu qu'on a une approche hexa, on va le brancher en deux fois côté api puis côté spi. Commençons par l'API.
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Framework & Drivers : branchement api
 
 [plantuml]
@@ -942,7 +958,7 @@ On peut enfin vers apparaitre l'utilisateur. (qui est une classe ici, mais je ne
 Transition : Et maintenant la partie spi
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Framework & Drivers : branchement spi
 
 [plantuml]
@@ -970,7 +986,7 @@ Ici, c'est un peu plus étrange : le DB Client qui utilise le repo. D'où le que
 Transition : Mais ça peut se résoudre avec une interface.
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Framework & Drivers : branchement spi step 2
 
 [plantuml]
@@ -1004,7 +1020,7 @@ Cette inversion de dépendance qui rend l'approche plus logique et conserve le b
 Transition : et maintenant le schéma qui fait saigner les yeux. Le tout ensemble
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Framework & Drivers : le tout ensemble
 
 [plantuml]
@@ -1092,6 +1108,7 @@ On va pas s'étendre sur ce schéma, c'est juste pour avoir un aperçu. Et promi
 Transition : Un dernier point sur la couche framework & drivers
 ====
 
+[.cleanarch-background]
 == Framework & Drivers : le problème des annotations
 
 [plantuml]
@@ -1120,6 +1137,7 @@ Ou utiliser les annotations du langage.
 Transition : maintenant on a fini avec la couche framework, Voyons notre implementation de tout ça : Thomas go
 ====
 
+[.cleanarch-background]
 == DEMO TIME !
 
 [NOTE.speaker]
@@ -1131,6 +1149,7 @@ Transition : maintenant on a fini avec la couche framework, Voyons notre impleme
 Transition : Ok, l'application, au sens Clean Archi, est prête, maintenant branchons ça avec le framework. Yann tu prend la suite ?
 ====
 
+[.cleanarch-background]
 == C'est fini ?
 
 [%step]

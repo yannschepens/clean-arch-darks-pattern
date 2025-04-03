@@ -1,5 +1,7 @@
+[.cleanarch-background]
 = En pratique
 
+[.cleanarch-background]
 == Dans la réalité ?
 
 [NOTE.speaker]
@@ -11,7 +13,7 @@
 * Pour que les équipes, même les plus aguerri, il est facile de faire n'importe quoi, dont des débordements de couche.
 ====
 
-
+[.cleanarch-background]
 == Code défensif : Nico
 
 * Sous découpage, limitation aux interfaces
@@ -23,6 +25,7 @@
 * Principes du code défensif
 ====
 
+[.cleanarch-background]
 == Démo ?
 
 [NOTE.speaker]
@@ -32,6 +35,7 @@
 * Demo ?
 ====
 
+[.cleanarch-background]
 == Métriques
 
 [NOTE.speaker]
@@ -41,6 +45,7 @@
 Comptez les classes, éléments de code en plus.
 ====
 
+[.cleanarch-background]
 == Prise de recul
 
 [NOTE.speaker]

@@ -1,3 +1,4 @@
+[.cleanarch-background]
 = Méthodes compensatoires
 
 [NOTE.speaker]
@@ -11,6 +12,7 @@ Transition : commençons par un gros morceau.
 
 TODO : A integrer avec les bad practices ?
 
+[.cleanarch-background]
 == Concevoir son API en CQRS
 
 * Command Query Responsibility Segregation
@@ -30,6 +32,7 @@ TODO : A integrer avec les bad practices ?
 * Transition : en parlant de flow control. Je laisse la main à Yann
 ====
 
+[.cleanarch-background]
 == Garder les élements indispensables
 
 "L'enfer est pavé de bonnes intentions"
@@ -45,6 +48,7 @@ TODO : A integrer avec les bad practices ?
 * Transition : premier exemple
 ====
 
+[.cleanarch-background]
 == Gardez les éléments indispensable : Flow de control
 
 [cols=2]
@@ -106,6 +110,7 @@ package api {
 * Transition : Idem pour un autre point
 ====
 
+[.cleanarch-background]
 == Gardez les éléments indispensable : L'interface du use case
 
 [cols=2]
@@ -160,6 +165,7 @@ package api {
 Transition : On pourrait prendre pas mal de cas comme ça, mais continuons sur un autre conseil, Thomas ?
 ====
 
+[.cleanarch-background]
 == Ne rajouter pas de couche/pattern non nécessaire
 
 [%step]
@@ -182,6 +188,7 @@ Transition : On pourrait prendre pas mal de cas comme ça, mais continuons sur u
 * Transition : Vous avez compris le concept, passons à la suite.
 ====
 
+[.cleanarch-background]
 == Se permettre des débordements entre framework et interface layer
 
 [%step]
@@ -203,6 +210,7 @@ Transition : On pourrait prendre pas mal de cas comme ça, mais continuons sur u
 Transition : Un point important pour la suite
 ====
 
+[.cleanarch-background]
 == Réfléchir avant de commencer la stack
 
 [NOTE.speaker]
@@ -217,6 +225,7 @@ Transition : Un point important pour la suite
 Transition : d'ailleurs sur les choix de conception, Yann ?
 ====
 
+[.cleanarch-background]
 == Se permettre d'appliquer tel ou tel règles en fonction du domaine
 
 * Une architecture par domaine !
@@ -234,6 +243,7 @@ Transition : d'ailleurs sur les choix de conception, Yann ?
 Transition : Si vous êtes dans une approche DDD, un conseil d'ailleurs
 ====
 
+[.cleanarch-background]
 == Mise en place d'ACL
 
 Anticorruption layer
@@ -252,6 +262,7 @@ Anticorruption layer
 Transition : Et quelques points un peu plus simple mais tout aussi important, Nico
 ====
 
+[.cleanarch-background]
 == Documenter
 
 [NOTE.speaker]
@@ -268,6 +279,7 @@ Transition : Et quelques points un peu plus simple mais tout aussi important, Ni
 * Transition : En fait, on va résumer tout ces conseils avec deux pratiques du software craftmanship
 ====
 
+[.cleanarch-background]
 == YAGNI
 
 * You Ain't Gonna Need It
@@ -282,6 +294,7 @@ Topo sur Yagni
 Transition : suivi par son acolyte
 ====
 
+[.cleanarch-background]
 == KISS
 
 * Keep It Simple, Stupid
@@ -296,6 +309,7 @@ Topo sur Kiss
 Transition : Mais surtout
 ====
 
+[.cleanarch-background]
 == S'appuyer sur les outils
 
 Dont nos frameworks

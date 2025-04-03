@@ -1,3 +1,4 @@
+[.cleanarch-background]
 = Fight with framework
 
 [NOTE.speaker]
@@ -9,6 +10,7 @@
 
 ====
 
+[.cleanarch-background]
 == Ne pas utiliser les services ou refaire ce que propose le framework
 
 * Ajout d'un truc de chargement des services : un enfer
@@ -24,6 +26,7 @@
 * Donc, si on veut bénéficier d'injection de dépendances, etc, il faut le faire sur la couche extérieure (.i.e. framework).
 ====
 
+[.cleanarch-background]
 == Tordre le framework
 
 [NOTE.speaker]

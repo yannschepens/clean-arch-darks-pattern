@@ -1,4 +1,4 @@
-[%notitle]
+[%notitle,role="cleanarch-background"]
 = Flow de control
 
 image::clean-archi/clean-archi-layered-step-5.png[]
@@ -18,7 +18,7 @@ Globalement :
 Transition : commençons le use case input port
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Use case input port : l'interface du Use case
 
 [plantuml]
@@ -74,6 +74,7 @@ C'est comme si on voulait permettre de modifier le core sans modifier l'exterieu
 Transition : partie suivante : l'interactor
 ====
 
+[.cleanarch-background]
 == Use case interactor
 
 [plantuml]
@@ -105,7 +106,7 @@ Transition : partie suivante : l'interactor
 Transition : Avec un diag de séquence c'est plus simple
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Use case interactor : changement d'approche
 
 [cols=2]
@@ -144,6 +145,7 @@ Lire les deux schémas avec un avant/après
 Transition : maintenant qu'on a vu l'interactor, il est temps de se pencher sur ce fameux presenter
 ====
 
+[.cleanarch-background]
 == Presenter / Use case Output port
 
 [NOTE.speaker]
@@ -157,7 +159,7 @@ La pattern presenter permet de décorreler la donnée de son affichage et la fa�
 Transition : prenons un exemple plutôt technique
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Presenter : exemple technique
 
 [plantuml]
@@ -186,7 +188,7 @@ DataPresenter <|.. InMessageQueuePresenter
 Transition : Mais ce pattern peut être aussi utile d'un point de vue fonctionnel
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Presenter : exemple fonctionnel
 
 [plantuml]
@@ -213,7 +215,7 @@ DataPresenter <|.. JSONOnlyIdsDataPresenter
 
 Transition : et donc ce pattern presenter ?
 ====
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Presenter : avantage/inconvenient
 
 [cols="3,3",frame=none,grid=none]
@@ -245,7 +247,7 @@ Bref, c'était une rapide présentation du pattern presenter
 Transition : Revenons sur notre flow de control et la partie output port avec la mise en place de structure de code
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Output port : Mise en place
 
 [plantuml]
@@ -281,7 +283,7 @@ On sous-entend qu'on a pas forcement de presenteur en fonction de l'implémentat
 Transition : c'est bien les interface, mais on rajoute les vrais présenter, ça donne quoi ?
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Output port : mise en application
 
 [plantuml]
@@ -321,6 +323,7 @@ Pour le coup, le presenter a du sens ici.
 Transition : Voyons l'implem' du flow de control, Thomas, bon courage !
 ====
 
+[.cleanarch-background]
 == DEMO TIME !
 
 [NOTE.speaker]
@@ -333,7 +336,7 @@ Transition : Voyons l'implem' du flow de control, Thomas, bon courage !
 Transition :  maintenant ce flow de control mis en place, branchons le avec le reste. Yann tu nous montre l'ensemble ?
 ====
 
-[%notitle]
+[%notitle,role="cleanarch-background"]
 == Visu globale
 
 [plantuml]
@@ -433,6 +436,7 @@ Ce que montre ce schéma, c'est surtout que cette architecture, prise par petit 
 Transition : Et tout ça pour ....
 ====
 
+[.cleanarch-background]
 == Rappel du besoin
 
 * Les données d’un produit qu’on peut copier dans un autre et qu’on peut persister
@@ -447,6 +451,7 @@ Relire le besoin.
 Transition : si on prend quelques métriques, ça donne quoi .
 ====
 
+[.cleanarch-background]
 == Métrique d'implémentation
 
 * 12 classes
@@ -471,6 +476,7 @@ Et il n'y a pas de DTO et mapper.
 Transition : Mais surtout
 ====
 
+[.cleanarch-background]
 == Rien sur la façon d'organiser le code
 
 [NOTE.speaker]
