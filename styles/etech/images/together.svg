@@ -1,0 +1,20 @@
+<svg viewBox="0 0 210 210" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="92" cy="92" r="100"
+      stroke="black"
+      stroke-width="4"
+      fill-opacity="0"
+/>
+  <circle cx="92" cy="92"  r="60"
+      stroke="black"
+      stroke-width="4"
+      fill-opacity="0"
+/>
+  <circle cx="92" cy="92"  r="40"
+      stroke="black"
+      stroke-width="4"
+      fill-opacity="0"
+/>
+  <g stroke="black" stroke-width="4" fill-opacity="0">
+    <path d="M0,92.375l46.188-80h92.378l46.185,80l-46.185,80H46.188L0,92.375z"></path>
+  </g>
+</svg>

@@ -26,6 +26,14 @@
     --added-background-images: url("../images/clean.svg");
 }
 
+.reveal.slide:has(section.hexa-background.present) {
+    --added-background-images: url("../images/hexa.svg");
+}
+
+.reveal.slide:has(section.together-background.present) {
+    --added-background-images: url("../images/together.svg");
+}
+
 .reveal section img {
     background: none;
     border: none;
