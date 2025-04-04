@@ -1,0 +1,26 @@
+= Le cas d'usage du deepdive
+
+[NOTE.speaker]
+====
+[TBL] +
+
+Gestionnaire de CFP
+
+En MVC pour voir d'où on vient
+
+Transition : Mais allons voir directement sur l'IDE
+====
+
+== DEMO LIVE
+
+[NOTE.speaker]
+====
+[TBL] +
+
+Schéma métier
+Code rapidement
+Diagramme UML rapidement
+Défauts du MVC
+
+Transition : Du coup, qu'est ce qu'on a comme solution pour gérer ces défaults. On entend parler beaucoup de clean archi, allons.
+====

@@ -482,3 +482,17 @@ Transition : Mais surtout
 
 Transition : On a vu l'implem' by the book, donc sans structure, mais il y a point à faire avec la réalité : Nico ?
 ====
+
+[.cleanarch-background]
+== Prise de recul
+
+[NOTE.speaker]
+====
+[NGI] +
+
+* On sort les mauvaises pratiques
+* Globalement, les mauvaises pratiques sont surtout des applications à l'aveugle de la théorie => approche dogmatique
+
+Transition : On a listé tout un tas de mauvaises pratiques en vue ce qu'on vient de vous montrer, Yann tu peux introduire le sujet ?
+====
+

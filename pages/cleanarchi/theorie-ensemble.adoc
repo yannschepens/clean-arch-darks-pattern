@@ -267,7 +267,7 @@ Alors, le principe est simple, le code lié à l'application dans l'application 
 
 A appliquer, c'est une autre paire de manche. Et on vous en parle car on a passé des heures de débat d'expert à savoir si du code était du business ou de l'application.
 
-Transition : on va reprendre l'exemple puis un autre pour être clair
+Transition : on va reprendre l'exemple
 ====
 
 [.cleanarch-background]
@@ -283,7 +283,7 @@ Transition : on va reprendre l'exemple puis un autre pour être clair
 ** C'est un algorithme métier critique, immuable, peu importe l'application
 ** Si on le faisait sur papier, ce serait la même chose
 
-Transition : Et le use case alors, juste un passe plat ?
+Transition : Que nous dit la théorie sur cette couche  ?
 ====
 
 [.cleanarch-background]
@@ -306,7 +306,7 @@ class Product {
 *[YSC]* +
 Généralement, vu qu'on est dans de la programmation pur POO, les entités ne sont pas juste des porteuses d'informations, elles portent aussi la logique métier => comme indiqué dans l'exemple.
 
-Transition : Pourquoi tu cherches à nous perdre alors ?
+Transition : Pourquoi tu cherches à nous perdre alors en rajoutant une classe inutile ?
 ====
 
 [.cleanarch-background]
