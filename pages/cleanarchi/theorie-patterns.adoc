@@ -340,7 +340,7 @@ Et pourtant la complexité arrive...
 [NOTE.speaker]
 ====
 *[YSC]* +
-DCI, c'est pas vraiment un pattern, c'est plutôt un paradygm, une façon d'aborder la conception
+DCI, c'est pas vraiment un pattern, c'est plutôt un paradigme, une façon d'aborder la conception
 
 Data, context and interaction
 
@@ -481,7 +481,7 @@ Product ..|> CreatableProduct
 *[YSC]* +
 
 * En poussant le bouchon un peu loin et surtout en évitant de dupliquer des objets. On peut mettre poser des interfaces.
-* On arrive à paradygm où le contract based development est orienté role/action. Donc sur un aspect vraiment fonctionnel et qui défini exactement à quoi, ou ce qu'est l'object et à quoi il sert dans ce contexte.
+* On arrive à paradigme où le contract based development est orienté role/action. Donc sur un aspect vraiment fonctionnel et qui défini exactement à quoi, ou ce qu'est l'object et à quoi il sert dans ce contexte.
 
 Transition : Fin de la digression, revenons au DCI
 ====

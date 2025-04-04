@@ -488,7 +488,7 @@ Transition : On a vu l'implem' by the book, donc sans structure, mais il y a poi
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[YSC]*
 
 * On sort les mauvaises pratiques
 * Globalement, les mauvaises pratiques sont surtout des applications à l'aveugle de la théorie => approche dogmatique

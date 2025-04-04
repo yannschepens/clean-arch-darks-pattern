@@ -68,7 +68,7 @@ On va surtout parler d'erreur d'application de l'architecture, plutôt sur les a
 
 * Vu la complexité de l'architecture, prévenez les débordements de couche
 * Même si vous êtes confirmé, arrivez à un moment vous vous perdrez, surtout avec l'autocomplétion
-* Pour ça deux solutions : dérouler les steps
+* Pour ça deux solutions : _Dérouler les steps_
 ** Blocage concret au build
 ** Ou des outils de tests d'architecture
 ====

@@ -1,0 +1,17 @@
+Styles : ::
+* Slides hexa
+* Slides clean
+* Slide mixte
+
+Par type : ::
+* Théories
+* Démo  cas d'usage
+* Mauvaise pratiques / disclaimer
+* Synthèse
+* Contre-mesure
+
+Navigation : ::
+* Partie (grandes parties)
+* Chapitre (sous Catégorie)
+* Slide (rien)
+

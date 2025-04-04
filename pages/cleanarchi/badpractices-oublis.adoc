@@ -41,7 +41,7 @@ Transition : ce qui m'emmène sur le point suivant
 
 * Si vous arrivez dans un projet en clean archi, même si vous connaissez les patterns, vous allez vous retrouver au milieu de dizaines voir centaines de classes qui intéragissent les unes avec les autres.
 * Le code, même si bien écrit, compréhensible et structurer, ne suffira pas.
-* Documenter les patterns et paradygm principaux, histoire de comprendre la logique sous-jacente
+* Documenter les patterns et paradigme principaux, histoire de comprendre la logique sous-jacente
 * FAITES DES SCHEMAS !
 ====
 

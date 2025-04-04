@@ -244,7 +244,7 @@ package application {
 [NOTE.speaker]
 ====
 *[NGI]* +
-Ici : on remet l'abstraction fonctionnel, comme on a pu le voir avec le côté role du paradygm DCI.
+Ici : on remet l'abstraction fonctionnel, comme on a pu le voir avec le côté role du paradigme DCI.
 
 Ici, ça marche parce que le ProductProxy implemente Source et Target, donc c'est bon pour passer l'object directement du usecase au service sans mapper ou DTO, mais sinon, une couche en plus.
 
@@ -1152,9 +1152,7 @@ Transition : Ok, l'application, au sens Clean Archi, est prête, maintenant bran
 
 [NOTE.speaker]
 ====
-*[YSC]* +
-
-Steps à dérouler
+*[YSC]* - _Dérouler les steps_
 
 Transition : dans les steps
 ====

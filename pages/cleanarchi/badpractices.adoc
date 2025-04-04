@@ -11,7 +11,7 @@ L'architecture et tout ces concepts sont très complexes et impliquent beaucoup 
 
 On a essayé de recenser au fil de nos experiences les différentes erreurs/mauvaise pratiques/dark pattern relatifs à la clean arch.
 
-Aparté, nous exposerons ici seulement les problèmatiques principales, nous proposerons des solutions alternatives pour la suite.
+Aparté, nous exposerons ici seulement les problématiques principales, nous proposerons des solutions alternatives pour la suite.
 
 Transition : on a essayé de les catégoriser en 5 types, mais avant ça, on rencontre un problème de conflit de concept de manière générale.
 ====
@@ -41,7 +41,7 @@ Transition : Malgré l'importance de problème, on va se focaliser sur les erreu
 
 [NOTE.speaker]
 ====
-*[YSC]* - Dérouler les steps
+*[YSC]* - _Dérouler les steps_
 
 On va aborder ces catégories une par une
 

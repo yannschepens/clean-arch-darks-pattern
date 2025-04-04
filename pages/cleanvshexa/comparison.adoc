@@ -15,7 +15,7 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 == Avantages
 
 [.hexa-background]
-== 1. Pertes de contraintes de robustesse
+== 1. Perte de contraintes de robustesse
 
 [NOTE.speaker]
 ====
@@ -27,7 +27,7 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 ====
 
 [.hexa-background]
-== 2. Pertes du pattern Presenter
+== 2. Perte du pattern Presenter
 
 [NOTE.speaker]
 ====
@@ -72,14 +72,14 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 * Au revoir Screaming by the book !
 * L'approche hexagonale est plutôt orienté technique donc, on peut poser des bases réutilisables
 
-Transition : Voyons les inconvénients ou pertes par rapport à la clean.
+Transition : Voyons les inconvénients ou perte par rapport à la clean.
 ====
 
 [.hexa-background]
 == Inconvenient
 
 [.hexa-background]
-== 1. Pertes de contraintes de robustesse
+== 1. Perte de contraintes de robustesse
 
 [NOTE.speaker]
 ====
@@ -96,7 +96,7 @@ TODO: Je (NGI) suis pas du tout d'accord avec ça !
 ====
 
 [.hexa-background]
-== 2. Pertes de la notion fonctionnelle
+== 2. Perte de la notion fonctionnelle
 
 [NOTE.speaker]
 ====
@@ -108,7 +108,7 @@ TODO: Je (NGI) suis pas du tout d'accord avec ça !
 ====
 
 [.hexa-background]
-== 3. Pertes de la distinction metier/application
+== 3. Perte de la distinction metier/application
 
 [NOTE.speaker]
 ====

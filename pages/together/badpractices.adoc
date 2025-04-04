@@ -61,7 +61,7 @@ Proposition : on reprend les mauvaises pratiques des deux patterns et on voit si
 * On ne l'a pas fait, mais code moins complexe
 
 [.together-background]
-== Clean arch : Confondre code défensif et l'application du pattern : Yann/Nico/Thomas
+== Clean arch : Confondre code défensif et l'application du pattern
 
 * En commençant par le code de l'archi PUIS la découpe après, ça se fait bien
 
@@ -71,7 +71,7 @@ Proposition : on reprend les mauvaises pratiques des deux patterns et on voit si
 * On recherche un juste milieu
 
 [.together-background]
-== Clean arch : Attention avec le DDD et le niveau d'isolation : Yann
+== Clean arch : Attention avec le DDD et le niveau d'isolation
 
 * On fait en fonction des cibles futures de découpage et de manière intelligente
 
@@ -81,7 +81,7 @@ Proposition : on reprend les mauvaises pratiques des deux patterns et on voit si
 * On réduit l'impact
 
 [.together-background]
-== Hexa : Pertes de la notion fonctionnelle
+== Hexa : Perte de la notion fonctionnelle
 
 * On réintroduit la notion de use case qui fait l'interaction entre le tech et le metier
 

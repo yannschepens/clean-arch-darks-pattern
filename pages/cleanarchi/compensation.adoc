@@ -193,13 +193,11 @@ Transition : On pourrait prendre pas mal de cas comme ça, mais continuons sur u
 * "Pas de framework dans la couche interface layer" =
 * Pas d'annotation
 * ...
-* Ha ha ha ha !
 
 [NOTE.speaker]
 ====
-*[TBL]* +
+*[TBL]* - _Dérouler les steps_
 
-* Dérouler les steps
 * Serieusement, on ne va pas se passer des annotations du framework dans les controllers, on a trop l'habitude, c'est hyper pratique et facilement maintenable et développable.
 * Je ne parle pas de traverser les couches de bout en bout. Mais au moins de se permettre d'utiliser le framework dans la couche d'interface layer.
 * Evidement, on ne va utiliser les annotations hybernate dans le business.

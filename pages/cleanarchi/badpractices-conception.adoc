@@ -59,7 +59,7 @@ Un des plus gros sujet de débat entre Nico et Yann.
 ====
 
 [.cleanarch-background]
-== Attention avec le DDD et le niveau d'isolation : Yann
+== Attention avec le DDD et le niveau d'isolation
 
 [plantuml]
 .Component
