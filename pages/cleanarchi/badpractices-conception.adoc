@@ -3,7 +3,7 @@
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]*
 
 ====
 
@@ -14,7 +14,7 @@
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]*
 
 * Par ex.: le controle de permission
 ** Doit se faire dans le model et p-e dans les controller, mais les permissions, c'est une contrainte principalement métier, donc elle doit être à minima dans le coeur.
@@ -25,7 +25,7 @@
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]*
 
 * Incompatible avec l'approche fonctionnelle et le côté role based/screaming
 * Une archi est au service d'un besoin et pas l'inverse
@@ -36,7 +36,7 @@
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]*
 
 * Qui dit 3000 mille couches dit 3000 gestion d'erreur, et oui, chaque couche a son propre jeu d'erreur à gérer.
 * Si vous avez l'habitude d'utiliser des exceptions, même fonctionnel, faites gaffe à bien choisir entre les exceptions et les runtime exceptions. La gestion des try catch peut être funky dans le premier cas et la perte de la connaissance des runtimeexceptions au travers des couches peut aussi poser problème.
@@ -51,9 +51,8 @@
 
 [NOTE.speaker]
 ====
-[YSC] +
-
-* Un des plus gros sujet de débat entre Nico et Yann.
+*[YSC]* +
+Un des plus gros sujet de débat entre Nico et Yann.
 
 * Il y a le pattern d'un côté et comment se prémunir des erreurs de l'autre.
 * Le fait d'avoir plusieurs packages avec contrôle de débordement de couche, c'est du code défensif, ce n'est pas du ressort de l'architecture.
@@ -61,7 +60,6 @@
 
 [.cleanarch-background]
 == Attention avec le DDD et le niveau d'isolation : Yann
-
 
 [plantuml]
 .Component
@@ -111,7 +109,7 @@ PersonEmployeeDataSource -> GetPersonsUseCase: uses
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]*
 
 * On reparlera de mélange de pattern d'architecture, mais un cas sympa.
 

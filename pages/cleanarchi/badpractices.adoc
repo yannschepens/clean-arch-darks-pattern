@@ -4,8 +4,7 @@
 
 [NOTE.speaker]
 ====
-[YSC] +
-
+*[YSC]* +
 Que ce soit dans la complexité de la théorie ou dans sa mise en application, on voit que les pièges sont nombreux.
 
 L'architecture et tout ces concepts sont très complexes et impliquent beaucoup de couche d'abstraction. Il est facile de s'y perdre.
@@ -22,8 +21,7 @@ Transition : on a essayé de les catégoriser en 5 types, mais avant ça, on ren
 
 [NOTE.speaker]
 ====
-[YSC] +
-
+*[YSC]* +
 On rencontre un problème de base avec cette architecture dans nos cas d'usage qui est assez vicieux.
 
 Dans notre cas, on fait du CRUD, donc a des points d'entrée orienté "entité" et gestion de ressources. Alors que l'approche UseCase est plutôt fonctionnel, donc en realité plus proche du CQRS. C'est pour ça qu'on se retrouve avec des usecases bizarre fonctionnellement, comme l'ensemble des Get.
@@ -43,9 +41,7 @@ Transition : Malgré l'importance de problème, on va se focaliser sur les erreu
 
 [NOTE.speaker]
 ====
-[YSC] +
-
-Dérouler les steps
+*[YSC]* - Dérouler les steps
 
 On va aborder ces catégories une par une
 

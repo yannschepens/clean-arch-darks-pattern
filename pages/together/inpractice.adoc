@@ -3,9 +3,8 @@
 
 [NOTE.speaker]
 ====
-[YSC] +
-
-* On va reprendre notre exemple qui nous suit depuis le début
+*[YSC]*
+On va reprendre notre exemple qui nous suit depuis le début
 ====
 
 [.together-background]
@@ -16,7 +15,7 @@
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]*
 
 * Allez go
 * Transition : on commence par prendre une base
@@ -47,29 +46,30 @@ package business {
     ConcreteProductDataCopier -down-> ProductRepository: use to store product
     Product<. ProductRepository: handle
 }
-package spi {
+package serverside {
     class DBProductRepositoryFacade{}
     class ORMProductRepository{}
     DBProductRepositoryFacade -|> ProductRepository
     DBProductRepositoryFacade --> ORMProductRepository : use
 }
-package httpapi {
-    class ProductHttpController {}
-    ProductHttpController --> ProductDataCopier
-}
-package commandlineapi {
-    class ProductCommandLineController {}
-    ProductCommandLineController --> ProductDataCopier
+package userside {
+    package http {
+        class ProductHttpController {}
+        ProductHttpController --> ProductDataCopier
+    }
+    package commandlineapi {
+        class ProductCommandLineController {}
+        ProductCommandLineController --> ProductDataCopier
+    }
 }
 ....
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
+On part de l'hexa car l'architecture est plus flexible et il sera plus simple d'ajouter des couches que d'en virer.
 
-* On part de l'hexa car l'architecture est plus flexible et il sera plus simple d'ajouter des couches que d'en virer.
-
-* Transition : on va rajouter un découpage au core
+Transition : on va rajouter un découpage au core
 ====
 
 [.together-background]
@@ -81,8 +81,7 @@ package commandlineapi {
 
 [NOTE.speaker]
 ====
-[YSC] +
-
+*[YSC]*
 
 * Ici, le but de nous permettre de garder le business en pur langage sans framework.
 * Business en pure code
@@ -133,7 +132,7 @@ package application {
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]*
 
 * Ca reste très complexe, mais on va pouvoir virer des trucs :
 ** L'interface sur le business, inutile
@@ -180,14 +179,14 @@ package application {
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]*
 
 * On allège le pattern, mais on garde la séparation entre les deux.
 * Si on enlève ça, on se retrouve
 ** Soit à faire le lien dans les controller, mauvaise pratique et mauvaise idée
 ** Soit on va rajouter une couche pour faire communiquer les deux, donc ça revient à une nouvelle couche de service de toute façon.
 
-* L'autre point interessant, c'est qu'on va pouvoir utiliser des notions/outils du framework dans une couche "applicative" sans toucher au métier, mais sans le laisser dans la partie API ou SPI.
+* L'autre point interessant, c'est qu'on va pouvoir utiliser des notions/outils du framework dans une couche "applicative" sans toucher au métier, mais sans le laisser dans la partie userside ou serverside.
 
 * Transition : Et le fait de reprendre cette découpe amène un second point plutôt interessant., je laisse Nico prendre le relai
 ====
@@ -206,7 +205,7 @@ package application {
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]*
 
 * La notion de use case réapparait
 * Ok, on a dit que pour du CRUD c'était pas ouf
@@ -226,7 +225,7 @@ Transition : et ça a un autre avantage, interessant d'un point de vue technique
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]*
 
 * On peut se permettre d'avoir une découpe avec une approche domain dans la partie business sans impacter l'application.
 * Garder l'approche "l'application a un but" et elles peut s'appuyer sur plusieurs domaines métier
@@ -260,25 +259,27 @@ package business {
     ConcreteProductDataCopier -down-> ProductRepository: use to store product
     Product<. ProductRepository: handle
 }
-package spi {
+package serverside {
     class DBProductRepositoryFacade{}
     class ORMProductRepository{}
     DBProductRepositoryFacade -|> ProductRepository
     DBProductRepositoryFacade --> ORMProductRepository : use
 }
-package httpapi {
-    class ProductHttpController {}
-    ProductHttpController --> ProductDataCopier
-}
-package commandlineapi {
-    class ProductCommandLineController {}
-    ProductCommandLineController --> ProductDataCopier
+package userside {
+    package http {
+        class ProductHttpController {}
+        ProductHttpController --> ProductDataCopier
+    }
+    package commandline {
+        class ProductCommandLineController {}
+        ProductCommandLineController --> ProductDataCopier
+    }
 }
 ....
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 
 * Si on reprend notre archi hexagonale standard
 * Et si on veut ajouter une nouvelle notion
@@ -338,7 +339,7 @@ package commandlineapi {
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 
 * On rajoute un objet Catalog et son item
 ** Oui, je ne vais pas expliquer pourquoi on utilise pas l'object product directement, sinon on va rentrer dans une conf sur le DDD ou le S de SOLID
@@ -402,7 +403,7 @@ package commandlineapi {
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * On peut le sortir dans un autre package business
 * Mais dans ce cas :
@@ -458,7 +459,7 @@ package application {
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * C'est le use case qui orchestre les appels, sans polluer les controllers ni les business
 * On peut même lui faire porter l'intention d'une ACL avec la conversion du product vers le catalog item.
@@ -529,7 +530,7 @@ package commandlineapi {
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * On a pu rebrancher les controllers sans aucun souci au use case
 * On voit bien, ici la position centrale de cette couche qui represente vraiment côté orchestration des couches métiers au service de l'application et donc des utilisateurs <= C'est trop beau comme phrase
@@ -546,7 +547,7 @@ Transition : Pour le reste, on ne va pas rajouter de couche mais quand même que
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 
 * On va permettre l'usage des annotations dans la couche API et SPI
 * MAIS
@@ -560,7 +561,7 @@ Transition : Pour le reste, on ne va pas rajouter de couche mais quand même que
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 
 * Si on peut éviter de mettre du code du framework dans le code, ça reste mieux, même si on ne se l'interdit pas.
 * A votre experience de juger
@@ -573,7 +574,7 @@ TODO : exemple
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 
 * Serieusement, vous trouvez ça serieux et clair ?
 * Moi, non
@@ -586,7 +587,7 @@ Transition : mais surtout
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 
 * Les 12 factors app demandent à ce que l'application puisse être configuré de l'exterieur
 * Donc moins votre conf sera profonde dans les couches, plus facile elle sera identifiable et surchargeable
@@ -601,7 +602,7 @@ TODO : exemple d'un fichier de conf avec les routes
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 
 * Il sera plus facile de la centraliser à un endroit spécifique et hors code
 * Exemple typique :
@@ -616,7 +617,7 @@ Transition : Bref, ça a pas mal d'avantages, et Yann a un dernier point à abor
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * Utiliser vos object du core, quand vous le pouvez
 * Rester intelligent quand même.
@@ -631,7 +632,7 @@ Transition : D'un point de vue code défensif, ça donne quoi Nico
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 
 Transition : Bon, on pourrait débattre des heures autour de comment faire tout ça correctement, mais il est l'heure de conclure. Thomas
 

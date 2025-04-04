@@ -6,7 +6,7 @@ image::clean-archi/clean-archi-book.jpg[]
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]*
 
 * Ecrit par Robert C. Martin (aka Uncle Bob).
 * Article de blog en 2012 : https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
@@ -24,7 +24,7 @@ image::clean-archi/clean-archi-book.jpg[]
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]*
 
 * Attention, on a pas lu le livre
 * Mais
@@ -46,7 +46,7 @@ Pour la majorité d'entre nous, nous travaillons sur des applications web...
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 Attention, dans nos jobs, on adresse une toute toute toute petite partie du monde développement.
 Sur un cas d'usage très particulier.
 
@@ -70,7 +70,7 @@ La mise en pratique
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]*
 
 Deux aspects à bien différencier :::
 Nous vous parlerons de pratiques "By the book" +

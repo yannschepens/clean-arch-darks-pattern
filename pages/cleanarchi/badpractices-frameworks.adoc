@@ -3,7 +3,7 @@
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]*
 
 * Pour rappel, la clean archi n'est pas une archi dédié au web, c'est une approche du génie logiciel général.
 * Et globalement, nos frameworks web sont spécialisés dans les MVC et dans la gestion d'échanges synchrones en mode client serveur (donc requètes <-> réponses), c'est un cas particulier dans le monde du développement logiciel.
@@ -19,7 +19,7 @@
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]*
 
 * Dans la théorie, les layers interface adapters, application et domaine ne doivent pas être dépendant du framework mais peut exploiter le langage à fond.
 * Ce qui sous-entendu : Pas d'annotations framework dans les classes, et je répère framework, on peut s'appuyer sur le langage.
@@ -31,7 +31,7 @@
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]*
 
 * Avec spring, ça va, même si, avec l'application du pattern presenter, on ressort des trucs couches basses du framework, alors qu'on a pas trop l'habitude et qu'on sort des cas d'usage habituelle.
 ====

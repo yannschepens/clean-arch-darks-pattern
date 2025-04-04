@@ -5,7 +5,7 @@ image::_all/abeille.png[Une abeille dans une alvéole]
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 include::../story.adoc[tag=accueil]
 ====
 
@@ -16,7 +16,7 @@ image::_all/alveoles-coule.png[Des alvéoles qui fondent]
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 include::../story.adoc[tag=indésirable]
 ====
 
@@ -27,7 +27,7 @@ image::_all/cercles.png[Cercles concentriques]
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]* +
 include::../story.adoc[tag=clean]
 ====
 
@@ -36,7 +36,7 @@ include::../story.adoc[tag=clean]
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 include::../story.adoc[tag=participé]
 ====
 
@@ -69,7 +69,7 @@ image::intro/thomas.png[logos-thomas]
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 include::../story.adoc[tag=thomas]
 ====
 
@@ -102,7 +102,7 @@ image::intro/yann-logos.png[logos-yann]
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]* +
 include::../story.adoc[tag=yann]
 
 * Tech lead Onepoint depuis 3 ans
@@ -143,7 +143,7 @@ image::intro/nico.png[logos-nico]
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 include::../story.adoc[tag=nico]
 ====
 
@@ -157,7 +157,7 @@ include::../story.adoc[tag=nico]
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]* +
 Mais avant tout, nous avons quelques points à clarifier :
 
 * On fait des API Rest, donc nos observations sont applicables dans ce context, et on vous précisera à quel point ce contexte est important.
@@ -171,6 +171,6 @@ Mais avant tout, nous avons quelques points à clarifier :
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 include::../story.adoc[tag=go]
 ====

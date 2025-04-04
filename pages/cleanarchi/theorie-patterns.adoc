@@ -5,7 +5,7 @@ image::clean-archi/clean-archi.png[]
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 Le schéma le plus connu. On va le reprendre en détails.
 
 Mais avant, il faut comprendre quelques patterns d'archi important sur lequels sont basé la clean archi.
@@ -28,7 +28,7 @@ Ceci dit, continuons.
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 Au nombre de 4, ce sont les bases principales pour le développement, la création et compréhension de la clean archi. C'est un peu la base de la clean archi.
 
 * Hexagonal architecture / Onion architecture
@@ -46,7 +46,7 @@ image::clean-archi/onion.png[]
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 Par contre, en ce qui concerne l'archi hexa, nous entrerons dans les détails un peu plus tard, +
 Dans l'immédiat, retenons que c'est une organisation qui, comme le Domain Driven Design, vise à remettre le code métier au centre.
 
@@ -89,7 +89,7 @@ Service -> Repository: "Use to store data"
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 C'est un model MVC concret et globalement utilisé. Pas le MVC d'école
 
 Explication du schema en partant du front controller à base de "dépend de l'implementation de".
@@ -126,7 +126,7 @@ Business -> DataAccess: depends on
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 Si on suit la suite des dépendances, on voit que tout dépend de l'implémentation du DataAccess (les ORM globalement).
 
 On va chercher à remettre le business au centre, pour plein de bonne raison, mais on va partir du principe dans cette présentation que vous en êtes convaincu.
@@ -157,7 +157,7 @@ image::clean-archi/hexa-onion.png[width=60%]
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 Voici globalement l'approche de l'architecture en onion.
 
 On va s'appuyer sur l'inversion de dépendances pour casser la dépendance du coeur vers l'access aux données.
@@ -212,7 +212,7 @@ Repository .|> DataAccessInterface
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 Concrètement, ça donne ça, on voit qu'on pose de l'inversion de dépendances entre les couches.
 
 Explication du schéma en partant du front controller.
@@ -231,7 +231,8 @@ __"Your architectures should tell readers about the system, not about the framew
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]* +
+
 * On nomme les choses pour comprendre de quoi il s'agit et ce qu'elles font
 
 Et Yann rajouterait même un élément supplémentaire...
@@ -244,7 +245,7 @@ __"Your architectures should tell readers about the system, not about the framew
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]* +
 Le nommage doit être fonctionnel et adapté à la couche d'abstraction. Si vous avez besoin d'être technique, c'est que ce n'est pas clair ou que ça doit aller dans la documentation.
 
 Transition : l'aspect screaming peut s'appliquer dans au moins 2 aspects du code
@@ -272,7 +273,7 @@ package ScreamingNaming {
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]* +
 
 D'abord dans le nommage des classes.
 
@@ -314,7 +315,7 @@ package ScreamingNaming {
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 
 Ici, on va essayer de donner du sens fonctionnel à nos packages. L'idée est de savoir, sans ouvrir le code de quoi traite ce qu'il y a dedans.
 
@@ -338,7 +339,7 @@ Et pourtant la complexité arrive...
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 DCI, c'est pas vraiment un pattern, c'est plutôt un paradygm, une façon d'aborder la conception
 
 Data, context and interaction
@@ -392,7 +393,7 @@ ProductRepository ..> Product: manipulate
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * Exemple avec un côté repository
 ** Un object domaine et le repo qui va avec pour la persistence
@@ -431,7 +432,7 @@ ProductRepository ..> Product: manipulate
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * On va donner des role à notre produit, un "sens" dans le contexte de la persistence
 * Approche role based : On spécifie le role du produit dans ce contexte
@@ -477,7 +478,7 @@ Product ..|> CreatableProduct
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * En poussant le bouchon un peu loin et surtout en évitant de dupliquer des objets. On peut mettre poser des interfaces.
 * On arrive à paradygm où le contract based development est orienté role/action. Donc sur un aspect vraiment fonctionnel et qui défini exactement à quoi, ou ce qu'est l'object et à quoi il sert dans ce contexte.
@@ -490,7 +491,7 @@ Transition : Fin de la digression, revenons au DCI
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 Globalement, ce qu'on en comprend :
 
@@ -508,7 +509,7 @@ Transition : DCI comprend 3 concepts, Data, Context et Interaction, commençons 
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * La partie data :c'est globalement le métier pur avec sa modélisation (au sens conceptuelle) de la réalité. Avec ses entités et ses algorithmes métiers.
 
@@ -525,7 +526,7 @@ Transition : On va plutôt se concentrer sur les deux autres éléments, dont le
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 Le paradigme est assez clair cette partie :
 
@@ -557,7 +558,7 @@ ProductCopier ..> Product: Product with role : target
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 Ici, on a un classe qui copie les données d'un produit dans un autre avec des règles métier spécifique
 
@@ -593,7 +594,7 @@ ProductCopier ..> TargetProduct: Product with role : target
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * En plus du nommage, on peut orienter la conception avec le concept de role en utilisant des interfaces comme contract
 * On passe du nommage simple avec un vrai contract
@@ -633,7 +634,7 @@ ProductCopier ..> TargetProduct: Product with role : target
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * Si on reprend les principes de l'onion : Les flèches/dépendances vont dans le mauvais sens. Le coeur devient dépendant des services .
 
@@ -677,7 +678,7 @@ ProductProxy --|> Product
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * On peut mettre un proxy pour gérer. Soit en composition, soit en héritage.
 
@@ -694,7 +695,7 @@ Transition : Bref, on commence à voir le bordel que ça peut être. Mais passon
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * De ma compréhension, c'est l'approche Use case.
 * On reste sur nommage à première vue
@@ -726,7 +727,7 @@ Services ..> Interaction: On donne un "sens" au service
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 On reprend notre exemple des données d'un produit qu'on peut copier vers sur un autre.
 
@@ -750,7 +751,7 @@ Transition : Bref, on a en a fini avec la DCI, pour récapituler
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 Lire les slides
 
@@ -766,7 +767,7 @@ Transition : Normalement, c'est plus clair maintenant, passons au suivant. Le pa
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * "On déroule les steps du slide"
 * Source https://fr.wikipedia.org/wiki/Entity-control-boundary
@@ -785,7 +786,7 @@ Transition : Dans la définition, on parle de role regardons les
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * Définition et explication wikipedia : qu'on ne va pas lire, chaque phrase est trop complexe à comprendre tel quel
 
@@ -846,7 +847,7 @@ Control <-> Entity: communicate
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * Diagramme de type déploiement pour la réprésentation officielle du pattern (on utilise les idéogrammes officiels de la doc)
 * Diagramme de type classe pour voir explicitement ce que ça donne
@@ -898,7 +899,7 @@ GetProduct -> Product
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * Décrire chaque élément en fonction de son role.
 
@@ -916,7 +917,7 @@ La structure et le découpage des différentes couches de la clean archi découl
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 Lire le texte
 
 Transition : on a presque fini de revoir les pattern principaux, on y est presque, mais d'abord un petit pas de côté. Allez j'arrète et laisse la main Thomas.
@@ -931,7 +932,7 @@ Transition : on a presque fini de revoir les pattern principaux, on y est presqu
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]* +
 
 L'implication de DDD est sur l'approche théorique pas pratique.
 
@@ -960,7 +961,7 @@ https://redis.io/glossary/domain-driven-design-ddd/
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]* +
 Alors malheureusement, nous n'auront pas le temps de rentrer dans les détails.
 
 Les patterns stratégiques du DDD sont complétement applicables à la clean archi
@@ -975,7 +976,7 @@ Les patterns stratégiques du DDD sont complétement applicables à la clean arc
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]* +
 Et les patterns tactiques...
 
 Mais ici, le but est de vous mettre en avant qu'une clean archi étant orienté Métier, et plus précisément Domaine (Bounded Context), c'est un complément indispensable dans vos conceptions si vous voulez tendre vers les clean archi.

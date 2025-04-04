@@ -9,7 +9,7 @@
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 
 * Déroule les steps, en mode = La théorie, la pratique, les avantages inconvénients des deux
 
@@ -24,7 +24,7 @@ Transition : D'autres messages à faire passer, Yann ?
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]*
 
 * En aucun cas, un pattern ne devrait être une obligation
 * C'est un outil de réalisation et de conception
@@ -40,7 +40,7 @@ Transition : Et ces outils
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * Faites votre veille, soyez curieux et non obtus.
 * Restez humble
@@ -55,7 +55,7 @@ Transition : tout ça pour...
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * Plus vous aurez d'outils dans votre malette, plus vous aurez des solutions aux problématiques auquel vous aurez à faire.
 * La connaissance théorie nous permet de ne pas réinventer la roue et d'être plus efficient.
@@ -67,7 +67,7 @@ Transition : Mais surtout
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 
 ====

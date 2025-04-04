@@ -3,8 +3,7 @@
 
 [NOTE.speaker]
 ====
-[TBL] +
-
+*[TBL]* +
 Il y a pas mal mauvaise pratique en hexa qu'on a déjà vu en sur les mauvaises pratiques clean, donc on ne va pas revenir dessus.
 
 Donc, on va plutôt prendre une approche par comparaison, avantage/inconvenient.
@@ -20,7 +19,7 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]* +
 
 * L'obligation de ne pas traverser les couches, vers l'interieur toujours, disparait.
 * Donc, on peut se permettre d'utiliser les objets du modèle
@@ -32,7 +31,7 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]* +
 
 * Alléluia !
 * On peut redonner la main à nos controllers
@@ -44,7 +43,7 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]* +
 
 * On va pouvoir réutiliser notre framework : WOUHOU
 * Plus précisément, on va pouvoir l'utiliser dans les couches adapters, qui portent entre autre les controllers.
@@ -57,7 +56,7 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]* +
 
 * En revenant de la clean archi, c'est sur que l'archi hexa est plus simple à lire et demande moins de mapping inter couche
 * Moins de question à la conception et moins d'erreurs possibles.
@@ -68,7 +67,7 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]* +
 
 * Au revoir Screaming by the book !
 * L'approche hexagonale est plutôt orienté technique donc, on peut poser des bases réutilisables
@@ -84,7 +83,7 @@ Transition : Voyons les inconvénients ou pertes par rapport à la clean.
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * Et oui, inconvénient aussi.
 * Autant en clean archi, on avait une dépendance entre deux couches maximum.
@@ -101,7 +100,7 @@ TODO: Je (NGI) suis pas du tout d'accord avec ça !
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * La disparation des use case est, à mon sens, une perte assez importante.
 * Malgré tout, cette couche donnait du sens et surtout du lien entre le metier et le code.
@@ -113,7 +112,7 @@ TODO: Je (NGI) suis pas du tout d'accord avec ça !
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * Dans le cas d'application qui porte beaucoup de règles métier, ou des algorithmes "forts", cette séparation était la bienvenue.
 * L'isolation du code "d'entreprise", même si elle entraine beaucoup de débat sur la localisation du code, permet de bien différencier les deux et d'amener des discussions avec les POs et aux organes métiers.
@@ -125,7 +124,7 @@ TODO: Je (NGI) suis pas du tout d'accord avec ça !
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * On remet des liaisons fortes avec le framework sur la partie stockage et la partie point d'entrée (au sens controller).
 * Donc, on doit se caler sur les pratiques du framework pour organiser et concevoir son code sur les couches userside serverside.
@@ -137,7 +136,7 @@ TODO: Je (NGI) suis pas du tout d'accord avec ça !
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * Globalement, on gagne en flexibilité mais on perd en robustesse.
 * Chose qui n'est pas une surprise, c'est le but de la clean archi.

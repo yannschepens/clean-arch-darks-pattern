@@ -5,7 +5,7 @@ image::clean-archi/clean-archi-layered-step-5.png[]
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 On oublie souvent ce petit schéma +
 Son role dans les principes BCE : Boundary
 
@@ -58,14 +58,12 @@ package after {
 
 [NOTE.speaker]
 ====
-[YSC] +
-
+*[YSC]* +
 Use case input port : l'interface du Use case
 
 Avant : ce qu'on a jusqu'à maintenant
 
-Après :
-On va appliquer tel quel le pattern port adapter pour décorreler les deux couches.
+Après : On va appliquer tel quel le pattern port adapter pour décorreler les deux couches.
 
 Honnetement, hormis l'aspect décorrelation et abstraction, j'ai toujours du mal avec l'interet de briser cette relation forte.
 
@@ -93,7 +91,7 @@ Transition : partie suivante : l'interactor
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]*
 
 * C'est l'implémentation du use case
 * Changement de paradigme par rapport à nos habitudes =>
@@ -136,11 +134,10 @@ Controller -> "Use Case": call
 
 [NOTE.speaker]
 ====
-[YSC] +
-
+*[YSC]* +
 Lire les deux schémas avec un avant/après
 
-* Globalement, on applique le pattern presenter.
+Globalement, on applique le pattern presenter.
 
 Transition : maintenant qu'on a vu l'interactor, il est temps de se pencher sur ce fameux presenter
 ====
@@ -150,8 +147,7 @@ Transition : maintenant qu'on a vu l'interactor, il est temps de se pencher sur 
 
 [NOTE.speaker]
 ====
-[YSC] +
-
+*[YSC]* +
 C'est globalement le pattern presenter, prenons le temps de regarder ce qu'il fait.
 
 La pattern presenter permet de décorreler la donnée de son affichage et la façon dont elle est affiché/distribuer.
@@ -179,7 +175,7 @@ DataPresenter <|.. InMessageQueuePresenter
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]*
 
 * On peut utiliser ce pattern pour avoir plusieurs formats de sortie
 * Mais aussi sur des moyens de sortie différents, why not ?!
@@ -207,7 +203,7 @@ DataPresenter <|.. JSONOnlyIdsDataPresenter
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]*
 
 * Expliquer succintement le schéma
 * Il peut permettre On peut aussi l'utiliser pour modifier les données qui sortent en fonction des demandes.
@@ -240,8 +236,7 @@ Inutile dans la plupart de nos cas
 
 [NOTE.speaker]
 ====
-[YSC] +
-
+*[YSC]* +
 Bref, c'était une rapide présentation du pattern presenter
 
 Transition : Revenons sur notre flow de control et la partie output port avec la mise en place de structure de code
@@ -272,7 +267,7 @@ package api {
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 On voit bien sur le schéma que la presentation est du rôle de de l'application et non pas de la couche interface adapter (api).
 
@@ -314,7 +309,7 @@ package api {
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 On rajoute nos deux implémentation, une en JSON pour le controller rest et un avec un format adapté (text) pour la partie ligne de commande.
 
@@ -328,7 +323,7 @@ Transition : Voyons l'implem' du flow de control, Thomas, bon courage !
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]* +
 
 
 * Mise en place du branchement avec les controllers et le framework
@@ -425,7 +420,7 @@ package infrastructure-api {
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 Honnetement, ce schéma est inexploitable. Je l'affiche juste pour montrer la complexité applicative lié à un appel REST et une ligne de commande.
 
@@ -444,7 +439,7 @@ Transition : Et tout ça pour ....
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 Relire le besoin.
 
@@ -460,7 +455,7 @@ Transition : si on prend quelques métriques, ça donne quoi .
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 Imaginez avec les tests unitaires !
 
@@ -481,7 +476,7 @@ Transition : Mais surtout
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * On l'a dit plus tôt, les patterns d'archi ne parlent pas d'organisation de code
 

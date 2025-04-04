@@ -5,9 +5,9 @@ TODO : image de secte
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]*
 
-Transition : alors Thomas, qu'a-tu pensé de cette implémentation ?
+Transition : alors Thomas, qu'as-tu pensé de cette implémentation ?
 ====
 
 [%notitle,role="cleanarch-background"]
@@ -99,7 +99,7 @@ package infrastructure-api {
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]* +
 Comme tout pattern, il a des cas d'usages ! +
 Vous avez pu constater la complexité de sa mise en œuvre, imaginez la maintenance avec une équipe réduite ou peu formée.
 
@@ -115,7 +115,7 @@ Pour nos cas d'utilisation c'est souvent : ::
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]* +
 Si votre besoin, c'est un CRUD REST pour un micro/macro services, faites du MVC. Aucun interet d'utiliser une archi aussi compliqué.
 
 Vous allez pourrir votre parc applicatif en mettant de la clean arch partout.
@@ -126,7 +126,7 @@ Vous allez pourrir votre parc applicatif en mettant de la clean arch partout.
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]* +
 Le pattern presenter est hyper intéressant.
 Il est cependant adapté à des cas où avez besoin de faire plusieurs types/format de retours. + Et il peut vous empecher de vous appuyer sur vos frameworks !
 
@@ -179,7 +179,7 @@ Controller -> EntiteDTO
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]*
 
 * Le BCE implique des règles qui interdisent de faire traverser les objects de couche en couche.
 * Ça implique de ne pas pouvoir faire transiter les objects du cœur vers l'extérieur
@@ -195,7 +195,7 @@ TODO : illustration anémique
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 
 Les entités anémiques, c'est très bien quand il y a des DTO ou des transferts inter-couche, mais faite de l'objet en fait ! +
 Vos entités métiers peuvent et doivent porter leur logique et algorithmes métiers.
@@ -208,7 +208,7 @@ TODO : illustration jackson pollock
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 
 C'est un défi pour toute archi applicatif, mais ici, la clean archi est déjà assez complexe comme ça. +
 Évitez les excès de zèle dans la découpe. Garder YAGNI et KISS en tête.
@@ -223,7 +223,7 @@ TODO : illustration maxiburger avec trop de truc
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 
 Le mélange de pattern d'architecture ou d'implementation c'est une cascade à reproduire en milieu sécurisé ! +
 On peut s'amuser avec les patterns, mais pour des POCs. +

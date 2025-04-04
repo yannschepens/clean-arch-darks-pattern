@@ -2,8 +2,7 @@
 
 [NOTE.speaker]
 ====
-[YSC] +
-
+*[YSC]* +
 Allez, retour de pause, on s'y colle mais avec quelques choses de plus leger
 
 Transition : Parlons d'une autre architecture,
@@ -18,7 +17,7 @@ Architecture hexagonale
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]*
 
 * Archi hexa
 * On la détaillera dans la suite
@@ -36,9 +35,7 @@ Transition : mais, juste avant quelques précisions sur des choses que vous avez
 
 [NOTE.speaker]
 ====
-[YSC] +
-
-* Déroule les steps
+*[YSC]* - Déroule les steps
 
 Transition : Par contre, dans le fait de choisir entre l'une ou l'autre des architecture, oui, il y a une différence
 
@@ -78,7 +75,7 @@ Transition : Par contre, dans le fait de choisir entre l'une ou l'autre des arch
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * L'approche principale est différente, Clean archi => approche fonctionnelle (via les use case)
 * L'architecture hexagonale est surtout là pour simplifier l'évolutivité, donc plutôt orienté technique

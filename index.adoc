@@ -12,7 +12,7 @@
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 Bonjour à tous et bienvenu dans cette session grand format autour de nos architectures et leurs effets indésirables.
 ====
 

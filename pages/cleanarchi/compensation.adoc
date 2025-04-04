@@ -3,8 +3,7 @@
 
 [NOTE.speaker]
 ====
-[NGI] +
-
+*[NGI]* +
 On a pu voir ensemble tout un tas de problème, ou difficulté lié à la mise en place de la clean archi. Nous ne les traiterons pas un par un mais les approches qu'on va vous fournir les reglerons, ou au moins mitigerons dans leur ensemble.
 
 Transition : commençons par un gros morceau.
@@ -21,7 +20,7 @@ TODO : A integrer avec les bad practices ?
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]*
 
 * Si vous voulez, ou pensez qu'il est indispensable de passer par une clean archi, ou au moins gardez la notion de usecase. Une approche CQRS peut être interessante.
 * A la base, c'est surtout pour avoir une API non bloquante (globalement), mais l'approche Command est plus proche du pattern UseCase
@@ -39,7 +38,7 @@ TODO : A integrer avec les bad practices ?
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]*
 
 * On a vu ensemble l'implémentation by the book de la clean archi. Sur le papier c'est génial, dans la vraie vie, beaucoup moins.
 * Donc n'utilisez que ce qui a du sens pour vous et votre application.
@@ -103,11 +102,10 @@ package api {
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
+Comme je le disais, on ne parle ici de faire n'importe quoi. Mais par exemple, l'implémentation du flow control avec le pattern presenter, alors que vous n'allez renvoyer que du JSON ou à la limite un 200 en synchrone. Est-ce que ça vaut le coup de le garder ? Vu toute la complexité, pas sur.
 
-* Comme je le disais, on ne parle ici de faire n'importe quoi. Mais par exemple, l'implémentation du flow control avec le pattern presenter, alors que vous n'allez renvoyer que du JSON ou à la limite un 200 en synchrone. Est-ce que ça vaut le coup de le garder ? Vu toute la complexité, pas sur.
-
-* Transition : Idem pour un autre point
+Transition : Idem pour un autre point
 ====
 
 [.cleanarch-background]
@@ -157,7 +155,7 @@ package api {
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]*
 
 * L'inversion de dépendance sur le use case, serieux ... Hormis si y'a un vrai pattern strategie avec une modification de use case à la volée ou une volonté très forte de conservation du controller. Je ne vois vraiment pas l'interet.
 * Attention : je ne dis pas qu'il n'y en a pas. Mais dans le cas des applications avec lesquels nous travaillons. Généralement, si on modifie les use case, on touche au controller. Et c'est pas grave
@@ -175,7 +173,7 @@ Transition : On pourrait prendre pas mal de cas comme ça, mais continuons sur u
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]* +
 
 * Franchement, c'est pas assez compliqué comme ça ?
 * Vous voulez vraiment rajouter des couches ?
@@ -199,7 +197,7 @@ Transition : On pourrait prendre pas mal de cas comme ça, mais continuons sur u
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]* +
 
 * Dérouler les steps
 * Serieusement, on ne va pas se passer des annotations du framework dans les controllers, on a trop l'habitude, c'est hyper pratique et facilement maintenable et développable.
@@ -215,7 +213,7 @@ Transition : Un point important pour la suite
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]* +
 
 * Que ce soit pour partir by the book, malgré nos précos Ou se permettre des écards
 * Un fois la stratégie/architecture choisit, il sera difficile d'en sortir sans mettre des verrues partout
@@ -232,7 +230,7 @@ Transition : d'ailleurs sur les choix de conception, Yann ?
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 
 * Comme on l'a dit à plusieurs reprises, une architecture pour un besoin
@@ -250,7 +248,7 @@ Anticorruption layer
 
 [NOTE.speaker]
 ====
-[YSC] +
+*[YSC]* +
 
 * Depuis tout à l'heure, on vous dit surtout d'enlever des couches
 * Ben là on va plutôt vous conseillez d'en rajouter.
@@ -267,7 +265,7 @@ Transition : Et quelques points un peu plus simple mais tout aussi important, Ni
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 
 * Est-ce que j'ai besoin d'en dire plus ?
 * Bon, un peu.
@@ -287,7 +285,7 @@ Transition : Et quelques points un peu plus simple mais tout aussi important, Ni
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 
 Topo sur Yagni
 
@@ -302,7 +300,7 @@ Transition : suivi par son acolyte
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 
 Topo sur Kiss
 
@@ -316,7 +314,7 @@ Dont nos frameworks
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]* +
 
 Ces outils sont là pour nous simplifier la tache, utilisons les.
 

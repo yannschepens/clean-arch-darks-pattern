@@ -6,7 +6,7 @@
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]*
 
 * Ok, on a vu un peu le foutoir que ça peut être
 
@@ -20,19 +20,18 @@
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]*
 
-* Principes du code défensif
+Principes du code défensif
 ====
 
 [.cleanarch-background]
-== Démo ?
+== Démo
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]*
 
-* Demo ?
 ====
 
 [.cleanarch-background]
@@ -40,8 +39,7 @@
 
 [NOTE.speaker]
 ====
-[NGI] +
-
+*[NGI]* +
 Comptez les classes, éléments de code en plus.
 ====
 
@@ -50,7 +48,7 @@ Comptez les classes, éléments de code en plus.
 
 [NOTE.speaker]
 ====
-[NGI] +
+*[NGI]*
 
 * On sort les mauvaises pratiques
 * Globalement, les mauvaises pratiques sont surtout des applications à l'aveugle de la théorie => approche dogmatique

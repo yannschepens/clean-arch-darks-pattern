@@ -3,7 +3,7 @@
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]*
 
 * Parfois oublier des trucs, c'est pas bien grave, ou ça peut être fait à posteriori.
 * Dans le cas, de la clean, ces oublis sont exacerbés
@@ -17,7 +17,7 @@ x 30000
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]*
 
 * Que ce soit avec l'approche théorique ou avec l'exemple
 * Que ce soit d'un point de vue réalisation, conception ou tests
@@ -37,7 +37,7 @@ Transition : ce qui m'emmène sur le point suivant
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]*
 
 * Si vous arrivez dans un projet en clean archi, même si vous connaissez les patterns, vous allez vous retrouver au milieu de dizaines voir centaines de classes qui intéragissent les unes avec les autres.
 * Le code, même si bien écrit, compréhensible et structurer, ne suffira pas.
@@ -50,8 +50,7 @@ Transition : ce qui m'emmène sur le point suivant
 
 [NOTE.speaker]
 ====
-[TBL] +
-
+*[TBL]* +
 The last but not least.
 
 * Posez-vous la question : "Mon équipe va t'elle saisir, comprendre et surtout être capable d'appliquer correctement cette architecture ?"
@@ -63,7 +62,7 @@ The last but not least.
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]*
 
 * Malgré tout ça, on peut mettre en place quelques contremesures et ou protection pour éviter le drame.
 

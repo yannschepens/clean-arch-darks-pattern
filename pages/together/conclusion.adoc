@@ -3,8 +3,7 @@
 
 [NOTE.speaker]
 ====
-[TBL] +
-
+*[TBL]* +
 On arrive enfin à la fin de tout ça, commençons par refaire un point sur cette dernière approchje.
 ====
 
@@ -18,7 +17,7 @@ On arrive enfin à la fin de tout ça, commençons par refaire un point sur cett
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]*
 
 * On a perdu des bouts en chemin, mais lesquels en fait
 * Step 1: Pattern presenter : faites des records et faites des returns dans vos controllers
@@ -43,7 +42,7 @@ Transition : Mais du coup, on a fait quoi ?
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]*
 
 * On va plutôt piocher dans les pattern qui nous paraissent pertinent.
 * Plus globalement, on part d'une hexa pour les avantages techniques, mais on va quand même reprendre certains des 5 paradgym de base de la clean arch car dans nos cas d'usage, ils ont du sens.
@@ -59,7 +58,7 @@ Transition : On pourrait avoir envie de nous traiter d'....
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]*
 
 * Ca pourrait, d'un point de vue théorique
 * Mais de manière pragmatique, autant en maintenance qu'en build, ajuster son architecture en fonction de ses équipes et besoins, ben c'est le boulot d'un architecte.
@@ -74,9 +73,8 @@ Transition : Mais est-ce que ça marche ?
 
 [NOTE.speaker]
 ====
-[TBL] +
-
-* Plutôt oui, mais à vous d'essayer et d'adapter pour trouver l'archi qui correspond à vos besoins.
+*[TBL]* +
+Plutôt oui, mais à vous d'essayer et d'adapter pour trouver l'archi qui correspond à vos besoins.
 
 Transition : une vrai conclusion à tout ça ? Nico
 ====
