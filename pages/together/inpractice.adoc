@@ -317,7 +317,7 @@ package business {
     ConcreteProductDataCopier -left-|> ProductDataCopier
     ConcreteProductDataCopier -down-> ProductRepository: use to store product
     Product<. ProductRepository: handle
-    ProductDataCopier ..> Catalog: update
+    ConcreteProductDataCopier ..> Catalog: update
 }
 package spi {
     class DBProductRepositoryFacade{}
@@ -398,7 +398,7 @@ package commandlineapi {
     ProductCommandLineController --> ProductDataCopier
     ProductCommandLineController ..> Catalog: update
 }
-    ProductDataCopier ..> Catalog: update
+    ConcreteProductDataCopier ..> Catalog: update
 ....
 
 [NOTE.speaker]
