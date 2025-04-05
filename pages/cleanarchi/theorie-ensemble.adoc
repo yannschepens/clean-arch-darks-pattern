@@ -16,7 +16,7 @@ Transition : reprenons les couches une par une avec cette nouvelle compréhensio
 
 [%step]
 * Approche globale : onion/hexagonale
-* Nombre de couche et roles : BCE
+* Nombre de couches, communications et roles : BCE
 * Approche use case : DCI
 * Nommage et orga : Screaming
 * Découpage du coeur et global : DDD
@@ -118,7 +118,7 @@ Transition : Allons voir niveau code ce que ça donne, et c'est Thomas au clavie
 
 [NOTE.speaker]
 ====
-*[NGI]*
+*[TBL]*
 
 * Mise en place de la structure
 * Mise en place du core business

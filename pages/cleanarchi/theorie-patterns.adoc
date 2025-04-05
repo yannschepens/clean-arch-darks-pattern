@@ -930,6 +930,9 @@ Transition : on a presque fini de revoir les pattern principaux, on y est presqu
 * Patterns Stratégiques
 * Patterns Tactiques
 
+[%step]
+Pour plus de détails: https://www.youtube.com/watch?v=HNQJW5iMZgQ[Model Mitosis: ne plus se tromper entre les microservices et le monolithe - Julien Topcu, Josian Chevalier]
+
 [NOTE.speaker]
 ====
 *[TBL]* +
