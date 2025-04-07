@@ -11,7 +11,7 @@ Transition : alors Thomas, qu'as-tu pensé de cette implémentation ?
 ====
 
 [%notitle,role="cleanarch-background"]
-== Application de la théorie brute
+== 1. Application de la théorie brute
 
 [plantuml]
 ....
@@ -111,7 +111,7 @@ Pour nos cas d'utilisation c'est souvent : ::
 ====
 
 [.cleanarch-background]
-== Une architecture par défaut ?
+== 2. Une architecture par défaut ?
 
 [NOTE.speaker]
 ====
@@ -122,7 +122,7 @@ Vous allez pourrir votre parc applicatif en mettant de la clean arch partout.
 ====
 
 [.cleanarch-background]
-== Le pattern presenter et le flow de control
+== 3. Le pattern presenter et le flow de control
 
 [NOTE.speaker]
 ====
@@ -136,7 +136,7 @@ Transition : Mais si ça s'arrêtait là...
 ====
 
 [.cleanarch-background]
-== L'enfer des mappers ?
+== 4. L'enfer des mappers ?
 
 |===
 a|
@@ -189,7 +189,7 @@ Controller -> EntiteDTO
 ====
 
 [.cleanarch-background]
-== Quid des entités anémiques ?
+== 5. Quid des entités anémiques ?
 
 TODO : illustration anémique
 
@@ -217,7 +217,7 @@ C'est un défi pour toute archi applicatif, mais ici, la clean archi est déjà 
 ====
 
 [.cleanarch-background]
-== Attention aux mélanges
+== 6. Attention aux mélanges
 
 TODO : illustration maxiburger avec trop de truc
 

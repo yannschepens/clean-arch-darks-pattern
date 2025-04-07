@@ -8,7 +8,7 @@ On va surtout parler d'erreur d'application de l'architecture, plutôt sur les a
 ====
 
 [.cleanarch-background]
-== Utiliser un nommage technique et non fonctionnel
+== 1. Utiliser un nommage technique et non fonctionnel
 
 [source, shellscript]
 ....
@@ -39,7 +39,7 @@ On va surtout parler d'erreur d'application de l'architecture, plutôt sur les a
 ====
 
 [.cleanarch-background]
-== Appliquer les patterns à moitié ou en inter couche
+== 2. Appliquer les patterns à moitié ou en inter couche
 
 [%step]
 * Les entités avec les annotations dans le domaine
@@ -56,7 +56,7 @@ On va surtout parler d'erreur d'application de l'architecture, plutôt sur les a
 ====
 
 [.cleanarch-background]
-== Ne pas se protéger des débordements de couche
+== 3. Ne pas se protéger des débordements de couche
 
 [%step]
 * Blocage par module
@@ -74,7 +74,7 @@ On va surtout parler d'erreur d'application de l'architecture, plutôt sur les a
 ====
 
 [.cleanarch-background]
-== Chaque erreur entraine une charge considérable de correction
+== 4. Chaque erreur entraine une charge considérable de correction
 
 [NOTE.speaker]
 ====

@@ -8,7 +8,7 @@
 ====
 
 [.cleanarch-background]
-== Se tromper de couche
+== 1. Se tromper de couche
 
 
 
@@ -21,7 +21,7 @@
 ====
 
 [.cleanarch-background]
-== Avoir un standard clean arch
+== 2. Avoir un standard clean arch
 
 [NOTE.speaker]
 ====
@@ -32,7 +32,7 @@
 ====
 
 [.cleanarch-background]
-== Attention à la gestion d'erreur
+== 3. Attention à la gestion d'erreur
 
 [NOTE.speaker]
 ====
@@ -47,7 +47,7 @@
 ====
 
 [.cleanarch-background]
-== Confondre code défensif et l'application du pattern
+== 4. Confondre code défensif et l'application du pattern
 
 [NOTE.speaker]
 ====
@@ -59,7 +59,7 @@ Un des plus gros sujet de débat entre Nico et Yann.
 ====
 
 [.cleanarch-background]
-== Attention avec le DDD et le niveau d'isolation
+== 5. Attention avec le DDD et le niveau d'isolation
 
 [plantuml]
 .Component

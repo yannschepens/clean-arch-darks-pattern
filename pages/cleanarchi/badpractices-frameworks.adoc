@@ -11,7 +11,7 @@
 ====
 
 [.cleanarch-background]
-== Ne pas utiliser les services ou refaire ce que propose le framework
+== 1. Ne pas utiliser les services ou refaire ce que propose le framework
 
 * Ajout d'un truc de chargement des services : un enfer
 * Les mécanismes d'injection de dépendances
@@ -27,7 +27,7 @@
 ====
 
 [.cleanarch-background]
-== Tordre le framework
+== 2. Tordre le framework
 
 [NOTE.speaker]
 ====
