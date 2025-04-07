@@ -1,0 +1,43 @@
+@startuml
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+    interface ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+    class CatalogItem {}
+    class Catalog {
+        public void updateCatalogForProduct(CatalogItem)
+    }
+    Catalog -> CatalogItem
+
+    class ConcreteProductDataCopier {}
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ConcreteProductDataCopier ..> Product: handle
+    ConcreteProductDataCopier -left-|> ProductDataCopier
+    ConcreteProductDataCopier -down-> ProductRepository: use to store product
+    Product<. ProductRepository: handle
+    ConcreteProductDataCopier ..> Catalog: update
+}
+package spi {
+    class DBProductRepositoryFacade{}
+    class ORMProductRepository{}
+    DBProductRepositoryFacade -|> ProductRepository
+    DBProductRepositoryFacade --> ORMProductRepository : use
+}
+package httpapi {
+    class ProductHttpController {}
+    ProductHttpController --> ProductDataCopier
+    ProductHttpController ..> Catalog: update
+}
+package commandlineapi {
+    class ProductCommandLineController {}
+    ProductCommandLineController --> ProductDataCopier
+    ProductCommandLineController ..> Catalog: update
+}
+@enduml

@@ -1,0 +1,9 @@
+@startuml
+package business {
+    interface Service {}
+}
+package userside {
+    class HTTPController {}
+    HTTPController -> Service
+}
+@enduml

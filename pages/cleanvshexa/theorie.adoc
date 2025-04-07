@@ -51,24 +51,7 @@ NOTE : Rassurez-vous, on ne pas passer autant de temps que sur la clean archi.
 
 [plantuml]
 ....
-
-
-package business {
-    interface BusinessUserSideInterface {}
-    class Business {}
-    interface BusinessServerSideInterface {}
-    BusinessUserSideInterface <|-- Business
-    Business -> BusinessServerSideInterface
-}
-package userside {
-    class UserClass {}
-    BusinessUserSideInterface <-up- UserClass : use
-}
-package serverside {
-    class ServerClass {}
-    BusinessServerSideInterface <|- ServerClass: implement
-}
-
+include::{plantumldir}cleanvshexa/hexa.puml[]
 ....
 
 [NOTE.speaker]
@@ -88,8 +71,7 @@ Transition : Regardons un peu chaque couche en reprenant mon exemple
 
 [plantuml]
 ....
-:User: -> (Copier les données d'un produit dans un autre) : HTTP
-:User: -> (Copier les données d'un produit dans un autre) : Command line
+include::{plantumldir}sample/case.puml[]
 ....
 
 [NOTE.speaker]
@@ -109,25 +91,7 @@ Transition : ça donnerait quoi en hexa ?
 
 [plantuml]
 ....
-package business {
-    class Product {
-        public Product();
-        public bool canBeCopied();
-    }
-    interface ProductDataCopier {
-        public void copyProductData(Product, Product);
-    }
-
-    class ConcreteProductDataCopier {}
-
-    interface ProductRepository {
-        public persist(Product)
-    }
-    ConcreteProductDataCopier ..> Product: handle
-    ConcreteProductDataCopier -left-|> ProductDataCopier
-    ConcreteProductDataCopier -down-> ProductRepository: use to store product
-    Product<. ProductRepository: handle
-}
+include::{plantumldir}cleanvshexa/core.puml[]
 ....
 
 [NOTE.speaker]
@@ -149,9 +113,7 @@ Transition : très bien, notre metier est prêt, commençons par brancher la par
 
 [plantuml]
 ....
-package serverside {
-    class DBProductRepository{}
-}
+include::{plantumldir}cleanvshexa/server.puml[]
 ....
 
 [NOTE.speaker]
@@ -169,29 +131,7 @@ Transition : si on branche ça avec le business, ça donne quoi.
 
 [plantuml]
 ....
-package business {
-    class Product {
-        public Product();
-        public bool canBeCopied();
-    }
-    interface ProductDataCopier {
-        public void copyProductData(Product, Product);
-    }
-
-    class ConcreteProductDataCopier {}
-
-    interface ProductRepository {
-        public persist(Product)
-    }
-    ConcreteProductDataCopier ..> Product: handle
-    ConcreteProductDataCopier -left-|> ProductDataCopier
-    ConcreteProductDataCopier -down-> ProductRepository: use to store product
-    Product<. ProductRepository: handle
-}
-package serverside {
-    class DBProductRepository{}
-    DBProductRepository -|> ProductRepository
-}
+include::{plantumldir}cleanvshexa/core-server.puml[]
 ....
 
 [NOTE.speaker]
@@ -209,31 +149,7 @@ Transition : ça donnerait quelque chose, comme ça
 
 [plantuml]
 ....
-package business {
-    class Product {
-        public Product();
-        public bool canBeCopied();
-    }
-    interface ProductDataCopier {
-        public void copyProductData(Product, Product);
-    }
-
-    class ConcreteProductDataCopier {}
-
-    interface ProductRepository {
-        public persist(Product)
-    }
-    ConcreteProductDataCopier ..> Product: handle
-    ConcreteProductDataCopier -left-|> ProductDataCopier
-    ConcreteProductDataCopier -down-> ProductRepository: use to store product
-    Product<. ProductRepository: handle
-}
-package serverside {
-    class DBProductRepositoryFacade{}
-    class ORMProductRepository{}
-    DBProductRepositoryFacade -|> ProductRepository
-    DBProductRepositoryFacade --> ORMProductRepository : use
-}
+include::{plantumldir}cleanvshexa/core-server-orm.puml[]
 ....
 
 [NOTE.speaker]
@@ -271,12 +187,7 @@ Transition : on va donc faire deux API
 
 [plantuml]
 ....
-package http {
-    class ProductHttpController {}
-}
-package commandline {
-    class ProductCommandLineController {}
-}
+include::{plantumldir}cleanvshexa/user.puml[]
 ....
 
 [NOTE.speaker]
@@ -294,44 +205,7 @@ Transition : Et si on branche le tout ensemble
 
 [plantuml]
 ....
-
-package userside {
-    package http {
-        class ProductHttpController {}
-    }
-    package commandline {
-        class ProductCommandLineController {}
-    }
-}
-package business {
-    interface ProductDataCopier {
-        public void copyProductData(Product, Product);
-    }
-    ProductHttpController -> ProductDataCopier
-    ProductCommandLineController -> ProductDataCopier
-
-    class Product {
-        public Product();
-        public bool canBeCopied();
-    }
-    class ConcreteProductDataCopier {}
-
-
-    interface ProductRepository {
-        public persist(Product)
-    }
-
-    ConcreteProductDataCopier -left|> ProductDataCopier
-    ConcreteProductDataCopier .down.> Product: handle
-    ConcreteProductDataCopier --> ProductRepository: use to store product
-    Product<. ProductRepository: handle
-}
-package serverside {
-    class DBProductRepositoryFacade{}
-    class ORMProductRepository{}
-    DBProductRepositoryFacade -|> ProductRepository
-    DBProductRepositoryFacade --> ORMProductRepository : use
-}
+include::{plantumldir}cleanvshexa/all.puml[]
 ....
 
 [NOTE.speaker]
@@ -368,47 +242,6 @@ Des classes qui utilisent les ports côté userside et des classes qui implémen
 ====
 
 [.hexa-background]
-== Server Side / Secondary Drivers
-
-[cols="2"]
-|===
-a|
-[plantuml]
-....
-package business {
-    interface Port {}
-}
-package serverside {
-    class Adapter {}
-    Adapter -l\|> Port
-}
-....
-a|
-[plantuml]
-....
-package business {
-    interface ObjectRepository {}
-}
-package serverside {
-    class ConcreteRepository {}
-    ConcreteRepository -l\|> ObjectRepository
-}
-....
-|===
-
-[NOTE.speaker]
-====
-*[YSC]* +
-
-* Implémentation franche avec une implémentation Logic, Le port est une interface et on l'implémente avec tout l'outillage technique
-* Aussi appelé Secondary Drivers
-* Exemple classique : Pattern repositories
-* Globalement tout ce qui attrait à la communication sortante vers des systèmes externes
-
-Transition : Et l'autre côté maintenant
-====
-
-[.hexa-background]
 == User Side / Primary Drivers
 
 [cols="2"]
@@ -416,24 +249,12 @@ Transition : Et l'autre côté maintenant
 a|
 [plantuml]
 ....
-package business {
-    interface Port {}
-}
-package userside {
-    class Adapter {}
-    Adapter -> Port
-}
+include::{plantumldir}cleanvshexa/port-adapter/primary.puml[]
 ....
 a|
 [plantuml]
 ....
-package business {
-    interface Service {}
-}
-package userside {
-    class HTTPController {}
-    HTTPController -> Service
-}
+include::{plantumldir}cleanvshexa/port-adapter/primary-concrete.puml[]
 ....
 |===
 
@@ -451,6 +272,35 @@ Transition : une petite vue globale avant de passer à la suite
 ====
 
 [.hexa-background]
+== Server Side / Secondary Drivers
+
+[cols="2"]
+|===
+a|
+[plantuml]
+....
+include::{plantumldir}cleanvshexa/port-adapter/secondary.puml[]
+....
+a|
+[plantuml]
+....
+include::{plantumldir}cleanvshexa/port-adapter/secondary-concrete.puml[]
+....
+|===
+
+[NOTE.speaker]
+====
+*[YSC]* +
+
+* Implémentation franche avec une implémentation Logic, Le port est une interface et on l'implémente avec tout l'outillage technique
+* Aussi appelé Secondary Drivers
+* Exemple classique : Pattern repositories
+* Globalement tout ce qui attrait à la communication sortante vers des systèmes externes
+
+Transition : Et l'autre côté maintenant
+====
+
+[.hexa-background]
 == Vue globale
 
 [cols="2"]
@@ -458,34 +308,12 @@ Transition : une petite vue globale avant de passer à la suite
 a|
 [plantuml]
 ....
-package business {
-    interface SPIPort {}
-    interface APIPort {}
-}
-package userside {
-    class Adapter {}
-    Adapter --> APIPort
-}
-package serverside {
-    class Adapter {}
-    Adapter -l\|> SPIPort
-}
+include::{plantumldir}cleanvshexa/port-adapter/all.puml[]
 ....
 a|
 [plantuml]
 ....
-package business {
-    interface Service {}
-    interface ObjectRepository {}
-}
-package serveride {
-    class ConcreteRepository {}
-    ConcreteRepository -l\|> ObjectRepository
-}
-package userside {
-    class HTTPController {}
-    HTTPController --> Service
-}
+include::{plantumldir}cleanvshexa/port-adapter/all-concrete.puml[]
 ....
 |===
 
@@ -512,132 +340,16 @@ Transition : Malgré tout, on voit pas mal de point commun avec la clean archi. 
 [%notitle,role="hexa-background"]
 == Les points communs avec la clean archi
 
-[cols=2]
-|===
-a|
 [plantuml]
 ....
-@startuml
-package business {
-    class Product {
-        public Product();
-        public bool canBeCopied();
-    }
-
-    class ProductDataCopier {
-        public void copyProductData(Product, Product);
-    }
-
-    interface ProductRepository {
-        public persist(Product)
-    }
-    ProductDataCopier .> Product: handle
-    Product<.. ProductRepository: handle
-}
-package application {
-    class CopyDataFromProductToAnotherUseCase {
-        public invoke(SourceProductId, TargetProductId)
-    }
-    interface CopyDataFromProductToAnotherUseCaseInputPort {
-        public CopyData...InputPort(CopyPresenter presenter)
-        public invoke(SourceProductId, SourceProductId)
-    }
-    interface CopyDataPresenter {}
-
-    CopyDataFromProductToAnotherUseCaseInputPort <\|.. CopyDataFromProductToAnotherUseCase
-
-
-    class ProductProxy {}
-    interface SourceProduct {}
-    interface TargetProduct {}
-    class SourceProductId {}
-    class TargetProductId {}
-    SourceProduct -u-> SourceProductId
-    TargetProduct -u-> TargetProductId
-    CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
-    CopyDataFromProductToAnotherUseCase --> ProductRepository: use
-    ProductProxy --\|> Product
-    SourceProduct <\|.. ProductProxy
-    TargetProduct <\|.. ProductProxy
-}
-package api {
-    class ProductHTTPController {
-        public void copy(SourceProductId src, TargetProductId tgt)
-    }
-
-    class ProductCommandController {
-        public void copy(SourceProductId src, TargetProductId tgt)
-    }
-    class JSONPresenter {}
-    class CommandLinePresenter {}
-    ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
-    ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
-    JSONPresenter --\|> CopyDataPresenter
-    CommandLinePresenter --\|> CopyDataPresenter
-}
-
-package spi {
-    class ProductDBRepository {}
-    interface DBInteractor {}
-    ProductRepository <\|.. ProductDBRepository
-    ProductDBRepository -> DBInteractor: use
-}
-
-
-package infrastructure-spi {
-    class DBClient {}
-    DBInteractor <\|. DBClient : implement
-}
-
-package infrastructure-api {
-    class HttpRouter {}
-    class CommandLineClient {}
-    HttpRouter --> ProductHTTPController
-    CommandLineClient --> ProductCommandController
-}
-
-@enduml
+include::{plantumldir}cleanarchi/flow/presenter.puml[]
 ....
-a|
+
 [plantuml]
 ....
-package business {
-    class Product {
-        public Product();
-        public bool canBeCopied();
-    }
-    interface ProductDataCopier {
-        public void copyProductData(Product, Product);
-    }
-
-    class ConcreteProductDataCopier {}
-
-    interface ProductRepository {
-        public persist(Product)
-    }
-    ConcreteProductDataCopier ..> Product: handle
-    ConcreteProductDataCopier -left-\|> ProductDataCopier
-    ConcreteProductDataCopier -down-> ProductRepository: use to store product
-    Product<. ProductRepository: handle
-}
-package serverside {
-    class DBProductRepositoryFacade{}
-    class ORMProductRepository{}
-    DBProductRepositoryFacade -\|> ProductRepository
-    DBProductRepositoryFacade --> ORMProductRepository : use
-}
-package userside {
-    package http {
-        class ProductHttpController {}
-        ProductHttpController --> ProductDataCopier
-    }
-    package commandline {
-        class ProductCommandLineController {}
-        ProductCommandLineController --> ProductDataCopier
-    }
-}
+include::{plantumldir}cleanvshexa/all.puml[]
 ....
-|===
+
 
 [NOTE.speaker]
 ====

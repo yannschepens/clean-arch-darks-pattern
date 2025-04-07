@@ -1,0 +1,18 @@
+@startuml
+
+package business {
+    interface BusinessUserSideInterface {}
+    class Business {}
+    interface BusinessServerSideInterface {}
+    BusinessUserSideInterface <|-- Business
+    Business -> BusinessServerSideInterface
+}
+package userside {
+    class UserClass {}
+    BusinessUserSideInterface <-up- UserClass : use
+}
+package serverside {
+    class ServerClass {}
+    BusinessServerSideInterface <|- ServerClass: implement
+}
+@enduml

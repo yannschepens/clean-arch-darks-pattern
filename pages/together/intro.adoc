@@ -1,4 +1,5 @@
 [.together-background]
+[.together-background]
 = On fait quoi du coup ?
 
 [NOTE.speaker]

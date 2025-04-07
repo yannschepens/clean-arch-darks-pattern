@@ -40,7 +40,7 @@ Transition : Comme on va chercher à vraiment concevoir un programme, on va part
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/sample/case.puml[]
+include::{plantumldir}sample/case.puml[]
 ....
 
 [NOTE.speaker]

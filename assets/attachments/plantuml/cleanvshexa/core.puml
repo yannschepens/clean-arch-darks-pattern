@@ -1,0 +1,21 @@
+@startuml
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+    interface ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    class ConcreteProductDataCopier {}
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ConcreteProductDataCopier ..> Product: handle
+    ConcreteProductDataCopier -left-|> ProductDataCopier
+    ConcreteProductDataCopier -down-> ProductRepository: use to store product
+    Product<. ProductRepository: handle
+}
+@enduml

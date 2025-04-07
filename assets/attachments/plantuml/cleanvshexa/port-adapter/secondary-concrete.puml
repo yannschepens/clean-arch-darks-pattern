@@ -1,0 +1,9 @@
+@startuml
+package business {
+    interface ObjectRepository {}
+}
+package serverside {
+    class ConcreteRepository {}
+    ConcreteRepository -l\|> ObjectRepository
+}
+@enduml

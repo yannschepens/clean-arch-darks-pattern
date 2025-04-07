@@ -1,0 +1,8 @@
+@startuml
+package http {
+    class ProductHttpController {}
+}
+package commandline {
+    class ProductCommandLineController {}
+}
+@enduml

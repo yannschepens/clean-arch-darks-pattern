@@ -1,0 +1,14 @@
+@startuml
+package business {
+    interface SPIPort {}
+    interface APIPort {}
+}
+package userside {
+    class Adapter {}
+    Adapter --> APIPort
+}
+package serverside {
+    class Adapter {}
+    Adapter -l\|> SPIPort
+}
+@enduml

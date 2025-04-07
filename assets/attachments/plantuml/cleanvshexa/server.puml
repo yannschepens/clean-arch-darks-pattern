@@ -1,0 +1,5 @@
+@startuml
+package serverside {
+    class DBProductRepository{}
+}
+@enduml

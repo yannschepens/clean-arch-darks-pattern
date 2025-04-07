@@ -1,0 +1,14 @@
+@startuml
+package business {
+    interface Service {}
+    interface ObjectRepository {}
+}
+package serveride {
+    class ConcreteRepository {}
+    ConcreteRepository -l\|> ObjectRepository
+}
+package userside {
+    class HTTPController {}
+    HTTPController --> Service
+}
+@enduml

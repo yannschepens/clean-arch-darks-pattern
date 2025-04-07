@@ -1,0 +1,9 @@
+@startuml
+package business {
+    interface Port {}
+}
+package userside {
+    class Adapter {}
+    Adapter -> Port
+}
+@enduml
