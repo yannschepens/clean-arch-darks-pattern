@@ -7,6 +7,9 @@ image:cleanvshexa/hexa.png[]
 [NOTE.speaker]
 ====
 *[NGI]* +
+
+"Question au public" : "Qui connait l'archi hexa ?"
+
 Dans nos habitudes de travail, on utilise plus facilement un autre pattern d'architecture. Il est assez plébiscité et globalement plus simple à appréhender. Et il est inclus dans la clean archi.
 
 L'image très connu en provenance de chez Octo

@@ -6,6 +6,9 @@ image::clean-archi/clean-archi.png[]
 [NOTE.speaker]
 ====
 *[NGI]* +
+
+"Question au public" : "Qui connait la clean architecture maintenant qu'on revue les pattern sous-jacents ?"
+
 Avec une compréhension des pattern sous-jacents, normalement le role de chaque couche est beaucoup plus clair du schéma doit être plus clair
 
 Transition : reprenons les couches une par une avec cette nouvelle compréhension

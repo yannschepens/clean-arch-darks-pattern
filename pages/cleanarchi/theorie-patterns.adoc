@@ -6,6 +6,9 @@ image::clean-archi/clean-archi.png[]
 [NOTE.speaker]
 ====
 *[YSC]* +
+
+"Question au public" : "Qui connait la clean architecture ?"
+
 Le schéma le plus connu. On va le reprendre en détails.
 
 Mais avant, il faut comprendre quelques patterns d'archi important sur lequels sont basé la clean archi.
@@ -29,6 +32,9 @@ Ceci dit, continuons.
 [NOTE.speaker]
 ====
 *[YSC]* +
+
+* "Question au public " : "A main levée, qui connait les patterns sous-jacents à la clean archi ?"
+
 Au nombre de 4, ce sont les bases principales pour le développement, la création et compréhension de la clean archi. C'est un peu la base de la clean archi.
 
 * Hexagonal architecture / Onion architecture
@@ -340,6 +346,9 @@ Et pourtant la complexité arrive...
 [NOTE.speaker]
 ====
 *[YSC]* +
+
+"Question au public" : "Qui connait le paradigme DCI ?"
+
 DCI, c'est pas vraiment un pattern, c'est plutôt un paradigme, une façon d'aborder la conception
 
 Data, context and interaction
@@ -690,8 +699,7 @@ Transition : Bref, on commence à voir le bordel que ça peut être. Mais passon
 [.cleanarch-background]
 == DCI Paradigm : Interaction
 
-* "Ce que le system fait"
-* Voir clairement ce que fait le system
+* Voir clairement : "Ce que le system fait"
 
 [NOTE.speaker]
 ====
@@ -768,6 +776,8 @@ Transition : Normalement, c'est plus clair maintenant, passons au suivant. Le pa
 [NOTE.speaker]
 ====
 *[YSC]* +
+
+"Question au public" : "Qui connait le pattern BCE ?"
 
 * "On déroule les steps du slide"
 * Source https://fr.wikipedia.org/wiki/Entity-control-boundary
