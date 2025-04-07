@@ -15,7 +15,7 @@
 
 * Ajout d'un truc de chargement des services : un enfer
 * Les mécanismes d'injection de dépendances
-* Value Object et optional
+* N'interdisez pas complètement les lib' externes dans le coeur
 
 [NOTE.speaker]
 ====

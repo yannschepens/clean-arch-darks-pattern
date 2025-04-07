@@ -55,6 +55,7 @@ The last but not least.
 
 * Posez-vous la question : "Mon équipe va t'elle saisir, comprendre et surtout être capable d'appliquer correctement cette architecture ?"
 * La quantité de connaissance théorique à avoir est assez importante, et partir avec une équipe pas assez mature, c'est aller dans le mur.
+* Il faut que les équipes soient capables de reflechir DDD, que ce soit technique ou fonctionnel. Sans DDD, la clean ne vous apportera pas les bénéfices attendus.
 ====
 
 [.cleanarch-background]
