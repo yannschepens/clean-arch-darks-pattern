@@ -1,0 +1,19 @@
+@startuml
+package product.storage {
+    interface EmployeeDataSource
+    class ExternalEmployeeRepository
+}
+
+package person.usecase {
+    class GetPersonsUseCase
+}
+
+package api.productacl {
+    class  PersonEmployeeDataSource
+}
+
+ExternalEmployeeRepository -> EmployeeDataSource: uses
+PersonEmployeeDataSource -|> EmployeeDataSource
+PersonEmployeeDataSource -> GetPersonsUseCase: uses
+
+@enduml

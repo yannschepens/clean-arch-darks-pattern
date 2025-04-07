@@ -1,0 +1,7 @@
+@startuml
+
+Controller -> "Use Case": call
+"Use Case" -> "Use Case": do job
+"Use Case" --> Controller: return data
+
+@enduml

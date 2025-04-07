@@ -1,0 +1,22 @@
+@startuml
+
+package application {
+    class CopyDataFromProductToAnotherUseCase {}
+    interface CopyDataFromProductToAnotherUseCaseInputPort {}
+
+    CopyDataFromProductToAnotherUseCaseInputPort <|.. CopyDataFromProductToAnotherUseCase
+
+}
+
+package api {
+    class ProductHTTPController {}
+    class ProductCommandController {}
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
+    ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
+    class HTTPResultRecord{}
+    class CommandLineResultRecord{}
+    ProductHTTPController -u-> HTTPResultRecord: use
+    ProductCommandController -u-> CommandLineResultRecord: use
+}
+
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+
+package spi {
+    class ProductDBRepository {}
+}
+
+package infrastructure {
+    class DBClient {}
+    DBClient -> ProductDBRepository : use
+}
+
+@enduml

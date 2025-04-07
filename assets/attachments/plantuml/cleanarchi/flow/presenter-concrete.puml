@@ -1,0 +1,24 @@
+@startuml
+package application {
+     class CopyDataFromProductToAnotherUseCase {}
+     interface CopyDataFromProductToAnotherUseCaseInputPort {}
+     interface CopyDataPresenter {
+         public void presentCopy()
+     }
+     CopyDataFromProductToAnotherUseCase -> CopyDataPresenter
+     CopyDataFromProductToAnotherUseCaseInputPort <|.. CopyDataFromProductToAnotherUseCase
+ }
+
+ package api {
+     class ProductHTTPController {}
+     class ProductCommandController {}
+     class JSONPresenter {}
+     class CommandLinePresenter {}
+     ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
+     ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
+     ProductHTTPController -> JSONPresenter
+     ProductCommandController -> CommandLinePresenter
+     JSONPresenter --|> CopyDataPresenter
+     CommandLinePresenter --|> CopyDataPresenter
+ }
+@enduml

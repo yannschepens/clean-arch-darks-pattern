@@ -1,0 +1,24 @@
+@startuml
+
+package api {
+    class ProductHTTPController {
+        public void copy(ProductIdentifier src, ProductIdentifier tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(ProductIdentifier src, ProductIdentifier tgt)
+    }
+
+
+    class ProductIdentifier {}
+    ProductHTTPController .> ProductIdentifier: use
+    ProductCommandController .> ProductIdentifier: use
+}
+
+package spi {
+    class ProductDBRepository {
+
+    }
+}
+
+@enduml

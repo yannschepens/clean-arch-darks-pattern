@@ -1,0 +1,23 @@
+@startuml
+
+package Services {
+    class ProductCopier {
+        public void copyProductData(SourceProduct sourceProduct, TargetProduct targetProduct);
+    }
+    interface SourceProduct {}
+    interface TargetProduct {}
+
+}
+
+package Model {
+    class Product {}
+}
+
+
+Product ..|> SourceProduct
+Product ..|> TargetProduct
+
+ProductCopier ..> SourceProduct: Product with role : source
+ProductCopier ..> TargetProduct: Product with role : target
+
+@enduml

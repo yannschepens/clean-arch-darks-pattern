@@ -1,0 +1,13 @@
+@startuml
+interface DataPresenter {
+    public presentData()
+}
+class JSONPresenter {}
+class HTMLPresenter {}
+class InMessageQueuePresenter {}
+
+DataPresenter <|.. JSONPresenter
+DataPresenter <|.. HTMLPresenter
+DataPresenter <|.. InBrokerPresenter
+DataPresenter <|.. InMessageQueuePresenter
+@enduml

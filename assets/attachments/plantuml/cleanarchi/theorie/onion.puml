@@ -1,0 +1,36 @@
+@startuml
+
+package Entrypoints {
+    package ControllerLayer {
+        class FrontController
+        class Controller
+        interface ViewInterface
+    }
+
+    package ViewLayer {
+        class View
+    }
+}
+package BusinessLayer {
+    class Service
+    class Model
+    interface DataAccessInterface
+}
+package DataAccess {
+    package DataAccessLayer {
+        class Repository
+    }
+}
+
+
+ViewInterface <|. View
+
+Controller -> Service: "Use to manipulate model"
+FrontController --> Controller: "Use to respond user request"
+Service ..> Model: "Manipulate model"
+Service .> DataAccessInterface: "Use to store data"
+Controller ..> ViewInterface: "Use to present"
+
+Repository .|> DataAccessInterface
+
+@enduml

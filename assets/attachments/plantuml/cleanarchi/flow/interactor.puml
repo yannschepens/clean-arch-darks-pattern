@@ -1,0 +1,10 @@
+@startuml
+    package application {
+        class CopyDataFromProductToAnotherUseCase {}
+        interface CopyDataFromProductToAnotherUseCaseInputPort {
+            public CopyData...InputPort(CopyPresenter presenter)
+        }
+
+        CopyDataFromProductToAnotherUseCaseInputPort <|.. CopyDataFromProductToAnotherUseCase
+    }
+@enduml

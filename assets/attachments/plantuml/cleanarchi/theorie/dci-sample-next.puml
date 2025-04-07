@@ -1,0 +1,18 @@
+@startuml
+
+class ProductCopier {
+    public void copyProductData(SourceProduct sourceProduct, TargetProduct targetProduct);
+}
+
+class Product {}
+
+interface SourceProduct {}
+interface TargetProduct {}
+
+Product ..|> SourceProduct
+Product ..|> TargetProduct
+
+ProductCopier ..> SourceProduct: Product with role : source
+ProductCopier ..> TargetProduct: Product with role : target
+
+@enduml

@@ -1,0 +1,13 @@
+@startuml
+interface DataPresenter {
+    public presentData()
+}
+class JSONFullDataPresenter {}
+class JSONLightDataPresenter {}
+class JSONOnlyIdsDataPresenter {}
+
+DataPresenter <|.. JSONFullDataPresenter
+DataPresenter <|.. JSONLightDataPresenter
+DataPresenter <|.. JSONOnlyIdsDataPresenter
+
+@enduml

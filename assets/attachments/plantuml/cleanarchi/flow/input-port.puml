@@ -1,0 +1,31 @@
+@startuml
+package before {
+    package application {
+        class CopyDataFromProductToAnotherUseCase {}
+    }
+
+    package api {
+        class ProductHTTPController {}
+        class ProductCommandController {}
+        ProductHTTPController --> CopyDataFromProductToAnotherUseCase
+        ProductCommandController --> CopyDataFromProductToAnotherUseCase
+    }
+}
+
+package after {
+    package application {
+        class CopyDataFromProductToAnotherUseCase {}
+        interface CopyDataFromProductToAnotherUseCaseInputPort {}
+
+        CopyDataFromProductToAnotherUseCaseInputPort <|.. CopyDataFromProductToAnotherUseCase
+    }
+
+    package api {
+        class ProductHTTPController {}
+        class ProductCommandController {}
+        ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
+        ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
+    }
+}
+
+@enduml

@@ -52,55 +52,25 @@ TODO : A integrer avec les bad practices ?
 [.cleanarch-background]
 == Gardez les éléments indispensable : Flow de control
 
-[cols=2]
-|===
-a|
 [plantuml]
 ....
-package application {
-    class CopyDataFromProductToAnotherUseCase {}
-    interface CopyDataFromProductToAnotherUseCaseInputPort {}
-    interface CopyDataPresenter {
-        public void presentCopy()
-    }
-    CopyDataFromProductToAnotherUseCase -> CopyDataPresenter
-    CopyDataFromProductToAnotherUseCaseInputPort <\|.. CopyDataFromProductToAnotherUseCase
-}
-
-package api {
-    class ProductHTTPController {}
-    class ProductCommandController {}
-    class JSONPresenter {}
-    class CommandLinePresenter {}
-    ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
-    ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
-    ProductHTTPController -> JSONPresenter
-    ProductCommandController -> CommandLinePresenter
-    JSONPresenter --\|> CopyDataPresenter
-    CommandLinePresenter --\|> CopyDataPresenter
-}
+include::{plantumldir}cleanarchi/flow/presenter-concrete.puml[]
 ....
-a|
+
+[NOTE.speaker]
+====
+*[YSC]* +
+Comme je le disais, on ne parle ici de faire n'importe quoi. Mais par exemple, l'implémentation du flow control avec le pattern presenter, alors que vous n'allez renvoyer que du JSON ou à la limite un 200 en synchrone. Est-ce que ça vaut le coup de le garder ? Vu toute la complexité, pas sur.
+
+Transition : Idem pour un autre point
+====
+
+[.cleanarch-background]
+== Gardez les éléments indispensable : Flow de control
 [plantuml]
 ....
-package application {
-    class CopyDataFromProductToAnotherUseCase {}
-    interface CopyDataFromProductToAnotherUseCaseInputPort {}
-    CopyDataFromProductToAnotherUseCaseInputPort <\|.. CopyDataFromProductToAnotherUseCase
-}
-
-package api {
-    class ProductHTTPController {}
-    class ProductCommandController {}
-    ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
-    ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
-    class HTTPResultRecord{}
-    class CommandLineResultRecord{}
-    ProductHTTPController -u-> HTTPResultRecord: use
-    ProductCommandController -u-> CommandLineResultRecord: use
-}
+include::{plantumldir}cleanarchi/compensation/flow-no-presenter.puml[]
 ....
-|===
 
 [NOTE.speaker]
 ====
@@ -113,47 +83,10 @@ Transition : Idem pour un autre point
 [.cleanarch-background]
 == Gardez les éléments indispensable : L'interface du use case
 
-[cols=2]
-|===
-a|
 [plantuml]
 ....
-package application {
-    class CopyDataFromProductToAnotherUseCase {}
-    interface CopyDataFromProductToAnotherUseCaseInputPort {}
-    CopyDataFromProductToAnotherUseCaseInputPort <\|.. CopyDataFromProductToAnotherUseCase
-}
-
-package api {
-    class ProductHTTPController {}
-    class ProductCommandController {}
-    ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
-    ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
-    class HTTPResultRecord{}
-    class CommandLineResultRecord{}
-    ProductHTTPController -u-> HTTPResultRecord: use
-    ProductCommandController -u-> CommandLineResultRecord: use
-}
+include::{plantumldir}cleanarchi/compensation/flow-nothing.puml[]
 ....
-a|
-[plantuml]
-....
-package application {
-    class CopyDataFromProductToAnotherUseCase {}
-}
-
-package api {
-    class ProductHTTPController {}
-    class ProductCommandController {}
-    ProductHTTPController --> CopyDataFromProductToAnotherUseCase
-    ProductCommandController --> CopyDataFromProductToAnotherUseCase
-    class HTTPResultRecord{}
-    class CommandLineResultRecord{}
-    ProductHTTPController -u-> HTTPResultRecord: use
-    ProductCommandController -u-> CommandLineResultRecord: use
-}
-....
-|===
 
 [NOTE.speaker]
 ====

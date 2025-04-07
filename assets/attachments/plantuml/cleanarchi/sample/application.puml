@@ -1,0 +1,24 @@
+@startuml
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+
+    class ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ProductDataCopier .> Product: handle
+    Product<.. ProductRepository: handle
+}
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public copyProductDataToAnother(Product, Product)
+    }
+    CopyDataFromProductToAnotherUseCase --> ProductDataCopier
+}
+@enduml

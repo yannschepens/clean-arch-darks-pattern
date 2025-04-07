@@ -1,0 +1,11 @@
+@startuml
+package Entrypoints {}
+package BusinessLayer {
+    interface DataAccessInterface
+}
+package DataAccess {}
+
+Entrypoints -> BusinessLayer
+DataAccessInterface <|. DataAccess
+
+@enduml

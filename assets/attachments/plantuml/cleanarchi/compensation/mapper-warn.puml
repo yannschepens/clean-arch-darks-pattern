@@ -1,0 +1,15 @@
+@startuml
+
+package interfaceadapter {
+    class Controller {}
+}
+package application {
+    class UseCase {}
+}
+package business {
+    class Entite
+}
+Controller -> UseCase
+Controller -> Entite #red: interdit
+
+@enduml

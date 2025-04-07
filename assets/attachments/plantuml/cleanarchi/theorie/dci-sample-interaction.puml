@@ -1,0 +1,17 @@
+@startuml
+
+package Services {
+    class ProductCopier {
+        public void copyProductData(SourceProduct, TargetProduct);
+    }
+}
+
+package Interaction {
+    class CopyProductToAnotherUseCase {
+        public void invoke(SourceProduct, TargetProduct);
+    }
+}
+
+Services ..> Interaction: On donne un "sens" au service
+
+@enduml

@@ -1,0 +1,8 @@
+
+@startuml
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public copyProductDataToAnother(Product sourceProduct, Product targetProduct)
+    }
+}
+@enduml

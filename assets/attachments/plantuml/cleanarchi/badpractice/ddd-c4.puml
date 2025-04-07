@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Container>
+
+Container_Boundary(domain, "myproj.<domain>") {
+    Container_Boundary(core, "core") {
+        Container(usecase, "Usecase")
+        Container(entity, "Entity")
+    }
+    Container_Boundary(restapi, "restapi") {
+        Container(controler, "Controler")
+    }
+    Container_Boundary(storage, "storage") {
+        Container(repository, "Repository")
+        Container(client, "External system clients")
+    }
+}
+@enduml

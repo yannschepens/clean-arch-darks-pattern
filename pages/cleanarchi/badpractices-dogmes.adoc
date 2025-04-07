@@ -15,86 +15,7 @@ Transition : alors Thomas, qu'as-tu pensé de cette implémentation ?
 
 [plantuml]
 ....
-@startuml
-package business {
-    class Product {
-        public Product();
-        public bool canBeCopied();
-    }
-
-    class ProductDataCopier {
-        public void copyProductData(Product, Product);
-    }
-
-    interface ProductRepository {
-        public persist(Product)
-    }
-    ProductDataCopier .> Product: handle
-    Product<.. ProductRepository: handle
-}
-package application {
-    class CopyDataFromProductToAnotherUseCase {
-        public invoke(SourceProductId, TargetProductId)
-    }
-    interface CopyDataFromProductToAnotherUseCaseInputPort {
-        public CopyData...InputPort(CopyPresenter presenter)
-        public invoke(SourceProductId, SourceProductId)
-    }
-    interface CopyDataPresenter {}
-
-    CopyDataFromProductToAnotherUseCaseInputPort <|.. CopyDataFromProductToAnotherUseCase
-
-
-    class ProductProxy {}
-    interface SourceProduct {}
-    interface TargetProduct {}
-    class SourceProductId {}
-    class TargetProductId {}
-    SourceProduct -u-> SourceProductId
-    TargetProduct -u-> TargetProductId
-    CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
-    CopyDataFromProductToAnotherUseCase --> ProductRepository: use
-    ProductProxy --|> Product
-    SourceProduct <|.. ProductProxy
-    TargetProduct <|.. ProductProxy
-}
-package api {
-    class ProductHTTPController {
-        public void copy(SourceProductId src, TargetProductId tgt)
-    }
-
-    class ProductCommandController {
-        public void copy(SourceProductId src, TargetProductId tgt)
-    }
-    class JSONPresenter {}
-    class CommandLinePresenter {}
-    ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
-    ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
-    JSONPresenter --|> CopyDataPresenter
-    CommandLinePresenter --|> CopyDataPresenter
-}
-
-package spi {
-    class ProductDBRepository {}
-    interface DBInteractor {}
-    ProductRepository <|. ProductDBRepository
-    ProductDBRepository -> DBInteractor: use
-}
-
-
-package infrastructure-spi {
-    class DBClient {}
-    DBInteractor <|. DBClient : implement
-}
-
-package infrastructure-api {
-    class HttpRouter {}
-    class CommandLineClient {}
-    HttpRouter --> ProductHTTPController
-    CommandLineClient --> ProductCommandController
-}
-
-@enduml
+include::{plantumldir}cleanarchi/flow/presenter.puml[]
 ....
 
 [NOTE.speaker]
@@ -142,37 +63,13 @@ Transition : Mais si ça s'arrêtait là...
 a|
 [plantuml]
 ....
-package interfaceadapter {
-    class Controller {}
-}
-package application {
-    class UseCase {}
-}
-package business {
-    class Entite
-}
-Controller -> UseCase
-Controller -> Entite #red: interdit
+include::{plantumldir}cleanarchi/badpractice/mapper-warn.puml[]
 ....
 a|
 [plantuml]
 ....
-package interfaceadapter {
-    class Controller {}
-}
-package application {
-    class UseCase {}
-    class EntiteDTO {}
-    class Mapper {}
-}
-package business {
-    class Entite {}
-}
-Controller -> UseCase
-UseCase -> Entite
-Mapper -> Entite
-Mapper -l-> EntiteDTO
-Controller -> EntiteDTO
+include::{plantumldir}cleanarchi/badpractice/mapper.puml[]
+
 ....
 |===
 

@@ -1,0 +1,24 @@
+@startuml
+package BasicNaming {
+    package Controller {}
+    package Business {}
+    package DataAccess {}
+    package NotificationServices {}
+
+    Controller --[hidden]> Business
+    Business --[hidden]> DataAccess
+    DataAccess -[hidden]> NotificationServices
+}
+
+package ScreamingNaming {
+    package ProductRestApi {}
+    package ProductManagement {}
+    package ProductStorage {}
+    package NotificationProvider {}
+
+    ProductRestApi --[hidden]> ProductManagement
+    ProductManagement --[hidden]> ProductStorage
+    ProductStorage -[hidden]> NotificationProvider
+}
+
+@enduml

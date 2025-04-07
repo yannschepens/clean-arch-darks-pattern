@@ -40,8 +40,7 @@ Transition : Comme on va chercher à vraiment concevoir un programme, on va part
 
 [plantuml]
 ....
-:User: -> (Copier les données d'un produit dans un autre) : HTTP
-:User: -> (Copier les données d'un produit dans un autre) : Command line
+include::{plantumldir}cleanarchi/sample/case.puml[]
 ....
 
 [NOTE.speaker]
@@ -78,22 +77,7 @@ Transition : niveau modélisation, on obtient ça
 
 [plantuml]
 ....
-package business {
-    class Product {
-        public Product();
-        public bool canBeCopied();
-    }
-
-    class ProductDataCopier {
-        public void copyProductData(Product sourceProduct, Product targetProduct);
-    }
-
-    interface ProductRepository {
-        public persist(Product)
-    }
-    ProductDataCopier .> Product: handle
-    Product<.. ProductRepository: handle
-}
+include::{plantumldir}cleanarchi/sample/entity.puml[]
 ....
 
 [NOTE.speaker]
@@ -153,12 +137,7 @@ Ici, on retrouve l'expression de besoin de l'application, ce qu'elle fait. Orche
 
 [plantuml]
 ....
-package application {
-    class CopyDataFromProductToAnotherUseCase {
-        public copyProductDataToAnother(Product sourceProduct, Product targetProduct)
-    }
-}
-
+include::{plantumldir}cleanarchi/sample/usecase.puml[]
 ....
 
 [NOTE.speaker]
@@ -174,28 +153,7 @@ Transition : Maintenant, on va le brancher avec la partie Business
 
 [plantuml]
 ....
-package business {
-    class Product {
-        public Product();
-        public bool canBeCopied();
-    }
-
-    class ProductDataCopier {
-        public void copyProductData(Product, Product);
-    }
-
-    interface ProductRepository {
-        public persist(Product)
-    }
-    ProductDataCopier .> Product: handle
-    Product<.. ProductRepository: handle
-}
-package application {
-    class CopyDataFromProductToAnotherUseCase {
-        public copyProductDataToAnother(Product, Product)
-    }
-    CopyDataFromProductToAnotherUseCase --> ProductDataCopier
-}
+include::{plantumldir}cleanarchi/sample/application.puml[]
 ....
 
 [NOTE.speaker]
@@ -213,35 +171,7 @@ Transition : Mais quitte à être dans un deepdive, on va pousser le concept sur
 
 [plantuml]
 ....
-package business {
-    class Product {
-        public Product();
-        public bool canBeCopied();
-    }
-
-    class ProductDataCopier {
-        public void copyProductData(Product, Product);
-    }
-
-    interface ProductRepository {
-        public persist(Product)
-    }
-    ProductDataCopier .> Product: handle
-    Product<.. ProductRepository: handle
-}
-package application {
-    class CopyDataFromProductToAnotherUseCase {
-        public invoke(SourceProduct, TargetProduct)
-    }
-    class ProductProxy {}
-    interface SourceProduct {}
-    interface TargetProduct {}
-    CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
-    CopyDataFromProductToAnotherUseCase --> ProductRepository: use
-    ProductProxy --|> Product
-    SourceProduct <|.. ProductProxy
-    TargetProduct <|.. ProductProxy
-}
+include::{plantumldir}cleanarchi/sample/application-with-dci.puml[]
 ....
 
 [NOTE.speaker]
@@ -297,11 +227,7 @@ Transition : Que nous dit la théorie sur cette couche  ?
 
 [plantuml]
 ....
-class Product {
-    public Product();
-    public bool canBeCopied();
-    public void copyDataFromAnotherProduct(Product);
-}
+include::{plantumldir}cleanarchi/sample/bce-boundary.puml[]
 ....
 
 [NOTE.speaker]
@@ -409,21 +335,7 @@ Transition : et pour l'exemple, on le concevoir deux façons différentes, en on
 
 [plantuml]
 ....
-@startuml
-
-package interfaceadapters {
-    class ProductHTTPController {
-        public void copy(String src, String tgt)
-    }
-
-    class ProductCommandController {
-        public void copy(String src, String tgt)
-    }
-
-    class ProductDBRepository {}
-}
-
-@enduml
+include::{plantumldir}cleanarchi/sample/adapters-interfaces.puml[]
 ....
 
 [NOTE.speaker]
@@ -444,26 +356,7 @@ Transition : Et regardons côté Hexa
 
 [plantuml]
 ....
-@startuml
-
-package api {
-    class ProductHTTPController {
-        public void copy(String src, String tgt)
-    }
-
-    class ProductCommandController {
-        public void copy(String src, String tgt)
-    }
-}
-
-package spi {
-
-    class ProductDBRepository {
-
-    }
-}
-
-@enduml
+include::{plantumldir}cleanarchi/sample/adapters-onion.puml[]
 ....
 
 [NOTE.speaker]
@@ -484,30 +377,7 @@ Transition : Voyons ce que ça donne
 
 [plantuml]
 ....
-@startuml
-
-package api {
-    class ProductHTTPController {
-        public void copy(ProductIdentifier src, ProductIdentifier tgt)
-    }
-
-    class ProductCommandController {
-        public void copy(ProductIdentifier src, ProductIdentifier tgt)
-    }
-
-
-    class ProductIdentifier {}
-    ProductHTTPController .> ProductIdentifier: use
-    ProductCommandController .> ProductIdentifier: use
-}
-
-package spi {
-    class ProductDBRepository {
-
-    }
-}
-
-@enduml
+include::{plantumldir}cleanarchi/sample/adapters-value-objects.puml[]
 ....
 
 [NOTE.speaker]
@@ -524,61 +394,7 @@ Transition : branchons ça avec le reste.
 
 [plantuml]
 ....
-@startuml
-package business {
-    class Product {
-        public Product();
-        public bool canBeCopied();
-    }
-
-    class ProductDataCopier {
-        public void copyProductData(Product, Product);
-    }
-
-    interface ProductRepository {
-        public persist(Product)
-    }
-    ProductDataCopier .> Product: handle
-    Product<.. ProductRepository: handle
-}
-package application {
-    class CopyDataFromProductToAnotherUseCase {
-        public invoke(SourceProduct, TargetProduct)
-    }
-    class ProductProxy {}
-    interface SourceProduct {}
-    interface TargetProduct {}
-    CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
-    CopyDataFromProductToAnotherUseCase --> ProductRepository: use
-    ProductProxy --|> Product
-    SourceProduct <|.. ProductProxy
-    TargetProduct <|.. ProductProxy
-}
-package api {
-    class ProductHTTPController {
-        public void copy(ProductIdentifier src, ProductIdentifier tgt)
-    }
-
-    class ProductCommandController {
-        public void copy(ProductIdentifier src, ProductIdentifier tgt)
-    }
-
-
-    class ProductIdentifier {}
-    ProductHTTPController .> ProductIdentifier: use
-    ProductCommandController .> ProductIdentifier: use
-    ProductHTTPController --> CopyDataFromProductToAnotherUseCase
-    ProductCommandController --> CopyDataFromProductToAnotherUseCase
-}
-
-package spi {
-    class ProductDBRepository {
-
-    }
-    ProductRepository <|- ProductDBRepository
-}
-
-@enduml
+include::{plantumldir}cleanarchi/sample/adapters.puml[]
 ....
 
 [NOTE.speaker]
@@ -597,36 +413,7 @@ Transition ; Par contre, on voit un truc bizarre ici.
 
 [plantuml]
 ....
-package application {
-    class CopyDataFromProductToAnotherUseCase {
-        public invoke(SourceProduct, TargetProduct)
-    }
-    interface SourceProduct {}
-    interface TargetProduct {}
-}
-package api {
-    class ProductHTTPController {
-        public void copy(ProductIdentifier src, ProductIdentifier tgt)
-    }
-
-    class ProductCommandController {
-        public void copy(ProductIdentifier src, ProductIdentifier tgt)
-    }
-
-
-    class ProductIdentifier {}
-    ProductHTTPController --> CopyDataFromProductToAnotherUseCase
-    ProductCommandController --> CopyDataFromProductToAnotherUseCase
-    ProductHTTPController .> ProductIdentifier: use
-    ProductCommandController .> ProductIdentifier: use
-
-}
-package business {
-    interface ProductRepository {
-        public persist(Product)
-    }
-}
-CopyDataFromProductToAnotherUseCase --> ProductRepository: use
+include::{plantumldir}cleanarchi/sample/adapters-question.puml[]
 ....
 
 [NOTE.speaker]
@@ -645,39 +432,7 @@ Transition : On fait quoi ?
 
 [plantuml]
 ....
-package application {
-    class CopyDataFromProductToAnotherUseCase {
-        public invoke(SourceProduct, TargetProduct)
-    }
-    interface SourceProduct {}
-    interface TargetProduct {}
-}
-package api {
-    class ProductHTTPController {
-        public void copy(ProductIdentifier src, ProductIdentifier tgt)
-    }
-
-    class ProductCommandController {
-        public void copy(ProductIdentifier src, ProductIdentifier tgt)
-    }
-
-
-    class ProductIdentifier {}
-    ProductHTTPController .> ProductIdentifier: use
-    ProductCommandController .> ProductIdentifier: use
-    ProductHTTPController --> CopyDataFromProductToAnotherUseCase
-    ProductCommandController --> CopyDataFromProductToAnotherUseCase
-
-}
-package business {
-    interface ProductRepository {
-        public fetchByIdentifier(String)
-        public persist(Product)
-    }
-}
-CopyDataFromProductToAnotherUseCase --> ProductRepository: use to persist
-ProductHTTPController --> ProductRepository: use to fetch by String
-ProductCommandController --> ProductRepository: use to fetch by String
+include::{plantumldir}cleanarchi/sample/adapters-problem.puml[]
 ....
 
 [NOTE.speaker]
@@ -694,43 +449,7 @@ Transition : Mais on peut avoir une approche en modifiant le use case
 
 [plantuml]
 ....
-package application {
-
-    class CopyDataFromProductToAnotherUseCase {
-        public invoke(SourceProductId, TargetProductId)
-    }
-    interface SourceProduct {}
-    interface TargetProduct {}
-    class SourceProductId {}
-    class TargetProductId {}
-    SourceProduct -u-> SourceProductId
-    TargetProduct -u-> TargetProductId
-}
-package api {
-    class ProductHTTPController {
-        public void copy(SourceProductId src, TargetProductId tgt)
-    }
-
-    class ProductCommandController {
-        public void copy(SourceProductId src, TargetProductId tgt)
-    }
-
-    ProductHTTPController --> CopyDataFromProductToAnotherUseCase
-    ProductCommandController --> CopyDataFromProductToAnotherUseCase
-    ProductHTTPController .> TargetProductId: use
-    ProductCommandController .> TargetProductId: use
-    ProductHTTPController .> SourceProductId: use
-    ProductCommandController .> SourceProductId: use
-
-}
-package business {
-    interface ProductRepository {
-        public fetchByIdentifier(String)
-        public persist(Product)
-    }
-}
-CopyDataFromProductToAnotherUseCase --> ProductRepository: use to persist
-CopyDataFromProductToAnotherUseCase --> ProductRepository: use to fetch by String
+include::{plantumldir}cleanarchi/sample/adapters-solution.puml[]
 ....
 
 [NOTE.speaker]
@@ -750,60 +469,7 @@ Transition : et donc, ça donne quoi tout ça ?
 
 [plantuml]
 ....
-@startuml
-package business {
-    class Product {
-        public Product();
-        public bool canBeCopied();
-    }
-
-    class ProductDataCopier {
-        public void copyProductData(Product, Product);
-    }
-
-    interface ProductRepository {
-        public persist(Product)
-    }
-    ProductDataCopier .> Product: handle
-    Product<.. ProductRepository: handle
-}
-package application {
-   class CopyDataFromProductToAnotherUseCase {
-        public invoke(SourceProductId, TargetProductId)
-    }
-    interface SourceProduct {}
-    interface TargetProduct {}
-    class SourceProductId {}
-    class TargetProductId {}
-    SourceProduct -u-> SourceProductId
-    TargetProduct -u-> TargetProductId
-    CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
-    CopyDataFromProductToAnotherUseCase --> ProductRepository: use
-    ProductProxy --|> Product
-    SourceProduct <|.. ProductProxy
-    TargetProduct <|.. ProductProxy
-}
-package api {
-    class ProductHTTPController {
-        public void copy(SourceProductId src, TargetProductId tgt)
-    }
-
-    class ProductCommandController {
-        public void copy(SourceProductId src, TargetProductId tgt)
-    }
-    ProductHTTPController --> CopyDataFromProductToAnotherUseCase
-    ProductCommandController --> CopyDataFromProductToAnotherUseCase
-
-}
-
-package spi {
-    class ProductDBRepository {
-
-    }
-    ProductRepository <|-- ProductDBRepository
-}
-
-@enduml
+include::{plantumldir}cleanarchi/sample/adapters-final.puml[]
 ....
 
 [NOTE.speaker]
@@ -878,24 +544,7 @@ Transition : Allons voir les exemples.
 
 [plantuml]
 ....
-@startuml
-
-package infrastructure {
-    class ConfigurationManager {}
-    class FrameworkKernel {}
-    class DependencyInjector {}
-    class HttpRouter {}
-    class DBClient {}
-    class CommandLineClient {}
-
-    FrameworkKernel -> ConfigurationManager: use
-    FrameworkKernel --> DependencyInjector: configure
-    FrameworkKernel --> HttpRouter: configure
-    FrameworkKernel --> DBClient: configure
-    FrameworkKernel --> CommandLineClient: configure
-}
-
-@enduml
+include::{plantumldir}cleanarchi/sample/infrastructure-kernel.puml[]
 ....
 
 [NOTE.speaker]
@@ -914,32 +563,7 @@ Transition : Vu qu'on a une approche hexa, on va le brancher en deux fois côté
 
 [plantuml]
 ....
-@startuml
-
-package api {
-    class ProductHTTPController {
-        public void copy(SourceProductId src, TargetProductId tgt)
-    }
-
-    class ProductCommandController {
-        public void copy(SourceProductId src, TargetProductId tgt)
-    }
-}
-
-package infrastructure {
-    class HttpRouter {}
-    class CommandLineClient {}
-
-    HttpRouter --> ProductHTTPController
-    CommandLineClient --> ProductCommandController
-}
-
-class User
-
-User --> HttpRouter
-User --> CommandLineClient
-
-@enduml
+include::{plantumldir}cleanarchi/sample/infrastructure-controllers.puml[]
 ....
 
 [NOTE.speaker]
@@ -958,18 +582,7 @@ Transition : Et maintenant la partie spi
 
 [plantuml]
 ....
-@startuml
-
-package spi {
-    class ProductDBRepository {}
-}
-
-package infrastructure {
-    class DBClient {}
-    DBClient -> ProductDBRepository : use
-}
-
-@enduml
+include::{plantumldir}cleanarchi/sample/infrastructure-gateway.puml[]
 ....
 
 [NOTE.speaker]
@@ -986,22 +599,7 @@ Transition : Mais ça peut se résoudre avec une interface.
 
 [plantuml]
 ....
-@startuml
-
-package spi {
-    class ProductDBRepository {}
-    interface DBInteractor {}
-
-    ProductDBRepository -> DBInteractor: use
-}
-
-package infrastructure {
-    class DBClient {}
-
-    DBInteractor <|.. DBClient : implement
-}
-
-@enduml
+include::{plantumldir}cleanarchi/sample/infrastructure-gateway-inversion.puml[]
 ....
 
 [NOTE.speaker]
@@ -1020,74 +618,7 @@ Transition : et maintenant le schéma qui fait saigner les yeux. Le tout ensembl
 
 [plantuml]
 ....
-@startuml
-package business {
-    class Product {
-        public Product();
-        public bool canBeCopied();
-    }
-
-    class ProductDataCopier {
-        public void copyProductData(Product, Product);
-    }
-
-    interface ProductRepository {
-        public persist(Product)
-    }
-    ProductDataCopier .> Product: handle
-    Product<.. ProductRepository: handle
-}
-package application {
-    class CopyDataFromProductToAnotherUseCase {
-        public invoke(SourceProductId, TargetProductId)
-    }
-    class ProductProxy {}
-    interface SourceProduct {}
-    interface TargetProduct {}
-    class SourceProductId {}
-    class TargetProductId {}
-    SourceProduct -u-> SourceProductId
-    TargetProduct -u-> TargetProductId
-    CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
-    CopyDataFromProductToAnotherUseCase --> ProductRepository: use
-    ProductProxy --|> Product
-    SourceProduct <|.. ProductProxy
-    TargetProduct <|.. ProductProxy
-}
-package api {
-    class ProductHTTPController {
-        public void copy(SourceProductId src, TargetProductId tgt)
-    }
-
-    class ProductCommandController {
-        public void copy(SourceProductId src, TargetProductId tgt)
-    }
-    ProductHTTPController --> CopyDataFromProductToAnotherUseCase
-    ProductCommandController --> CopyDataFromProductToAnotherUseCase
-
-}
-
-package spi {
-    class ProductDBRepository {}
-    interface DBInteractor {}
-    ProductRepository <|.. ProductDBRepository
-    ProductDBRepository -> DBInteractor: use
-}
-
-
-package infrastructure-spi {
-    class DBClient {}
-    DBInteractor <|. DBClient : implement
-}
-
-package infrastructure-api {
-    class HttpRouter {}
-    class CommandLineClient {}
-    HttpRouter -> ProductHTTPController
-    CommandLineClient -> ProductCommandController
-}
-
-@enduml
+include::{plantumldir}cleanarchi/sample/infrastructure.puml[]
 ....
 
 [NOTE.speaker]
@@ -1108,14 +639,7 @@ Transition : Un dernier point sur la couche framework & drivers
 
 [plantuml]
 ....
-package interfaceadapter {
-    class Controller {}
-}
-
-package framework {
-    class Annotation {}
-}
-Controller -> Annotation
+include::{plantumldir}cleanarchi/sample/infrastructure-annotations.puml[]
 ....
 
 [NOTE.speaker]

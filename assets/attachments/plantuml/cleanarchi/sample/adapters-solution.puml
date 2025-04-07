@@ -1,0 +1,39 @@
+@startuml
+package application {
+
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(SourceProductId, TargetProductId)
+    }
+    interface SourceProduct {}
+    interface TargetProduct {}
+    class SourceProductId {}
+    class TargetProductId {}
+    SourceProduct -u-> SourceProductId
+    TargetProduct -u-> TargetProductId
+}
+package api {
+    class ProductHTTPController {
+        public void copy(SourceProductId src, TargetProductId tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(SourceProductId src, TargetProductId tgt)
+    }
+
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCase
+    ProductCommandController --> CopyDataFromProductToAnotherUseCase
+    ProductHTTPController .> TargetProductId: use
+    ProductCommandController .> TargetProductId: use
+    ProductHTTPController .> SourceProductId: use
+    ProductCommandController .> SourceProductId: use
+
+}
+package business {
+    interface ProductRepository {
+        public fetchByIdentifier(String)
+        public persist(Product)
+    }
+}
+CopyDataFromProductToAnotherUseCase --> ProductRepository: use to persist
+CopyDataFromProductToAnotherUseCase --> ProductRepository: use to fetch by String
+@enduml

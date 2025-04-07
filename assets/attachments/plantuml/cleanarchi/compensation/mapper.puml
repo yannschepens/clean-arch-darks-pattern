@@ -1,0 +1,19 @@
+@startuml
+package interfaceadapter {
+    class Controller {}
+}
+package application {
+    class UseCase {}
+    class EntiteDTO {}
+    class Mapper {}
+}
+package business {
+    class Entite {}
+}
+Controller -> UseCase
+UseCase -> Entite
+Mapper -> Entite
+Mapper -l-> EntiteDTO
+Controller -> EntiteDTO
+
+@enduml

@@ -1,0 +1,7 @@
+@startuml
+class Product {
+    public Product();
+    public bool canBeCopied();
+    public void copyDataFromAnotherProduct(Product);
+}
+@enduml

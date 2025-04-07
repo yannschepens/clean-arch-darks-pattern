@@ -1,0 +1,20 @@
+= notes
+
+* 5.20 - pattern DCI revoir uml pour mettre le product n dessous
+* 5.25 - usecase ?
+* 5.33 - DDD - stepper
+* 5.34 - DDD - stepper
+* 6.11 - stepper
+* 7.10 - TextPrsenter
+* 8.0 - to YSC
+* 10.6 titre
+* 14.6 - stepper
+* 16.17 - revoir la démo faire les  steps de la démo
+* end - Lien vers les repos de code..
+
+Onion => 15 min
+BCE => 25 min
+DDD => 30 min
+Inter Adapt => 40 min
+Flow control => 50 min
+Bad practice => 1h

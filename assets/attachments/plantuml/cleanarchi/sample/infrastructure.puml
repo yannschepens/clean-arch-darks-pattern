@@ -1,0 +1,69 @@
+@startuml
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+
+    class ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ProductDataCopier .> Product: handle
+    Product<.. ProductRepository: handle
+}
+
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(SourceProductId, TargetProductId)
+    }
+    class ProductProxy {}
+    interface SourceProduct {}
+    interface TargetProduct {}
+    class SourceProductId {}
+    class TargetProductId {}
+    SourceProduct -u-> SourceProductId
+    TargetProduct -u-> TargetProductId
+    CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
+    CopyDataFromProductToAnotherUseCase --> ProductRepository: use
+    ProductProxy --|> Product
+    SourceProduct <|.. ProductProxy
+    TargetProduct <|.. ProductProxy
+}
+package api {
+    class ProductHTTPController {
+        public void copy(SourceProductId src, TargetProductId tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(SourceProductId src, TargetProductId tgt)
+    }
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCase
+    ProductCommandController --> CopyDataFromProductToAnotherUseCase
+
+}
+
+package spi {
+    class ProductDBRepository {}
+    interface DBInteractor {}
+    ProductRepository <|.. ProductDBRepository
+    ProductDBRepository -> DBInteractor: use
+}
+
+
+package infrastructure-spi {
+    class DBClient {}
+    DBInteractor <|. DBClient : implement
+}
+
+package infrastructure-api {
+    class HttpRouter {}
+    class CommandLineClient {}
+    HttpRouter -> ProductHTTPController
+    CommandLineClient -> ProductCommandController
+}
+
+@enduml

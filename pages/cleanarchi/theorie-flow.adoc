@@ -23,37 +23,7 @@ Transition : commençons le use case input port
 
 [plantuml]
 ....
-@startuml
-package before {
-    package application {
-        class CopyDataFromProductToAnotherUseCase {}
-    }
-
-    package api {
-        class ProductHTTPController {}
-        class ProductCommandController {}
-        ProductHTTPController --> CopyDataFromProductToAnotherUseCase
-        ProductCommandController --> CopyDataFromProductToAnotherUseCase
-    }
-}
-
-package after {
-    package application {
-        class CopyDataFromProductToAnotherUseCase {}
-        interface CopyDataFromProductToAnotherUseCaseInputPort {}
-
-        CopyDataFromProductToAnotherUseCaseInputPort <|.. CopyDataFromProductToAnotherUseCase
-    }
-
-    package api {
-        class ProductHTTPController {}
-        class ProductCommandController {}
-        ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
-        ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
-    }
-}
-
-@enduml
+include::{plantumldir}cleanarchi/flow/input-port.puml[]
 ....
 
 [NOTE.speaker]
@@ -77,16 +47,7 @@ Transition : partie suivante : l'interactor
 
 [plantuml]
 ....
-@startuml
-    package application {
-        class CopyDataFromProductToAnotherUseCase {}
-        interface CopyDataFromProductToAnotherUseCaseInputPort {
-            public CopyData...InputPort(CopyPresenter presenter)
-        }
-
-        CopyDataFromProductToAnotherUseCaseInputPort <|.. CopyDataFromProductToAnotherUseCase
-    }
-@enduml
+include::{plantumldir}cleanarchi/flow/interactor.puml[]
 ....
 
 [NOTE.speaker]
@@ -109,25 +70,13 @@ Transition : Avec un diag de séquence c'est plus simple
 
 [cols=2]
 |===
-a|[plantuml]
+^a|[plantuml]
 ....
-@startuml
-
-Controller -> "Use Case": call
-"Use Case" -> "Use Case": do job
-"Use Case" --> Controller: return data
-
-@enduml
+include::{plantumldir}cleanarchi/flow/interactor-standard.puml[]
 ....
-a|[plantuml]
+^a|[plantuml]
 ....
-@startuml
-
-Controller -> "Use Case": call
-"Use Case" -> "Use Case": do job
-"Use Case" -> Presenter: present
-
-@enduml
+include::{plantumldir}cleanarchi/flow/interactor-presenter.puml[]
 ....
 |===
 
@@ -160,17 +109,7 @@ Transition : prenons un exemple plutôt technique
 
 [plantuml]
 ....
-interface DataPresenter {
-    public presentData()
-}
-class JSONPresenter {}
-class HTMLPresenter {}
-class InMessageQueuePresenter {}
-
-DataPresenter <|.. JSONPresenter
-DataPresenter <|.. HTMLPresenter
-DataPresenter <|.. InBrokerPresenter
-DataPresenter <|.. InMessageQueuePresenter
+include::{plantumldir}cleanarchi/flow/presenter-sample.puml[]
 ....
 
 [NOTE.speaker]
@@ -189,16 +128,7 @@ Transition : Mais ce pattern peut être aussi utile d'un point de vue fonctionne
 
 [plantuml]
 ....
-interface DataPresenter {
-    public presentData()
-}
-class JSONFullDataPresenter {}
-class JSONLightDataPresenter {}
-class JSONOnlyIdsDataPresenter {}
-
-DataPresenter <|.. JSONFullDataPresenter
-DataPresenter <|.. JSONLightDataPresenter
-DataPresenter <|.. JSONOnlyIdsDataPresenter
+include::{plantumldir}cleanarchi/flow/presenter-sample-2.puml[]
 ....
 
 [NOTE.speaker]
@@ -247,22 +177,7 @@ Transition : Revenons sur notre flow de control et la partie output port avec la
 
 [plantuml]
 ....
-package application {
-    class CopyDataFromProductToAnotherUseCase {}
-    interface CopyDataFromProductToAnotherUseCaseInputPort {}
-    interface CopyDataPresenter {
-        public void presentCopy()
-    }
-    CopyDataFromProductToAnotherUseCase -> CopyDataPresenter
-    CopyDataFromProductToAnotherUseCaseInputPort <|.. CopyDataFromProductToAnotherUseCase
-}
-
-package api {
-    class ProductHTTPController {}
-    class ProductCommandController {}
-    ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
-    ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
-}
+include::{plantumldir}cleanarchi/flow/presenter-interface.puml[]
 ....
 
 [NOTE.speaker]
@@ -283,28 +198,7 @@ Transition : c'est bien les interface, mais on rajoute les vrais présenter, ça
 
 [plantuml]
 ....
-package application {
-    class CopyDataFromProductToAnotherUseCase {}
-    interface CopyDataFromProductToAnotherUseCaseInputPort {}
-    interface CopyDataPresenter {
-        public void presentCopy()
-    }
-    CopyDataFromProductToAnotherUseCase -> CopyDataPresenter
-    CopyDataFromProductToAnotherUseCaseInputPort <|.. CopyDataFromProductToAnotherUseCase
-}
-
-package api {
-    class ProductHTTPController {}
-    class ProductCommandController {}
-    class JSONPresenter {}
-    class CommandLinePresenter {}
-    ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
-    ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
-    ProductHTTPController -> JSONPresenter
-    ProductCommandController -> CommandLinePresenter
-    JSONPresenter --|> CopyDataPresenter
-    CommandLinePresenter --|> CopyDataPresenter
-}
+include::{plantumldir}cleanarchi/flow/presenter-concrete.puml[]
 ....
 
 [NOTE.speaker]
@@ -336,86 +230,7 @@ Transition :  maintenant ce flow de control mis en place, branchons le avec le r
 
 [plantuml]
 ....
-@startuml
-package business {
-    class Product {
-        public Product();
-        public bool canBeCopied();
-    }
-
-    class ProductDataCopier {
-        public void copyProductData(Product, Product);
-    }
-
-    interface ProductRepository {
-        public persist(Product)
-    }
-    ProductDataCopier .> Product: handle
-    Product<.. ProductRepository: handle
-}
-package application {
-    class CopyDataFromProductToAnotherUseCase {
-        public invoke(SourceProductId, TargetProductId)
-    }
-    interface CopyDataFromProductToAnotherUseCaseInputPort {
-        public CopyData...InputPort(CopyPresenter presenter)
-        public invoke(SourceProductId, SourceProductId)
-    }
-    interface CopyDataPresenter {}
-
-    CopyDataFromProductToAnotherUseCaseInputPort <|.. CopyDataFromProductToAnotherUseCase
-
-
-    class ProductProxy {}
-    interface SourceProduct {}
-    interface TargetProduct {}
-    class SourceProductId {}
-    class TargetProductId {}
-    SourceProduct -u-> SourceProductId
-    TargetProduct -u-> TargetProductId
-    CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
-    CopyDataFromProductToAnotherUseCase --> ProductRepository: use
-    ProductProxy --|> Product
-    SourceProduct <|.. ProductProxy
-    TargetProduct <|.. ProductProxy
-}
-package api {
-    class ProductHTTPController {
-        public void copy(SourceProductId src, TargetProductId tgt)
-    }
-
-    class ProductCommandController {
-        public void copy(SourceProductId src, TargetProductId tgt)
-    }
-    class JSONPresenter {}
-    class CommandLinePresenter {}
-    ProductHTTPController --> CopyDataFromProductToAnotherUseCaseInputPort
-    ProductCommandController --> CopyDataFromProductToAnotherUseCaseInputPort
-    JSONPresenter --|> CopyDataPresenter
-    CommandLinePresenter --|> CopyDataPresenter
-}
-
-package spi {
-    class ProductDBRepository {}
-    interface DBInteractor {}
-    ProductRepository <|. ProductDBRepository
-    ProductDBRepository -> DBInteractor: use
-}
-
-
-package infrastructure-spi {
-    class DBClient {}
-    DBInteractor <|. DBClient : implement
-}
-
-package infrastructure-api {
-    class HttpRouter {}
-    class CommandLineClient {}
-    HttpRouter --> ProductHTTPController
-    CommandLineClient --> ProductCommandController
-}
-
-@enduml
+include::{plantumldir}cleanarchi/flow/presenter.puml[]
 ....
 
 [NOTE.speaker]

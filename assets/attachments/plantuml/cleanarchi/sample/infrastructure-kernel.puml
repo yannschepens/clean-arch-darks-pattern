@@ -1,0 +1,18 @@
+@startuml
+
+package infrastructure {
+    class ConfigurationManager {}
+    class FrameworkKernel {}
+    class DependencyInjector {}
+    class HttpRouter {}
+    class DBClient {}
+    class CommandLineClient {}
+
+    FrameworkKernel -> ConfigurationManager: use
+    FrameworkKernel --> DependencyInjector: configure
+    FrameworkKernel --> HttpRouter: configure
+    FrameworkKernel --> DBClient: configure
+    FrameworkKernel --> CommandLineClient: configure
+}
+
+@enduml

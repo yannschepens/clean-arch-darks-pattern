@@ -1,0 +1,15 @@
+@startuml
+
+package interfaceadapters {
+    class ProductHTTPController {
+        public void copy(String src, String tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(String src, String tgt)
+    }
+
+    class ProductDBRepository {}
+}
+
+@enduml

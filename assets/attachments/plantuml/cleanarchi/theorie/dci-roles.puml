@@ -1,0 +1,19 @@
+@startuml
+
+interface ProductRepository {
+    public void modifyProduct(ProductToModify product)
+    public Product getProduct(ProductIdentifier productId)
+    public void createProduct(NewProductToCreate product)
+}
+
+class Product {}
+class ProductToModify {}
+class NewProductToCreate {}
+class ProductIdentifier {}
+Product -> ProductIdentifier
+
+ProductRepository ..> ProductToModify: manipulate
+ProductRepository ..> NewProductToCreate: manipulate
+ProductRepository ..> Product: manipulate
+
+@enduml

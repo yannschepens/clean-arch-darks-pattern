@@ -62,49 +62,13 @@ Un des plus gros sujet de débat entre Nico et Yann.
 == 5. Attention avec le DDD et le niveau d'isolation
 
 [plantuml]
-.Component
 ----
-@startuml
-!include <C4/C4_Container>
-
-Container_Boundary(domain, "myproj.<domain>") {
-    Container_Boundary(core, "core") {
-        Container(usecase, "Usecase")
-        Container(entity, "Entity")
-    }
-    Container_Boundary(restapi, "restapi") {
-        Container(controler, "Controler")
-    }
-    Container_Boundary(storage, "storage") {
-        Container(repository, "Repository")
-        Container(client, "External system clients")
-    }
-}
-@enduml
+include::{plantumldir}cleanarchi/badpractice/ddd-c4.puml[]
 ----
 
 [plantuml]
-.ACL de communication inter domaine
 ----
-@startuml
-package product.storage {
-    interface EmployeeDataSource
-    class ExternalEmployeeRepository
-}
-
-package person.usecase {
-    class GetPersonsUseCase
-}
-
-package api.productacl {
-    class  PersonEmployeeDataSource
-}
-
-ExternalEmployeeRepository -> EmployeeDataSource: uses
-PersonEmployeeDataSource -|> EmployeeDataSource
-PersonEmployeeDataSource -> GetPersonsUseCase: uses
-
-@enduml
+include::{plantumldir}cleanarchi/badpractice/ddd-acl.puml[]
 ----
 
 [NOTE.speaker]

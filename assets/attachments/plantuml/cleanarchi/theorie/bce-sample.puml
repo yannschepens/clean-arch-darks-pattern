@@ -1,0 +1,21 @@
+@startuml
+
+class Actor
+
+package Boundary {
+    class ProductRestController
+}
+
+package Control {
+    class GetProduct
+}
+
+package Entity {
+    class Product
+}
+
+Actor -> ProductRestController
+ProductRestController -> GetProduct
+GetProduct -> Product
+
+@enduml

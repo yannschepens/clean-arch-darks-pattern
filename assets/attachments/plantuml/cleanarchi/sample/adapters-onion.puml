@@ -1,0 +1,20 @@
+@startuml
+
+package api {
+    class ProductHTTPController {
+        public void copy(String src, String tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(String src, String tgt)
+    }
+}
+
+package spi {
+
+    class ProductDBRepository {
+
+    }
+}
+
+@enduml

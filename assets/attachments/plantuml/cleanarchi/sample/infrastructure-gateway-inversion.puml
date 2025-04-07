@@ -1,0 +1,16 @@
+@startuml
+
+package spi {
+    class ProductDBRepository {}
+    interface DBInteractor {}
+
+    ProductDBRepository -> DBInteractor: use
+}
+
+package infrastructure {
+    class DBClient {}
+
+    DBInteractor <|.. DBClient : implement
+}
+
+@enduml

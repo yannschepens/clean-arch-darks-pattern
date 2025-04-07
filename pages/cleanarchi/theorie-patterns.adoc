@@ -66,30 +66,7 @@ Profitons de ce moment pour identifier les impacts de ces premiers principes, et
 
 [plantuml]
 ....
-@startuml
-
-package ViewLayer {
-    class View
-}
-package ControllerLayer {
-    class FrontController
-    class Controller
-}
-package BusinessLayer {
-    class Service
-    class Model
-}
-package DataAccessLayer {
-    class Repository
-}
-
-Controller --> View: "Use to present"
-FrontController -> Controller: "Use to respond user request"
-Controller -> Service: "Use to manipulate model"
-Service ..> Model: "Manipulate model"
-Service -> Repository: "Use to store data"
-
-@enduml
+include::{plantumldir}mvc/mvc.puml[]
 ....
 
 
@@ -115,19 +92,7 @@ Transition : D'un point de vue plus globale, ça donne ça.
 
 [plantuml]
 ....
-@startuml
-
-package Controller {}
-
-package Business {}
-package View {}
-package DataAccess {}
-
-Controller --> View: depends on
-Controller -> Business: depends on
-Business -> DataAccess: depends on
-
-@enduml
+include::{plantumldir}mvc/mvc-simple.puml[]
 ....
 
 [NOTE.speaker]
@@ -145,17 +110,7 @@ Transition : C'est une des origines de l'architecture en onion
 
 [plantuml]
 ....
-@startuml
-package Entrypoints {}
-package BusinessLayer {
-    interface DataAccessInterface
-}
-package DataAccess {}
-
-Entrypoints -> BusinessLayer
-DataAccessInterface <|. DataAccess
-
-@enduml
+include::{plantumldir}cleanarchi/theorie/onion-inversion.puml[]
 ....
 
 [%step]
@@ -178,42 +133,7 @@ Reprenons le diagramme MVC d'orgine et voyons les changements...
 
 [plantuml]
 ....
-@startuml
-
-package Entrypoints {
-    package ControllerLayer {
-        class FrontController
-        class Controller
-        interface ViewInterface
-    }
-
-    package ViewLayer {
-        class View
-    }
-}
-package BusinessLayer {
-    class Service
-    class Model
-    interface DataAccessInterface
-}
-package DataAccess {
-    package DataAccessLayer {
-        class Repository
-    }
-}
-
-
-View .|> ViewInterface
-
-Controller -> Service: "Use to manipulate model"
-FrontController --> Controller: "Use to respond user request"
-Service ..> Model: "Manipulate model"
-Service .> DataAccessInterface: "Use to store data"
-Controller .> ViewInterface: "Use to present"
-
-Repository .|> DataAccessInterface
-
-@enduml
+include::{plantumldir}cleanarchi/theorie/onion.puml[]
 ....
 
 [NOTE.speaker]
@@ -262,19 +182,7 @@ Transition : l'aspect screaming peut s'appliquer dans au moins 2 aspects du code
 
 [plantuml]
 ....
-@startuml
-package BasicNaming {
-    interface ProductUseCaseInputPort
-    class ProductUseCaseInputPortImpl
-    ProductUseCaseInputPortImpl .up.|> ProductUseCaseInputPort
-}
-package ScreamingNaming {
-    interface ProductPresenter
-    class ProductJsonPresenter
-    ProductJsonPresenter .up.|> ProductPresenter
-}
-
-@enduml
+include::{plantumldir}cleanarchi/theorie/screaming-principe.puml[]
 ....
 
 [NOTE.speaker]
@@ -293,30 +201,7 @@ Transition : mais ça s'applique aussi au niveau de l'organisation du code et du
 
 [plantuml]
 ....
-@startuml
-package BasicNaming {
-    package Controller {}
-    package Business {}
-    package DataAccess {}
-    package NotificationServices {}
-
-    Controller --[hidden]> Business
-    Business --[hidden]> DataAccess
-    DataAccess -[hidden]> NotificationServices
-}
-
-package ScreamingNaming {
-    package ProductRestApi {}
-    package ProductManagement {}
-    package ProductStorage {}
-    package NotificationProvider {}
-
-    ProductRestApi --[hidden]> ProductManagement
-    ProductManagement --[hidden]> ProductStorage
-    ProductStorage -[hidden]> NotificationProvider
-}
-
-@enduml
+include::{plantumldir}cleanarchi/theorie/screaming-sample.puml[]
 ....
 
 [NOTE.speaker]
@@ -383,21 +268,7 @@ Transition : Voyons comment appliquer cette approche sur un exemple
 
 [plantuml]
 ....
-@startuml
-
-interface ProductRepository {
-    public void modifyProduct(Product product)
-    public Product getProduct(ProductIdentifier productId)
-    public void createProduct(Product product)
-}
-
-class Product {}
-class ProductIdentifier {}
-Product -> ProductIdentifier
-
-ProductRepository ..> Product: manipulate
-
-@enduml
+include::{plantumldir}cleanarchi/theorie/dci-principe.puml[]
 ....
 
 [NOTE.speaker]
@@ -418,25 +289,7 @@ Transition : Essayons d'apporter la notion de role là dedans.
 
 [plantuml]
 ....
-@startuml
-
-interface ProductRepository {
-    public void modifyProduct(ProductToModify product)
-    public Product getProduct(ProductIdentifier productId)
-    public void createProduct(NewProductToCreate product)
-}
-
-class Product {}
-class ProductToModify {}
-class NewProductToCreate {}
-class ProductIdentifier {}
-Product -> ProductIdentifier
-
-ProductRepository ..> ProductToModify: manipulate
-ProductRepository ..> NewProductToCreate: manipulate
-ProductRepository ..> Product: manipulate
-
-@enduml
+include::{plantumldir}cleanarchi/theorie/dci-roles.puml[]
 ....
 
 [NOTE.speaker]
@@ -459,30 +312,7 @@ Transition : on peut même aller un peu loin en poussant le pattern, rendre ça 
 
 [plantuml]
 ....
-@startuml
-
-interface ProductRepository {
-    public void modifyProduct(UpdatableProduct product)
-    public Product getProduct(ProductIdentifier productId)
-    public void createProduct(CreatableProduct product)
-
-}
-
-
-interface UpdatableProduct {}
-interface CreatableProduct {}
-class Product {}
-class ProductIdentifier {}
-Product -> ProductIdentifier
-
-
-ProductRepository .u.> UpdatableProduct: manipulate
-ProductRepository .u.> CreatableProduct: manipulate
-ProductRepository .u.> Product: manipulate
-Product ..|> UpdatableProduct
-Product ..|> CreatableProduct
-
-@enduml
+include::{plantumldir}cleanarchi/theorie/dci-roles-interfaces.puml[]
 ....
 
 [NOTE.speaker]
@@ -551,18 +381,7 @@ Transition : mais prenons un exemple quand même
 
 [plantuml]
 ....
-@startuml
-
-class ProductCopier {
-    public void copyProductData(Product sourceProduct, Product targetProduct);
-}
-
-class Product {}
-
-ProductCopier ..> Product: Product with role : source
-ProductCopier ..> Product: Product with role : target
-
-@enduml
+include::{plantumldir}cleanarchi/theorie/dci-sample.puml[]
 ....
 
 [NOTE.speaker]
@@ -581,24 +400,7 @@ Transition : mais on peut aller plus loin
 
 [plantuml]
 ....
-@startuml
-
-class ProductCopier {
-    public void copyProductData(SourceProduct sourceProduct, TargetProduct targetProduct);
-}
-
-class Product {}
-
-interface SourceProduct {}
-interface TargetProduct {}
-
-Product ..|> SourceProduct
-Product ..|> TargetProduct
-
-ProductCopier ..> SourceProduct: Product with role : source
-ProductCopier ..> TargetProduct: Product with role : target
-
-@enduml
+include::{plantumldir}cleanarchi/theorie/dci-sample-next.puml[]
 ....
 
 [NOTE.speaker]
@@ -616,29 +418,7 @@ Transition : par contre, ça entraine un souci de sens de dépendances.
 
 [plantuml]
 ....
-@startuml
-
-package Services {
-    class ProductCopier {
-        public void copyProductData(SourceProduct sourceProduct, TargetProduct targetProduct);
-    }
-    interface SourceProduct {}
-    interface TargetProduct {}
-
-}
-
-package Model {
-    class Product {}
-}
-
-
-Product ..|> SourceProduct
-Product ..|> TargetProduct
-
-ProductCopier ..> SourceProduct: Product with role : source
-ProductCopier ..> TargetProduct: Product with role : target
-
-@enduml
+include::{plantumldir}cleanarchi/theorie/dci-sample-problem.puml[]
 ....
 
 [NOTE.speaker]
@@ -657,32 +437,7 @@ Transition : mais on peut regler ça
 
 [plantuml]
 ....
-@startuml
-
-package Services {
-    class ProductCopier {
-        public void copyProductData(SourceProduct sourceProduct, TargetProduct targetProduct);
-    }
-    interface SourceProduct {}
-    interface TargetProduct {}
-    class ProductProxy {}
-}
-
-package Model {
-    class Product {}
-}
-
-
-ProductProxy ..|> SourceProduct
-ProductProxy ..|> TargetProduct
-
-ProductCopier ..> SourceProduct: Product with role : source
-ProductCopier ..> TargetProduct: Product with role : target
-
-ProductProxy ---> Product
-ProductProxy --|> Product
-
-@enduml
+include::{plantumldir}cleanarchi/theorie/dci-sample-proxy.puml[]
 ....
 
 [NOTE.speaker]
@@ -716,21 +471,7 @@ Transition : mais prenons encore un exemple pour voir les implications.
 
 [plantuml]
 ....
-@startuml
-
-package Services {
-    class ProductCopier {
-        public void copyProductData(SourceProduct, TargetProduct);
-    }
-}
-
-package Interaction {
-    class CopyProductToAnotherUseCase {
-        public void invoke(SourceProduct, TargetProduct);
-    }
-}
-
-Services ..> Interaction: On donne un "sens" au service
+include::{plantumldir}cleanarchi/theorie/dci-sample-interaction.puml[]
 ....
 
 [NOTE.speaker]
@@ -821,38 +562,12 @@ Transition : Le BCE amène aussi la notion de contrainte de robustesse, schémat
 
 [plantuml]
 ....
-@startuml
-
-cloud Cloud
-
-actor Actor
-boundary Boundary
-control Control
-entity Entity
-
-Actor -> Boundary
-Boundary -> Control
-Control -> Boundary
-Control -> Entity
-Entity -> Control
-
-@enduml
+include::{plantumldir}cleanarchi/theorie/bce-base.puml[]
 ....
 
 [plantuml]
 ....
-@startuml
-
-class Actor
-class Boundary
-class Control
-class Entity
-
-Actor <-> Boundary: communicate
-Boundary <-> Control: communicate
-Control <-> Entity: communicate
-
-@enduml
+include::{plantumldir}cleanarchi/theorie/bce-principe.puml[]
 ....
 
 [NOTE.speaker]
@@ -884,27 +599,7 @@ Besoin fonctionnel simple : Récupérer un produit
 
 [plantuml]
 ....
-@startuml
-
-class Actor
-
-package Boundary {
-    class ProductRestController
-}
-
-package Control {
-    class GetProduct
-}
-
-package Entity {
-    class Product
-}
-
-Actor -> ProductRestController
-ProductRestController -> GetProduct
-GetProduct -> Product
-
-@enduml
+include::{plantumldir}cleanarchi/theorie/bce-sample.puml[]
 ....
 
 [NOTE.speaker]

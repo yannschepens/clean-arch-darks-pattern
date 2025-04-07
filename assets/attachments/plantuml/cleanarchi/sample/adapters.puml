@@ -1,0 +1,55 @@
+@startuml
+package business {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+
+    class ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ProductDataCopier .> Product: handle
+    Product<.. ProductRepository: handle
+}
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(SourceProduct, TargetProduct)
+    }
+    class ProductProxy {}
+    interface SourceProduct {}
+    interface TargetProduct {}
+    CopyDataFromProductToAnotherUseCase --> ProductDataCopier: use
+    CopyDataFromProductToAnotherUseCase --> ProductRepository: use
+    ProductProxy --|> Product
+    SourceProduct <|.. ProductProxy
+    TargetProduct <|.. ProductProxy
+}
+package api {
+    class ProductHTTPController {
+        public void copy(ProductIdentifier src, ProductIdentifier tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(ProductIdentifier src, ProductIdentifier tgt)
+    }
+
+
+    class ProductIdentifier {}
+    ProductHTTPController .> ProductIdentifier: use
+    ProductCommandController .> ProductIdentifier: use
+    ProductHTTPController --> CopyDataFromProductToAnotherUseCase
+    ProductCommandController --> CopyDataFromProductToAnotherUseCase
+}
+
+package spi {
+    class ProductDBRepository {
+
+    }
+    ProductRepository <|- ProductDBRepository
+}
+
+@enduml

@@ -1,0 +1,6 @@
+@startuml
+
+:User: -> (Copier les données d'un produit dans un autre) : HTTP
+:User: -> (Copier les données d'un produit dans un autre) : Command line
+
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+
+package api {
+    class ProductHTTPController {
+        public void copy(SourceProductId src, TargetProductId tgt)
+    }
+
+    class ProductCommandController {
+        public void copy(SourceProductId src, TargetProductId tgt)
+    }
+}
+
+package infrastructure {
+    class HttpRouter {}
+    class CommandLineClient {}
+
+    HttpRouter --> ProductHTTPController
+    CommandLineClient --> ProductCommandController
+}
+
+class User
+
+User --> HttpRouter
+User --> CommandLineClient
+
+@enduml

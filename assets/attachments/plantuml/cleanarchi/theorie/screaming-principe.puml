@@ -1,0 +1,13 @@
+@startuml
+package BasicNaming {
+    interface ProductUseCaseInputPort
+    class ProductUseCaseInputPortImpl
+    ProductUseCaseInputPortImpl .up.|> ProductUseCaseInputPort
+}
+package ScreamingNaming {
+    interface ProductPresenter
+    class ProductJsonPresenter
+    ProductJsonPresenter .up.|> ProductPresenter
+}
+
+@enduml

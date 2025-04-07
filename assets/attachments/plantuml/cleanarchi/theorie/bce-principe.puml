@@ -1,0 +1,12 @@
+@startuml
+
+class Actor
+class Boundary
+class Control
+class Entity
+
+Actor <-> Boundary: communicate
+Boundary <-> Control: communicate
+Control <-> Entity: communicate
+
+@enduml

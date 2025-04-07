@@ -1,0 +1,11 @@
+@startuml
+package interfaceadapter {
+    class Controller {}
+}
+
+package framework {
+    class Annotation {}
+}
+Controller -> Annotation
+
+@enduml

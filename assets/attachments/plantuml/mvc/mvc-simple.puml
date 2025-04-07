@@ -1,0 +1,13 @@
+@startuml
+
+package Controller {}
+
+package Business {}
+package View {}
+package DataAccess {}
+
+Controller --> View: depends on
+Controller -> Business: depends on
+Business -> DataAccess: depends on
+
+@enduml

@@ -9,6 +9,7 @@
 :docinfo: private
 :revealjs_slideNumber: true
 :imagesdir: ./assets/default/images/
+:plantumldir: ./assets/attachments/plantuml/
 
 [NOTE.speaker]
 ====

@@ -1,0 +1,16 @@
+@startuml
+
+cloud Cloud
+
+actor Actor
+boundary Boundary
+control Control
+entity Entity
+
+Actor -> Boundary
+Boundary -> Control
+Control -> Boundary
+Control -> Entity
+Entity -> Control
+
+@enduml
