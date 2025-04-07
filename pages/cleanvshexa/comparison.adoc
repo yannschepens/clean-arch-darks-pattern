@@ -15,7 +15,7 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 == Avantages
 
 [.hexa-background]
-== 1. Perte de contraintes de robustesse
+== 1. Allègement des contraintes de robustesse
 
 [NOTE.speaker]
 ====
