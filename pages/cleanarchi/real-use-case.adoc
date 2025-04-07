@@ -1,0 +1,82 @@
+= Clean archi - pour quels cas ?
+
+[NOTE.speaker]
+====
+*[YSC]* +
+
+* On a pas mal critiqué la difficulté et/ou inutilité de certaines parties de la clean archi.
+* Mais deux/trois mots sur tout ça
+
+Transition : Déjà, elle n'est pas toute jeune cette architecture
+====
+
+== Clean archi - 20 ans
+
+[NOTE.speaker]
+====
+*[YSC]* +
+
+* Le pattern a été développé, il y a 20 ans.
+* On faisait encore beaucoup de monolithe
+* Maintenant, on va plus facilement vers des services plus petits, et on a donc moins de besoin de découpe intra applicatif
+* Y'a un changement de mentalité sur l'architecture solution de manière générale
+* Nos frameworks sont aussi plus stable
+* On a beaucoup plus d'application web, ou orienté web qu'avant, donc avec un cadre de développement spécifique et des contraintes/habitudes différentes
+
+Transition : Ceci dit, elle reste clairement applicables dans certains contexte, mais pour ça, on va devoir ouvrir un peu notre champs d'étude
+====
+
+
+== Le monde du software
+
+[NOTE.speaker]
+====
+*[YSC]* +
+
+* Le développement logiciel ne se résume pas à du client/serveur
+* On peut parler de client lourd multiplaforme/multi OS (Gimp, Libreoffice par exemple)
+* D'application mobile
+* De métier très lourd avec beaucoup de règles métier (médical, bancaire)
+* De traitements batch
+* De microprogramme
+
+* Bref, avec des cas d'usages, des outils, des framework (ou pas), très différents
+
+Transition : En ouvrant notre champ de vision, regardons quelques élements qui nous gènent.
+
+====
+
+== Ne pas utiliser le framework dans le code
+
+[NOTE.speaker]
+====
+*[YSC]* +
+
+* Si vous faites un programme qui doit pouvoir être déployé sur Windows/Linux ou MacOs
+* Vous allez chercher, malgré tout à conserver un maximum de code commun.
+* Même si des outils comme java ou d'autre langage permettent de nous simplifier le cross plateforme, il peut y avoir des différentes entre les OS pour aller exploiter les composants de l'OS
+* Un autre exemple dans ce cas, un serveur Web. Sans avoir fait de recherche, on peut très bien imaginer que la communication avec l'OS sera différentes en fonction de ce dernier
+* Encore un autre exemple : un outil de génération automatique de doc swagger qui se veut multiframework. Ben, c'est dans le nom.
+* Vous avez compris le principe, et j'ai encore des tonnes d'exemples
+
+Transtion : un autre pattern qu'on a pas mal critiqué
+====
+
+== Le pattern presenter et le flow de control
+
+[NOTE.speaker]
+====
+*[YSC]* +
+
+* Thomas, tu veux en parler ? <= Joke inside
+* Dans du web ou de la ligne, c'est difficile (pas impossible) de voir un cas d'usage, le principe request/response synchrone fait que l'affichage passe dans le même flux que la demande.
+* Ex. : Dans un monde asynchrone, la presentation est décorrelée de la demande
+* Ex. : Dans une application où la vue est géré par un système différent, voir un thread différent, ce n'est plus de la responsabilité du controller (aka point d'entrée), de savoir comment et où afficher l'information.
+* Ex. : Imaginez, vous êtes chez McDo, le caissier prend votre commande, l'affiche du résultat va se faire sur son écran, imprimer un ticket, envoyer la commande sur les autres écrans du restau, etc.
+* Idem : vous voyez le principe.
+
+
+* on ne vas pas reprendre tous les cas, l'idée était surtout de bien repréciser que notre étude se porte dans un contexte très particulier et que la clean archi peut être justifié dans certains cas.
+
+* Transition : Reprenons le court de nos études sur le sujet sur ces archi dans un contexte web (on enchaine sur l'architecture hexa).
+====

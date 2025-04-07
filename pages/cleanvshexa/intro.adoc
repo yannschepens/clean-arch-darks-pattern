@@ -3,7 +3,7 @@
 [NOTE.speaker]
 ====
 *[YSC]* +
-Allez, retour de pause, on s'y colle mais avec quelques choses de plus leger
+
 
 Transition : Parlons d'une autre architecture,
 

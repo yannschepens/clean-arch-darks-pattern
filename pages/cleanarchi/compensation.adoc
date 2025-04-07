@@ -4,6 +4,8 @@
 [NOTE.speaker]
 ====
 *[NGI]* +
+Allez, retour de pause.
+
 On a pu voir ensemble tout un tas de problème, ou difficulté lié à la mise en place de la clean archi. Nous ne les traiterons pas un par un mais les approches qu'on va vous fournir les reglerons, ou au moins mitigerons dans leur ensemble.
 
 Transition : commençons par un gros morceau.
@@ -318,6 +320,6 @@ Ces outils sont là pour nous simplifier la tache, utilisons les.
 
 Intelligement, mais utilisez-on les.
 
-Transition : Bonne pause, à tout à l'heure.
+Transition : on a dit beaucoup de chose négatif, inutile sur la clean, donc avant de passer à la suite, on va quand même refaire un point sur l'utilité de cette architecture. Yann ?
 ====
 
