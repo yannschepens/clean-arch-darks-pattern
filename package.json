@@ -11,7 +11,7 @@
         "."
       ],
       "ignore": "dist/",
-      "extensions": "js,adoc,css",
+      "extensions": "js,adoc,css,png,svg,jpg,jpeg",
       "quiet": false
     }
   },

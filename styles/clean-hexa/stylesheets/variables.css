@@ -1,0 +1,70 @@
+:root {
+    --first-ultra-light: #fff9e5;
+    --first-light: #fff097;
+    --first: #ffc700;
+    --first-dark: #A88300;
+    --first-ultra-dark: #6D5600;
+
+    --second-ultra-light: #dee4c2;
+    --second-light: #adbd68;
+    --second: #889842;
+    --second-dark: #40481F;
+    --second-ultra-dark: #212410;
+
+    --third-ultra-light: #f1bc99;
+    --third-light: #e37934;
+    --third: #914513;
+    --third-dark: #54280b;
+    --third-ultra-dark: #2c1506;
+
+    --fourth-ultra-light: #ffd0bd;
+    --fourth-light: #ff8a5c;
+    --fourth: #ff4b05;
+    --fourth-dark: #6E2102;
+    --fourth-ultra-dark: #341001;
+
+    --fifth-ultra-light: #bcd4c8;
+    --fifth-light: #7aa992;
+    --fifth: #476f5b;
+    --fifth-dark: #2e473a;
+    --fifth-ultra-dark: #1d2d25;
+
+    --onepoint: #009EDC;
+    --onepoint-light : #ffffff;
+    --onepoint-dark : #0C1113;
+    --etech: #005F85;
+    --etech-secondary: #720085;
+
+
+    --background-light: var(--first-ultra-light);
+    --text-light: var(--third-ultra-dark);
+    --primary-light: var(--second-dark);
+    --secondary-light: var(--fifth);
+    --hightlight-light: var(--fourth-dark);
+    --overlay-light: var(--first-light);
+
+    --background-dark: var(--third-ultra-dark);
+    --text-dark: var(--first-light);
+    --primary-dark: var(--second-light);
+    --secondary-dark: var(--fifth);
+    --hightlight-dark: var(--fourth);
+    --overlay-dark: var(--third);
+
+    --background: var(--background-light);
+    --text: var(--text-light);
+    --title: var(--primary-light);
+    --sub-title: var(--secondary-light);
+
+    /* éléments de fond par défaut */
+    --part-background-images: none;
+    --part-background-size: 15%;
+    --part-background-position: 5% 95%;
+    --part-background-repeat: no-repeat;
+
+    /* éléments de fond par défaut */
+    --type-background-images: none;
+    --type-background-size: 15%;
+    --type-background-position: 95% 5%;
+    --type-background-repeat: no-repeat;
+
+}

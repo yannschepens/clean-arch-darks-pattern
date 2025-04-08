@@ -1,0 +1,10 @@
+:root {
+    --primary: #005F85;
+    --onepoint: #009EDC;
+    --violet: #720085;
+    --black: #0C1113;
+    --white: #ffffff;
+    --text: var(--black);
+    --background: var(--white);
+    --title: var(--violet);
+}

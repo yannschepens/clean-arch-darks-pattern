@@ -3,13 +3,13 @@
 :revealjs_theme: white
 :revealjs_progress: true
 :revealjs_history: true
-:customcss: ./styles/etech/stylesheets/style.css
+:customcss: ./styles/clean-hexa/stylesheets/style.css
 :revealjsdir: ./node_modules/reveal.js
 :revealjs_defaultTiming: 40
 :docinfo: private
 :revealjs_slideNumber: true
 :imagesdir: ./assets/default/images/
-:plantumldir: ./assets/attachments/plantuml/
+:plantumldir: ../../assets/attachments/plantuml/
 
 [NOTE.speaker]
 ====

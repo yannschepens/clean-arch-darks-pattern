@@ -1,0 +1,84 @@
+.reveal.slide {
+    background-image: url("../images/onepoint-black.png"), url("../images/e-tech-full.svg");
+    background-size: 200px, 200px;
+    background-position:  bottom left, bottom center;
+    background-repeat: no-repeat, no-repeat;
+    color: var(--text);
+    background-color: var(--background);
+}
+
+.reveal section img {
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+.reveal section.no-img-background img {
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+.reveal h1, .reveal h2, .reveal h3 {
+    text-transform: none;
+    color: var(--title);
+}
+
+.reveal h3 {
+    font-size: 1.0em;
+}
+
+code {
+    font-size: 0.7em;
+}
+
+.reveal .controls {
+    color: var(--text);
+}
+
+.reveal .progress {
+    color: var(--text);
+}
+
+/* First page design */
+
+.speakers h2 {
+    display: none;
+    opacity: 0 !important;
+}
+
+.speakers .tableblock td:first-child {
+    border-right: 1px solid;
+}
+
+.speakers .intro, .speakers .name, .speakers .role {
+    text-align: center;
+}
+
+.speakers .name {
+    font-size: smaller;
+    margin-top: -50px;
+}
+
+.speakers .role {
+    font-size: x-large;
+}
+
+.speakers .imageblock.intro img {
+    text-align: center;
+    width: 70%;
+    border-radius: 50%;
+}
+
+.speakers .intro-title {
+    margin-top: 100px;
+    font-weight: bold;
+}
+
+
+.speakers .intro-event {
+    margin-top: 40px;
+    font-size: smaller;
+}
+
+/* End of first page desing */
