@@ -289,6 +289,8 @@ Transition : Mais surtout
 [.cleanarch-background]
 == Rien sur la façon d'organiser le code
 
+image::clean-archi/illustrations/travolta.png[]
+
 [NOTE.speaker]
 ====
 *[YSC]* +
@@ -300,6 +302,8 @@ Transition : On a vu l'implem' by the book, donc sans structure, mais il y a poi
 
 [.cleanarch-background]
 == Prise de recul
+
+image::clean-archi/illustrations/think-guy.png[1, 70%]
 
 [NOTE.speaker]
 ====

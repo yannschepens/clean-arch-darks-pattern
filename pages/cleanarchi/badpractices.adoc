@@ -19,6 +19,8 @@ Transition : on a essayé de les catégoriser en 5 types, mais avant ça, on ren
 [.cleanarch-background]
 == UseCase vs CRUD
 
+image::clean-archi/illustrations/sceptical-child.png[]
+
 [NOTE.speaker]
 ====
 *[YSC]* +

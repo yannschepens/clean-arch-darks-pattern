@@ -1,8 +1,6 @@
 [.cleanarch-background]
 = Les dogmes
 
-TODO : image de secte
-
 [NOTE.speaker]
 ====
 *[YSC]*
@@ -34,6 +32,8 @@ Pour nos cas d'utilisation c'est souvent : ::
 [.cleanarch-background]
 == 2. Une architecture par défaut ?
 
+TODO : default pattern image
+
 [NOTE.speaker]
 ====
 *[TBL]* +
@@ -44,6 +44,11 @@ Vous allez pourrir votre parc applicatif en mettant de la clean arch partout.
 
 [.cleanarch-background]
 == 3. Le pattern presenter et le flow de control
+
+[plantuml]
+....
+include::{plantumldir}cleanarchi/flow/presenter-concrete.puml[]
+....
 
 [NOTE.speaker]
 ====
