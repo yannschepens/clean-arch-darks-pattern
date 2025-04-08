@@ -1,3 +1,4 @@
+[.main-title.background]
 = Les effets indésirables de nos Clean Archis
 :source-highlighter: highlightjs
 :revealjs_theme: white

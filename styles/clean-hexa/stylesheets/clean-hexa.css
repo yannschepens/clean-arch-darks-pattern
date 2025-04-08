@@ -1,24 +1,124 @@
 
 .reveal.slide {
     background-image:
-            url("../images/e-tech-full.svg"),
-            url("../images/onepoint-black.png"),
+            var(--type-background-images),
+            var(--decoration-background-images),
+            var(--event-background-images),
             var(--part-background-images);
-    background-size: 200px, 200px, var(--part-background-size);
-    background-position:  bottom left, bottom center, var(--part-background-position);
-    background-repeat: no-repeat, no-repeat, var(--part-background-repeat);
+    background-size:
+            var(--type-background-size),
+            var(--decoration-background-size),
+            var(--event-background-size),
+            var(--part-background-size);
+    background-position:
+            var(--type-background-position),
+            var(--decoration-background-position),
+            var(--event-background-position),
+            var(--part-background-position);
+    background-repeat:
+            var(--type-background-repeat),
+            var(--decoration-background-repeat),
+            var(--event-background-repeat),
+            var(--part-background-repeat);
+
     color: var(--text);
     background-color: var(--background);
 }
 
-.reveal.slide:has(section.cleanarch-background.present) {
-    --part-background-images: url("../images/clean.svg");
+.reveal.slide:has(section.main-title.present) {
+    --decoration-background-images: var(--clean-logo);
+    --event-background-images: var(--onepoint-logo-light);
+    --part-background-images: var(--hexa-logo);
+    --type-background-images: url("../images/abeille.svg");
+
+    --decoration-background-size: 20%;
+    --part-background-size: 20%;
+    --type-background-size: 20%;
 }
 
-.reveal.slide:has(section.hexa-background.present) {
-    --part-background-images: url("../images/hexa.svg");
+.reveal.slide:has(section.onepoint-background.present) {
+    --background: var(--onepoint-light);
+    --text: var(--onepoint-dark);
+    --title: var(--etech);
+    --sub-title: var(--etech-secondary);
 }
 
-.reveal.slide:has(section.together-background.present) {
-    --part-background-images: url("../images/together.svg");
+.reveal.slide:has(section.cleanarch-background.present),
+.reveal.slide:has(section.cleanarch-theorie-background.present),
+.reveal.slide:has(section.cleanarch-demo-background.present),
+.reveal.slide:has(section.cleanarch-warn-background.present),
+.reveal.slide:has(section.cleanarch-idea-background.present),
+.reveal.slide:has(section.cleanarch-all-background.present)  {
+    --part-background-images: var(--clean-logo);
+    --background: var(--second-ultra-light);
+    --text: var(--text-light);
+    --title: var(--second-dark);
+    --sub-title: var(--second);
+
 }
+
+.reveal.slide:has(section.hexa-background.present),
+.reveal.slide:has(section.hexa-theorie-background.present),
+.reveal.slide:has(section.hexa-demo-background.present),
+.reveal.slide:has(section.hexa-warn-background.present),
+.reveal.slide:has(section.hexa-idea-background.present),
+.reveal.slide:has(section.hexa-all-background.present)  {
+    --part-background-images: var(--hexa-logo);
+    --background: var(--third-ultra-light);
+    --text: var(--text-light);
+    --title: var(--third-dark);
+    --sub-title: var(--third);
+}
+
+.reveal.slide:has(section.together-background.present),
+.reveal.slide:has(section.together-theorie-background.present),
+.reveal.slide:has(section.together-demo-background.present),
+.reveal.slide:has(section.together-warn-background.present),
+.reveal.slide:has(section.together-idea-background.present),
+.reveal.slide:has(section.together-all-background.present)  {
+    --part-background-images: var(--together-logo);
+    --background: var(--fifth-ultra-light);
+    --text: var(--text-light);
+    --title: var(--fifth-dark);
+    --sub-title: var(--fifth);
+}
+
+.reveal.slide:has(section.cleanarch-theorie-background.present),
+.reveal.slide:has(section.hexa-theorie-background.present),
+.reveal.slide:has(section.together-theorie-background.present)
+{
+    --type-background-images: var(--theorie-picto);
+}
+
+.reveal.slide:has(section.cleanarch-demo-background.present),
+.reveal.slide:has(section.hexa-demo-background.present),
+.reveal.slide:has(section.together-demo-background.present)
+{
+    --type-background-images: var(--demo-picto);
+}
+
+.reveal.slide:has(section.cleanarch-warn-background.present),
+.reveal.slide:has(section.hexa-warn-background.present),
+.reveal.slide:has(section.together-warn-background.present)
+{
+    --type-background-images: var(--warn-picto);
+
+    --background: var(--hightlight-background-light);
+    --title: var(--hightlight-light);
+    --sub-title: var(--hightlight-light);
+}
+
+.reveal.slide:has(section.cleanarch-idea-background.present),
+.reveal.slide:has(section.hexa-idea-background.present),
+.reveal.slide:has(section.together-idea-background.present)
+{
+    --type-background-images: var(--idea-picto);
+}
+.reveal.slide:has(section.cleanarch-all-background.present),
+.reveal.slide:has(section.hexa-all-background.present),
+.reveal.slide:has(section.together-all-background.present)
+{
+    --type-background-images: var(--all-picto);
+}
+
+

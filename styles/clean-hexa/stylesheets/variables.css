@@ -1,17 +1,17 @@
 :root {
-    --first-ultra-light: #fff9e5;
+    --first-ultra-light: #fffaf5;
     --first-light: #fff097;
-    --first: #ffc700;
+    --first: #fdb717;
     --first-dark: #A88300;
-    --first-ultra-dark: #6D5600;
+    --first-ultra-dark: #5D4600;
 
-    --second-ultra-light: #dee4c2;
+    --second-ultra-light: #eef4d2;
     --second-light: #adbd68;
     --second: #889842;
     --second-dark: #40481F;
     --second-ultra-dark: #212410;
 
-    --third-ultra-light: #f1bc99;
+    --third-ultra-light: #f1cca9;
     --third-light: #e37934;
     --third: #914513;
     --third-dark: #54280b;
@@ -23,7 +23,7 @@
     --fourth-dark: #6E2102;
     --fourth-ultra-dark: #341001;
 
-    --fifth-ultra-light: #bcd4c8;
+    --fifth-ultra-light: #cce4d8;
     --fifth-light: #7aa992;
     --fifth: #476f5b;
     --fifth-dark: #2e473a;
@@ -38,8 +38,9 @@
 
     --background-light: var(--first-ultra-light);
     --text-light: var(--third-ultra-dark);
-    --primary-light: var(--second-dark);
-    --secondary-light: var(--fifth);
+    --primary-light: var(--first-dark);
+    --secondary-light: var(--second);
+    --hightlight-background-light: var(--fourth-ultra-light);
     --hightlight-light: var(--fourth-dark);
     --overlay-light: var(--first-light);
 
@@ -48,23 +49,51 @@
     --primary-dark: var(--second-light);
     --secondary-dark: var(--fifth);
     --hightlight-dark: var(--fourth);
+    --hightlight-background-dark: var(--fourth-ultra-dark);
     --overlay-dark: var(--third);
+
+    --onepoint-logo-light: url("../images/onepoint-black.png");
+    --onepoint-logo-dark: url("../images/onepoint-white.png");
+    --etech-logo-light: url("../images/e-tech-full.svg");
+    --etech-logo-dark: url("../images/e-tech-full.svg");
+
+    /*Images pour les fonds*/
+    --clean-logo: url("../images/clean.svg");
+    --hexa-logo: url("../images/hexa.svg");
+    --together-logo: url("../images/together.svg");
+
+    --theorie-picto: url("../images/picto/read-book-icon.svg");
+    --demo-picto: url("../images/hexa.svg");
+    --warn-picto: url("../images/together.svg");
+    --idea-picto: url("../images/together.svg");
+    --all-picto: url("../images/together.svg");
+
+
+    /* éléments de fond par défaut */
+    --decoration-background-images: none;
+    --event-background-images: var(--onepoint-logo-light);
+    --part-background-images: none;
+    --type-background-images: url("../images/abeille.svg");
+
+    /* éléments de fond par défaut */
+    --decoration-background-size: 10%;
+    --event-background-size: 200px;
+    --part-background-size: 10%;
+    --type-background-size: 20%;
+
+    --decoration-background-position: 1% 99%;
+    --event-background-position: 50% 100%;
+    --part-background-position: 99% 1%;
+    --type-background-position: 1% 1%;
+
+    /* éléments de fond par défaut */
+    --decoration-background-repeat: no-repeat;
+    --event-background-repeat: no-repeat;
+    --part-background-repeat: no-repeat;
+    --type-background-repeat: no-repeat;
 
     --background: var(--background-light);
     --text: var(--text-light);
     --title: var(--primary-light);
     --sub-title: var(--secondary-light);
-
-    /* éléments de fond par défaut */
-    --part-background-images: none;
-    --part-background-size: 15%;
-    --part-background-position: 5% 95%;
-    --part-background-repeat: no-repeat;
-
-    /* éléments de fond par défaut */
-    --type-background-images: none;
-    --type-background-size: 15%;
-    --type-background-position: 95% 5%;
-    --type-background-repeat: no-repeat;
-
 }

@@ -1,4 +1,4 @@
-[.cleanarch-background]
+[.cleanarch-background, .theorie-background]
 = Clean architecture
 
 [.image--cover]

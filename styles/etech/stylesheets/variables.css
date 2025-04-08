@@ -7,4 +7,9 @@
     --text: var(--black);
     --background: var(--white);
     --title: var(--violet);
+
+    --onepoint-light: url("../images/onepoint-black.png");
+    --onepoint-dark: url("../images/onepoint-white.png");
+    --etech-light: url("../images/e-tech-full.svg");
+    --etech-dark: url("../images/e-tech-full.svg");
 }
