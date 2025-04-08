@@ -489,7 +489,8 @@ Transition : Voyons notre implementation de tout ça, Thomas ?
 ====
 *[TBL]* +
 
-* Mise en place des Controllers et repository concrete
+* Mise en place des Controllers et Repository Concrete
+* On présente pas les JPA
 
 Transition : Ok, l'application, au sens Clean Archi, est prête, maintenant branchons ça avec le framework. Vas-y Nico
 ====
@@ -664,6 +665,8 @@ Transition : maintenant on a fini avec la couche framework, Voyons notre impleme
 *[TBL]* +
 
 * Mise en place du branchement avec les controllers et le framework
+* Ici on s'éloigne de la théorie puisque Spring n'est pas prévu pour isoler l'adapter du framework,
+* Il est aussi compliqué d'avoir la dépendance framework vers Adapter sur la partie JPA
 
 Transition : Ok, l'application, au sens Clean Archi, est prête, maintenant branchons ça avec le framework. Yann tu prend la suite ?
 ====

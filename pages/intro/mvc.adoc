@@ -11,16 +11,17 @@ En MVC pour voir d'où on vient
 Transition : Mais allons voir directement sur l'IDE
 ====
 
-== DEMO LIVE
+== DEMO TIME !
 
 [NOTE.speaker]
 ====
 [TBL] +
 
-Schéma métier
-Code rapidement
-Diagramme UML rapidement
-Défauts du MVC
+* Schéma métier (excalidraw)
+* Code rapidement
+* Monter les packages (controller, service, repository)
+* Diagramme UML rapidement
+* Défauts du MVC => couplage for avec le framework et entity fourre tout
 
 Transition : Du coup, qu'est ce qu'on a comme solution pour gérer ces défaults. On entend parler beaucoup de clean archi, allons.
 ====

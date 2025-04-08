@@ -397,7 +397,7 @@ Ce sont des patterns de découpage, plus une philosophie complète d'architectur
 * C'est quand même vachement plus court que la clean archi.
 * On est pas du tout sur les mêmes paradigmes.
 * La clean arch, ce n'est pas juste une hexa avec des couches en plus.
-* La clean archi = hexa plus complexe et orienté fonctionnel
+* La clean archi = hexa plus stricte et orientée fonctionnel
 
 Transition : malgré tout allons plus loin dans la comparaison et quelques mauvaises pratiques relatives à l'archi hexagonale...
 ====
