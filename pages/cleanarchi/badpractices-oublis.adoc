@@ -48,6 +48,8 @@ Transition : ce qui m'emmène sur le point suivant
 [.cleanarch-background]
 == 3. Les compétences de vos équipes
 
+image::clean-archi/illustrations/dev-team.png[1, 80%]
+
 [NOTE.speaker]
 ====
 *[TBL]* +
