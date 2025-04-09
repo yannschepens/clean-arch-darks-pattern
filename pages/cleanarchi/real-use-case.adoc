@@ -12,6 +12,8 @@ Transition : Déjà, elle n'est pas toute jeune cette architecture
 
 == Clean archi - 20 ans
 
+image::clean-archi/illustrations/20years.png[]
+
 [NOTE.speaker]
 ====
 *[YSC]* +
@@ -28,6 +30,8 @@ Transition : Ceci dit, elle reste clairement applicables dans certains contexte,
 
 
 == Le monde du software
+
+image::clean-archi/illustrations/softwares.png[]
 
 [NOTE.speaker]
 ====

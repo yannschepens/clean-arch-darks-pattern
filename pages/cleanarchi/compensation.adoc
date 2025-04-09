@@ -11,8 +11,6 @@ On a pu voir ensemble tout un tas de problème, ou difficulté lié à la mise e
 Transition : commençons par un gros morceau.
 ====
 
-TODO : A integrer avec les bad practices ?
-
 [.cleanarch-background]
 == Concevoir son API en CQRS
 
