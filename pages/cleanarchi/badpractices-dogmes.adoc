@@ -32,7 +32,7 @@ Pour nos cas d'utilisation c'est souvent : ::
 [.cleanarch-background]
 == 2. Une architecture par défaut ?
 
-TODO : default pattern image
+image::clean-archi/illustrations/same-houses.png[]
 
 [NOTE.speaker]
 ====
@@ -93,7 +93,10 @@ include::{plantumldir}cleanarchi/compensation/mapper.puml[]
 [.cleanarch-background]
 == 5. Quid des entités anémiques ?
 
-TODO : illustration anémique
+[plantuml]
+....
+include::{plantumldir}cleanarchi/sample/entity.puml[]
+....
 
 [NOTE.speaker]
 ====
@@ -101,12 +104,16 @@ TODO : illustration anémique
 
 Les entités anémiques, c'est très bien quand il y a des DTO ou des transferts inter-couche, mais faite de l'objet en fait ! +
 Vos entités métiers peuvent et doivent porter leur logique et algorithmes métiers.
+
+Si on reprend l'exemple, on a aucun interet à faire une entité anémique ici. Sinon on se retrouve avec des classes de services à foison.
+
+Et c'est pas DDD.
 ====
 
 [.cleanarch-background]
 == Découper (trop) le code
 
-TODO : illustration jackson pollock
+image::clean-archi/illustrations/jackson-pollock.png[1, 90%]
 
 [NOTE.speaker]
 ====
@@ -121,7 +128,7 @@ C'est un défi pour toute archi applicatif, mais ici, la clean archi est déjà 
 [.cleanarch-background]
 == 6. Attention aux mélanges
 
-TODO : illustration maxiburger avec trop de truc
+image::clean-archi/illustrations/megaburger.png[1, 30%]
 
 [NOTE.speaker]
 ====
