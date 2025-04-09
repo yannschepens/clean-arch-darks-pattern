@@ -76,6 +76,8 @@ On va surtout parler d'erreur d'application de l'architecture, plutôt sur les a
 [.cleanarch-background]
 == 4. Chaque erreur entraine une charge considérable de correction
 
+image::clean-archi/illustrations/postit.png[]
+
 [NOTE.speaker]
 ====
 *[NGI]* +
