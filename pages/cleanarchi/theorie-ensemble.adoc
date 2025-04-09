@@ -1,4 +1,5 @@
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-theorie]
 = Retour sur la clean archi
 
 image::clean-archi/clean-archi.png[]

@@ -1,5 +1,5 @@
 :root {
-    --first-ultra-light: #fffaf5;
+    --first-ultra-light: #FFF9E5;
     --first-light: #fff097;
     --first: #fdb717;
     --first-dark: #A88300;
@@ -41,7 +41,7 @@
     --primary-light: var(--first-dark);
     --secondary-light: var(--second);
     --hightlight-background-light: var(--fourth-ultra-light);
-    --hightlight-light: var(--fourth-dark);
+    --hightlight-light: var(--fourth-ultra-dark);
     --overlay-light: var(--first-light);
 
     --background-dark: var(--third-ultra-dark);
@@ -63,10 +63,10 @@
     --together-logo: url("../images/together.svg");
 
     --theorie-picto: url("../images/picto/read-book-icon.svg");
-    --demo-picto: url("../images/hexa.svg");
+    --demo-picto: url("../images/demo-loop.svg");
     --warn-picto: url("../images/together.svg");
     --idea-picto: url("../images/together.svg");
-    --all-picto: url("../images/together.svg");
+    --all-picto: url("../images/abeille.svg");
 
 
     /* éléments de fond par défaut */

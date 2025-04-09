@@ -1,21 +1,23 @@
+[.mvc]
 = Le cas d'usage du deepdive
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]*
 
-Gestionnaire de CFP
-
-En MVC pour voir d'où on vient
+* Gestionnaire de CFP
+* En MVC pour voir d'où on vient
 
 Transition : Mais allons voir directement sur l'IDE
 ====
 
+[%notitle]
+[.mvc-demo]
 == DEMO TIME !
 
 [NOTE.speaker]
 ====
-[TBL] +
+*[TBL]*
 
 * Schéma métier (excalidraw)
 * Code rapidement

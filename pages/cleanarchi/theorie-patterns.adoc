@@ -1,4 +1,5 @@
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-theorie]
 = Clean archi
 
 image::clean-archi/clean-archi.png[]
@@ -20,7 +21,7 @@ Dans ces exemples, on va utiliser la notion de package, c'est surtout pour s'y r
 Ceci dit, continuons.
 ====
 
-[.cleanarch-background]
+[.cleanarch-theorie]
 == Les patterns à la base de la clean archi
 
 [%step]
@@ -45,7 +46,7 @@ Au nombre de 4, ce sont les bases principales pour le développement, la créati
 Prenons-les dans l'ordre...
 ====
 
-[.cleanarch-background]
+[.cleanarch-theorie]
 == Hexagonal / Onion
 
 image::clean-archi/onion.png[]
@@ -61,7 +62,8 @@ Elle s'appuie sur l'inversion de dépendance, le D dans les pratiques SOLID, pou
 Profitons de ce moment pour identifier les impacts de ces premiers principes, et pour ça, partons d'un modèle MVC...
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-theorie]
 == Onion : From MVC
 
 [plantuml]
@@ -87,7 +89,8 @@ Globalement, le core immuable ici, c'est la partie stockage
 Transition : D'un point de vue plus globale, ça donne ça.
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-theorie]
 == Onion : From MVC - dependency view
 
 [plantuml]
@@ -105,7 +108,8 @@ On va chercher à remettre le business au centre, pour plein de bonne raison, ma
 Transition : C'est une des origines de l'architecture en onion
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-theorie]
 == Onion : dependencies view
 
 [plantuml]
@@ -128,7 +132,8 @@ Et ce pourquoi on rapproche l'onion de l'hexagonal dans notre présentation c'es
 Reprenons le diagramme MVC d'orgine et voyons les changements...
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-theorie]
 == Onion : class diagram
 
 [plantuml]
@@ -149,8 +154,8 @@ Voilà ce qu'on peut dire sur le pattern Onion. Nous reviendrons uin peu plus ta
 Une idée pour y remédier ?
 ====
 
-[.cleanarch-background]
-== Screaming archi
+[.cleanarch-theorie]
+== Screaming architecture
 
 [%step]
 __"Your architectures should tell readers about the system, not about the frameworks you used in your system."__ Uncle Bob
@@ -164,8 +169,8 @@ __"Your architectures should tell readers about the system, not about the framew
 Et Yann rajouterait même un élément supplémentaire...
 ====
 
-[.cleanarch-background]
-== Screaming archi
+[.cleanarch-theorie]
+== Screaming architecture
 
 __"Your architectures should tell readers about the system, not about the frameworks *and pattern* you used in your system."__ Uncle Bob & Yann Schepens
 
@@ -177,7 +182,8 @@ Le nommage doit être fonctionnel et adapté à la couche d'abstraction. Si vous
 Transition : l'aspect screaming peut s'appliquer dans au moins 2 aspects du code
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-theorie]
 == Screaming naming class
 
 [plantuml]
@@ -196,7 +202,8 @@ Ici : On sait, ou on lit dans la doc, que c'est un pattern input port. A la limi
 Transition : mais ça s'applique aussi au niveau de l'organisation du code et du nommage des packages
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-theorie]
 == Screaming package naming
 
 [plantuml]
@@ -219,7 +226,7 @@ Vous l'avez vu, si nommer semble toujours évident, nous savons que c'est un des
 Et pourtant la complexité arrive...
 ====
 
-[.cleanarch-background]
+[.cleanarch-theorie]
 == DCI Paradigm
 
 [%step]
@@ -246,7 +253,7 @@ Data, context and interaction
 Transition : Donc un des aspects les plus importants dans ce paradigme ce sont les roles, et on va faire une digression assez importante nécessaire pour la compréhension de la clean archi.
 ====
 
-[.cleanarch-background]
+[.cleanarch-theorie]
 == Role oriented programming
 
 [NOTE.speaker]
@@ -263,7 +270,8 @@ Transition : Donc un des aspects les plus importants dans ce paradigme ce sont l
 Transition : Voyons comment appliquer cette approche sur un exemple
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-theorie]
 == DCI Paradigm : Role oriented programming classical
 
 [plantuml]
@@ -284,7 +292,8 @@ include::{plantumldir}cleanarchi/theorie/dci-principe.puml[]
 Transition : Essayons d'apporter la notion de role là dedans.
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-theorie]
 == DCI Paradigm : Role oriented programming Step 1
 
 [plantuml]
@@ -307,7 +316,8 @@ include::{plantumldir}cleanarchi/theorie/dci-roles.puml[]
 Transition : on peut même aller un peu loin en poussant le pattern, rendre ça plus clair
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-theorie]
 == DCI Paradigm : Role oriented programming Step 2
 
 [plantuml]
@@ -325,7 +335,7 @@ include::{plantumldir}cleanarchi/theorie/dci-roles-interfaces.puml[]
 Transition : Fin de la digression, revenons au DCI
 ====
 
-[.cleanarch-background]
+[.cleanarch-theorie]
 == DCI Paradigm : In french
 
 [NOTE.speaker]
@@ -341,7 +351,7 @@ Globalement, ce qu'on en comprend :
 Transition : DCI comprend 3 concepts, Data, Context et Interaction, commençons par le plus simple
 ====
 
-[.cleanarch-background]
+[.cleanarch-theorie]
 == DCI Paradigm : Data
 
 * Data : Modèle de données et business rules
@@ -359,7 +369,7 @@ Transition : DCI comprend 3 concepts, Data, Context et Interaction, commençons 
 Transition : On va plutôt se concentrer sur les deux autres éléments, dont le Contexte
 ====
 
-[.cleanarch-background]
+[.cleanarch-theorie]
 == DCI Paradigm : Context
 
 
@@ -376,7 +386,8 @@ Le paradigme est assez clair cette partie :
 Transition : mais prenons un exemple quand même
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-theorie]
 == DCI Paradigm : Exemple
 
 [plantuml]
@@ -395,7 +406,8 @@ Dans ce cas, on va surtout jouer avec le nommage des variables pour leur donnée
 Transition : mais on peut aller plus loin
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-theorie]
 == DCI Paradigm : Poussons le bouchon
 
 [plantuml]
@@ -413,7 +425,8 @@ include::{plantumldir}cleanarchi/theorie/dci-sample-next.puml[]
 Transition : par contre, ça entraine un souci de sens de dépendances.
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-theorie]
 == DCI Paradigm : conflict with dependencies
 
 [plantuml]
@@ -432,7 +445,8 @@ include::{plantumldir}cleanarchi/theorie/dci-sample-problem.puml[]
 Transition : mais on peut regler ça
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-theorie]
 == DCI Paradigm : conflict with dependencies
 
 [plantuml]
@@ -452,6 +466,7 @@ Transition : Bref, on commence à voir le bordel que ça peut être. Mais passon
 ====
 
 [.cleanarch-background]
+[.cleanarch-theorie]
 == DCI Paradigm : Interaction
 
 * Voir clairement : "Ce que le system fait"
@@ -466,7 +481,8 @@ Transition : Bref, on commence à voir le bordel que ça peut être. Mais passon
 Transition : mais prenons encore un exemple pour voir les implications.
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-theorie]
 == DCI Paradigm : Interaction sample
 
 [plantuml]
@@ -491,7 +507,7 @@ En gros :
 Transition : Bref, on a en a fini avec la DCI, pour récapituler
 ====
 
-[.cleanarch-background]
+[.cleanarch-theorie]
 == DCI Paradigm : Context
 
 * Context : Un ou plusieurs use cases
@@ -507,7 +523,7 @@ Lire les slides
 Transition : Normalement, c'est plus clair maintenant, passons au suivant. Le pattern suivent m'a personnellement (Yann), m'a déclenché une épiphanie sur la compréhension de la clean archi.
 ====
 
-[.cleanarch-background]
+[.cleanarch-theorie]
 == BCE
 
 [%step]
@@ -526,7 +542,7 @@ Transition : Normalement, c'est plus clair maintenant, passons au suivant. Le pa
 Transition : Dans la définition, on parle de role regardons les
 ====
 
-[.cleanarch-background]
+[.cleanarch-theorie]
 == BCE : Les 3 types de roles
 
 * Entité : information de longues durées (Le domaine, souvent persisté)
@@ -557,7 +573,7 @@ Les classes sont ensuite affinées et restructurées ou réorganisées selon les
 Transition : Le BCE amène aussi la notion de contrainte de robustesse, schématisons-ça de deux manières différentes
 ====
 
-[.cleanarch-background]
+[.cleanarch-theorie]
 == BCE : les contraintes de robustesse
 
 [plantuml]
@@ -592,7 +608,8 @@ En principe, il n'y a pas de relation navigable des entités vers les frontière
 Transition : bon, c'est sympa la théorie, mais on a rien compris, comment on applique ça.
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-theorie]
 == BCE : Un EXEMPLE, Un EXEMPLE !
 
 Besoin fonctionnel simple : Récupérer un produit
@@ -615,7 +632,7 @@ include::{plantumldir}cleanarchi/theorie/bce-sample.puml[]
 Transition : Si non, voici le lien entre BCE en la clean archi en une phrase
 ====
 
-[.cleanarch-background]
+[.cleanarch-theorie]
 == BCE : Le rapport avec la clean archi
 
 La structure et le découpage des différentes couches de la clean archi découle directement de ce pattern.
@@ -628,7 +645,7 @@ Lire le texte
 Transition : on a presque fini de revoir les pattern principaux, on y est presque, mais d'abord un petit pas de côté. Allez j'arrète et laisse la main Thomas.
 ====
 
-[.cleanarch-background]
+[.all-theorie]
 == DDD : Petit pas de côté
 
 [%step]
@@ -656,7 +673,7 @@ https://vaadin.com/blog/ddd-part-2-tactical-domain-driven-design
 https://redis.io/glossary/domain-driven-design-ddd/
 ====
 
-[.cleanarch-background]
+[.all-theorie]
 == DDD : Patterns Stratégiques
 
 * Les Usages (par les utilisateur, client, employés...)
@@ -675,7 +692,7 @@ Alors malheureusement, nous n'auront pas le temps de rentrer dans les détails.
 Les patterns stratégiques du DDD sont complétement applicables à la clean archi
 ====
 
-[.cleanarch-background]
+[.all-theorie]
 == DDD : Patterns Tactiques
 
 * Modelisation du domaine et Ubiquitous Language: La colonne vertébrale

@@ -1,36 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 166.941 38.177">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 50">
     <style>
+        @font-face {
+        font-family: P;
+        src: url('data:font/woff2;charset=utf-8;base64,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') format(woff2);
+        }
         * { transform-origin: 50%; }
-        g { opacity: 0; scale: 0; }
-        .chevron { transform: var(--transform); rotate: 5deg; }
+        text { opacity: 0; paint-order: stroke; scale: 0; }
+
+        @media (prefers-reduced-motion: no-preference) {
         .opening { --transform: translate3d(53px, -6px, 0); }
         .closing { --transform: translate3d(-53px, 6px, 0); }
 
-        @media (min-width: 400px) and (prefers-reduced-motion: reduce) {
-            g, .opening, .closing { transform: unset; }
+        @keyframes chevron {
+        5% { transform: var(--transform); rotate: 0deg; }
+        10%, 45% { transform: translate3d(0, 0, 0); rotate: 0deg; }
+        50% { transform: translate3d(0, 0, 0); rotate: 5deg; }
+        0%, 55%, 100% { transform: var(--transform); rotate: 5deg; }
+        }
+        .chevron {
+        animation: chevron 10s cubic-bezier(.5, 0, .5, 1) var(--delay, 5s) infinite;
+        rotate: 5deg;
+        transform: var(--transform);
         }
 
-        @media (prefers-reduced-motion: no-preference) {
-            @keyframes chevron {
-                5% { transform: var(--transform); rotate: 0deg; }
-                10%, 45% { transform: translate3d(0, 0, 0); rotate: 0deg; }
-                50% { transform: translate3d(0, 0, 0); rotate: 5deg; }
-                0%, 55%, 100% { transform: var(--transform); rotate: 5deg; }
-            }
-            .chevron { animation: chevron 10s cubic-bezier(.5, 0, .5, 1) 5s infinite; }
-
-            @keyframes enter {
-                10%, 47.5% { opacity: 1; scale: 1; }
-                0%, 7.5%, 50%, 100% { opacity: 0; scale: 0; }
-            }
-            g { animation: enter 10s cubic-bezier(0, .5, .5, 1) 5.2s infinite; }
+        @keyframes enter {
+        10%, 47.5% { opacity: 1; scale: 1; }
+        0%, 7.5%, 50%, 100% { opacity: 0; scale: 0; }
+        }
+        text { animation: enter 10s cubic-bezier(0, .5, .5, 1) calc(var(--delay, 5s) + .25s) infinite; }
         }
     </style>
-    <path class="chevron closing" fill="#85004f" d="M164.682 17.118 133.465 4.17c-2.354-.976-.41 2.965.846 3.486l26.1 10.827-28.74 12.52 1.188-3.019c.541-1.377-2.64-4.565-3.209-3.117l-3.409 8.67c-.51 1.297 1.67 3.952 3.038 3.357l37.26-16.232c1.275-.556-1.283-3.305-1.857-3.543z"/>
-    <path class="chevron opening" fill="#0074b1" d="M36.447.082.667 15.278c-1.716.728.305 3.208 1.315 3.638l29.744 12.66c2.351 1.001.895-2.92-.537-3.528L6.381 17.488c9.126-3.875 18.252-7.75 27.378-11.627l-1.167 2.891c-.613 1.515 2.463 4.593 3.131 2.937l3.337-8.264c.455-1.125-1.206-3.94-2.613-3.343z"/>
-    <g>
-        <path style="filter: drop-shadow(-1px -1px 0 #fff)" d="M47.497 19.036h-12.83c.087 1.15.458 2.028 1.11 2.636.652.608 1.453.911 2.403.911 1.415 0 2.398-.597 2.951-1.79h6.034a8.278 8.278 0 0 1-1.674 3.281c-.807.974-1.819 1.737-3.034 2.288-1.215.553-2.575.829-4.078.829-1.812 0-3.426-.387-4.84-1.16-1.415-.775-2.52-1.879-3.316-3.316-.795-1.437-1.193-3.116-1.193-5.039 0-1.923.392-3.602 1.177-5.04a8.15 8.15 0 0 1 3.298-3.315c1.415-.773 3.04-1.16 4.874-1.16 1.79 0 3.381.376 4.774 1.127a8.098 8.098 0 0 1 3.265 3.216c.785 1.393 1.178 3.017 1.178 4.873 0 .532-.033 1.084-.1 1.66zm-5.703-3.15c0-.972-.331-1.745-.994-2.32-.664-.575-1.492-.862-2.487-.862-.95 0-1.752.276-2.404.828-.652.553-1.055 1.338-1.21 2.354z"/>
-        <path style="filter: drop-shadow(1px 1px 0 #fff)" d="M71.03 22.12v4.807h-2.884c-2.056 0-3.659-.502-4.807-1.509-1.15-1.005-1.724-2.646-1.724-4.923v-7.36H59.36V8.427h2.255V3.92h5.669v4.508h3.713v4.708h-3.713v7.426c0 .553.132.951.398 1.194.265.244.707.365 1.326.365h2.022zM91.519 19.036h-12.83c.087 1.15.458 2.028 1.11 2.636.652.608 1.453.911 2.403.911 1.415 0 2.398-.597 2.95-1.79h6.035a8.278 8.278 0 0 1-1.674 3.281c-.807.974-1.819 1.737-3.033 2.288-1.216.553-2.576.829-4.079.829-1.812 0-3.426-.387-4.84-1.16-1.415-.775-2.52-1.879-3.316-3.316-.795-1.437-1.193-3.116-1.193-5.039 0-1.923.392-3.602 1.177-5.04a8.152 8.152 0 0 1 3.299-3.315c1.414-.773 3.038-1.16 4.873-1.16 1.79 0 3.382.376 4.774 1.127a8.098 8.098 0 0 1 3.266 3.216c.784 1.393 1.177 3.017 1.177 4.873 0 .532-.033 1.084-.1 1.66zm-5.703-3.15c0-.972-.331-1.745-.994-2.32-.664-.575-1.492-.862-2.487-.862-.95 0-1.752.276-2.404.828-.652.553-1.055 1.338-1.21 2.354zM94.651 12.637c.785-1.437 1.879-2.541 3.282-3.315 1.404-.773 3.012-1.16 4.824-1.16 2.32 0 4.26.608 5.818 1.823 1.559 1.216 2.58 2.93 3.067 5.139h-6.034c-.509-1.415-1.492-2.122-2.95-2.122-1.04 0-1.868.403-2.487 1.21-.619.807-.928 1.962-.928 3.465s.31 2.657.928 3.464c.619.807 1.448 1.21 2.487 1.21 1.459 0 2.442-.707 2.95-2.122h6.034c-.486 2.167-1.514 3.869-3.083 5.106-1.57 1.239-3.503 1.857-5.802 1.857-1.812 0-3.42-.386-4.824-1.16-1.403-.774-2.497-1.88-3.282-3.316-.784-1.436-1.176-3.116-1.176-5.04 0-1.922.392-3.602 1.176-5.039zM131.137 10.333c1.282 1.404 1.923 3.332 1.923 5.785v10.809h-5.636V16.88c0-1.238-.32-2.2-.962-2.884-.641-.685-1.503-1.028-2.585-1.028-1.084 0-1.946.343-2.586 1.028-.642.685-.962 1.647-.962 2.884v10.046h-5.67V2.393h5.67v8.52c.574-.817 1.36-1.47 2.354-1.956.995-.486 2.11-.73 3.349-.73 2.121 0 3.823.703 5.105 2.106z"/>
-        <path fill="#0074b1" d="M57.901 23.405a3.521 3.521 0 1 1-7.041 0 3.52 3.52 0 0 1 3.522-3.517 3.517 3.517 0 0 1 3.52 3.517z"/>
+    <g transform="translate(12, 6)">
+        <path class="chevron closing" fill="#85004f" d="M164.682 17.118 133.465 4.17c-2.354-.976-.41 2.965.846 3.486l26.1 10.827-28.74 12.52 1.188-3.019c.541-1.377-2.64-4.565-3.209-3.117l-3.409 8.67c-.51 1.297 1.67 3.952 3.038 3.357l37.26-16.232c1.275-.556-1.283-3.305-1.857-3.543z"/>
+        <path class="chevron opening" fill="#0074b1" d="M36.447.082.667 15.278c-1.716.728.305 3.208 1.315 3.638l29.744 12.66c2.351 1.001.895-2.92-.537-3.528L6.381 17.488c9.126-3.875 18.252-7.75 27.378-11.627l-1.167 2.891c-.613 1.515 2.463 4.593 3.131 2.937l3.337-8.264c.455-1.125-1.206-3.94-2.613-3.343z"/>
+        <text fill="#000" stroke="var(--stroke, #fff)" stroke-width="2" x="29" y="27" font-size="33" font-family="P">
+            <tspan>e</tspan><tspan fill="#0074b1">.</tspan><tspan>tech</tspan>
+        </text>
     </g>
 </svg>

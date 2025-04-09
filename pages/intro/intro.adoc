@@ -1,7 +1,8 @@
+[.all]
 [%notitle]
 = Welcome
 
-image::_all/abeille.png[Une abeille dans une alvéole]
+image::alveoles-abeille.svg[alvéole, width=40%]
 
 [NOTE.speaker]
 ====
@@ -9,10 +10,11 @@ image::_all/abeille.png[Une abeille dans une alvéole]
 include::../story.adoc[tag=accueil]
 ====
 
+[.all]
 [%notitle]
 == Pourquoi ?
 
-image::_all/alveoles-coule.png[Des alvéoles qui fondent]
+image::alveoles-coules.svg[Des alvéoles qui fondent, width=40%]
 
 [NOTE.speaker]
 ====
@@ -20,10 +22,11 @@ image::_all/alveoles-coule.png[Des alvéoles qui fondent]
 include::../story.adoc[tag=indésirable]
 ====
 
+[.all]
 [%notitle]
 == Pourquoi ?
 
-image::_all/cercles.png[Cercles concentriques]
+image::cercles.svg[Cercles concentriques, width=40%]
 
 [NOTE.speaker]
 ====
@@ -31,8 +34,11 @@ image::_all/cercles.png[Cercles concentriques]
 include::../story.adoc[tag=clean]
 ====
 
+[.all]
 [%notitle]
 == Pourquoi ?
+
+image::read-book-icon.svg[Cercles concentriques, width=40%]
 
 [NOTE.speaker]
 ====
@@ -147,6 +153,7 @@ image::intro/nico.png[logos-nico]
 include::../story.adoc[tag=nico]
 ====
 
+[.warn]
 == Disclaimer
 
 [%step]
@@ -167,6 +174,7 @@ Mais avant tout, nous avons quelques points à clarifier :
 
 ====
 
+[.all]
 == C'est parti !
 
 [NOTE.speaker]

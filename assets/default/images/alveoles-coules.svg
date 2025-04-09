@@ -1,0 +1,15 @@
+<svg  overflow="visible" height="200px" width="200px" xmlns="http://www.w3.org/2000/svg" viewBox="-4, -4 200 200 ">
+    <g stroke="#54280b" stroke-width="8" fill-opacity="0">
+        <path d="M0,92.375l46.188-80h92.378l46.185,80l-46.185,80H46.188L0,92.375z"
+              fill="#f1cca9"
+              fill-opacity="0.2" >
+        </path>
+    </g>
+
+    <circle cx="95" cy="90" r="35"
+            stroke="#54280b"
+            stroke-width="5"
+            fill-opacity="1"
+            fill="#fdb717"
+    />
+</svg>
