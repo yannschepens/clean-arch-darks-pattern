@@ -1,7 +1,10 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
 
 Controller -> "Use Case": call
 "Use Case" -> "Use Case": do job
 "Use Case" -> Presenter: present
 
+'//end::plantuml[]
 @enduml

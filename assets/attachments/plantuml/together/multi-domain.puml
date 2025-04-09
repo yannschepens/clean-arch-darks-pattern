@@ -1,4 +1,6 @@
 @startuml
+!include ../styles.puml
+'//tag::plantuml[]
 
 package business-product {
     class Product {
@@ -44,4 +46,5 @@ package commandlineapi {
     ProductCommandLineController ..> Catalog: update
 }
     ConcreteProductDataCopier ..> Catalog: update
+'//end::plantuml[]
 @enduml

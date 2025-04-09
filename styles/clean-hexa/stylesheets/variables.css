@@ -58,22 +58,23 @@
     --etech-logo-dark: url("../images/e-tech-full.svg");
 
     /*Images pour les fonds*/
-    --clean-logo: url("../images/clean.svg");
-    --hexa-logo: url("../images/hexa.svg");
-    --together-logo: url("../images/together.svg");
+    --clean-logo: url("../images/picto/clean.svg");
+    --hexa-logo: url("../images/picto/hexa.svg");
+    --together-logo: url("../images/picto/together.svg");
 
     --theorie-picto: url("../images/picto/read-book-icon.svg");
     --demo-picto: url("../images/demo-loop.svg");
-    --warn-picto: url("../images/together.svg");
-    --idea-picto: url("../images/together.svg");
-    --all-picto: url("../images/abeille.svg");
+    --sample-picto: url("../images/picto/demo.svg");
+    --warn-picto: url("../images/picto/together.svg");
+    --idea-picto: url("../images/picto/together.svg");
+    --all-picto: url("../images/picto/abeille.svg");
 
 
     /* éléments de fond par défaut */
     --decoration-background-images: none;
     --event-background-images: var(--onepoint-logo-light);
     --part-background-images: none;
-    --type-background-images: url("../images/abeille.svg");
+    --type-background-images: url("../images/picto/abeille.svg");
 
     /* éléments de fond par défaut */
     --decoration-background-size: 10%;

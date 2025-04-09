@@ -1,5 +1,9 @@
 @startuml
+!include ../styles.puml
+'//tag::plantuml[]
+
 package serverside {
     class DBProductRepository{}
 }
+'//end::plantuml[]
 @enduml

@@ -1,4 +1,7 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+
 package business {
     class Product {
         public Product();
@@ -28,4 +31,5 @@ package application {
     SourceProduct <|.. ProductProxy
     TargetProduct <|.. ProductProxy
 }
+'//end::plantuml[]
 @enduml

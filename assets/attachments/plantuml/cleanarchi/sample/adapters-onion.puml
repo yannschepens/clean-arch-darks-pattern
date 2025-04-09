@@ -1,4 +1,6 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
 
 package api {
     class ProductHTTPController {
@@ -17,4 +19,5 @@ package spi {
     }
 }
 
+'//end::plantuml[]
 @enduml

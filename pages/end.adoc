@@ -1,4 +1,9 @@
-= End
+[.end-title]
+= Les effets indésirables de nos Clean Archis
+
+Thomas Blaisot - Nicolas Giraud +
+Yann Schepens
+
 
 == Références
 

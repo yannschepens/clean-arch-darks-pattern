@@ -8,14 +8,14 @@ image::clean-archi/clean-archi.png[]
 ====
 *[NGI]* +
 
-"Question au public" : "Qui connait la clean architecture maintenant qu'on revue les pattern sous-jacents ?"
+"Question au public" : "Qui connait la clean architecture maintenant qu'on a revu les patterns sous-jacents ?"
 
-Avec une compréhension des pattern sous-jacents, normalement le role de chaque couche est beaucoup plus clair du schéma doit être plus clair
+Avec une compréhension des patterns sous-jacents, normalement le role de chaque couche est beaucoup plus clair du schéma doit être plus clair   x
 
 Transition : reprenons les couches une par une avec cette nouvelle compréhension
 ====
 
-[.cleanarch-background]
+[.cleanarch-all]
 == Revue des couches et de notre compréhension de chacune
 
 [%step]
@@ -36,12 +36,13 @@ Transition : Comme on va chercher à vraiment concevoir un programme, on va part
 
 ====
 
-[.cleanarch-background]
-== Exemple sous-jacent pour les explications
+[.cleanarch-sample]
+== Notre cas d'usage
 
 [plantuml]
 ....
-include::{plantumldir}sample/case.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}sample/case.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -55,7 +56,7 @@ include::{plantumldir}sample/case.puml[]
 * Transition : aller on plonge
 ====
 
-[.cleanarch-background]
+[.cleanarch]
 == Entreprises business rules
 
 image::clean-archi/clean-archi-layered-step-1.png[]
@@ -73,12 +74,14 @@ Rappel des concepts :
 Transition : niveau modélisation, on obtient ça
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-sample]
 == Entreprises business rules: exemple
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/sample/entity.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/sample/entity.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -101,8 +104,11 @@ Cette couche est relativement simple d'un point de vue modélisation mais attent
 Transition : Allons voir niveau code ce que ça donne, et c'est Thomas au clavier. Changement d'écran, etc.
 ====
 
-[.cleanarch-background]
+[.cleanarch-demo]
+[%notitle]
 == DEMO TIME !
+
+image::demo-loop.svg[IDE,opts=inline]
 
 [NOTE.speaker]
 ====
@@ -114,7 +120,7 @@ Transition : Allons voir niveau code ce que ça donne, et c'est Thomas au clavie
 Transition : Passons au code qui défini la raison d'exister de notre application. Avec Nico
 ====
 
-[.cleanarch-background]
+[.cleanarch]
 == Application business rules
 
 image::clean-archi/clean-archi-layered-step-2.png[]
@@ -133,12 +139,14 @@ Approche pur DCI
 Ici, on retrouve l'expression de besoin de l'application, ce qu'elle fait. Orchestrer la copie des données d'un produit dans un autre.
 ====
 
-[%notitle,role="cleanarch-background"]
-== Application business rules : Exemple
+[%notitle]
+[.cleanarch-sample]
+== Application business rules
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/sample/usecase.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/sample/usecase.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -149,12 +157,14 @@ On retrouve nos besoins métier, un simple use case.
 Transition : Maintenant, on va le brancher avec la partie Business
 ====
 
-[%notitle,role="cleanarch-background"]
-== Application business rules : Exemple
+[%notitle]
+[.cleanarch-sample]
+== Application business rules
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/sample/application.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/sample/application.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -167,12 +177,14 @@ Rappel : les packages sont seulement à destination visuel, ce ne sont pas des "
 Transition : Mais quitte à être dans un deepdive, on va pousser le concept sur l'aspect DCI
 ====
 
-[%notitle,role="cleanarch-background"]
-== Application business rules : Exemple
+[%notitle]
+[.cleanarch-sample]
+== Application business rules
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/sample/application-with-dci.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/sample/application-with-dci.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -187,7 +199,7 @@ On voit que ça pique un peu déjà.
 Transition : On va prendre quelques minutes pour bien détailler la différence entre application layer et business layer. Principalement sur ce qu'on entend par code métier, c'est Yann qui va détaillé ce point.
 ====
 
-[.cleanarch-background]
+[.cleanarch-idea]
 == Le code métier : Business Layer ou Application Layer
 
 [%step]
@@ -204,8 +216,8 @@ A appliquer, c'est une autre paire de manche. Et on vous en parle car on a pass�
 Transition : on va reprendre l'exemple
 ====
 
-[.cleanarch-background]
-== Dans l'exemple : pourquoi le ProductDataCopier dans la partie business
+[.cleanarch-sample]
+== Pourquoi le ProductDataCopier dans la partie business
 
 [NOTE.speaker]
 ====
@@ -220,7 +232,7 @@ Transition : on va reprendre l'exemple
 Transition : Que nous dit la théorie sur cette couche  ?
 ====
 
-[.cleanarch-background]
+[.cleanarch-sample]
 == Les pratiques préconisées dans la couche business
 
 * Les entités portent la logique métier
@@ -228,7 +240,8 @@ Transition : Que nous dit la théorie sur cette couche  ?
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/sample/bce-boundary.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/sample/bce-boundary.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -239,12 +252,15 @@ Généralement, vu qu'on est dans de la programmation pur POO, les entités ne s
 Transition : Pourquoi tu cherches à nous perdre alors en rajoutant une classe inutile ?
 ====
 
-[.cleanarch-background]
-== La couche business : ça peut être des algorithmes
+[.cleanarch-sample]
+== La couche business
+
+[%step]
+=== Ca peut être des algorithmes
 
 [NOTE.speaker]
 ====
-*[YSC]* +
+*[YSC]* - _Passer les step_ +
 Ce qu'on cherche à faire comprendre ici, c'est que la couche business peut aussi contenir des algorithmes, des process, mais aussi de la gestion de droits, etc.
 
 Mon exemple (Yann) n'est pas ouf, car peu représentatif.
@@ -252,7 +268,7 @@ Mon exemple (Yann) n'est pas ouf, car peu représentatif.
 Transition : Et le use case alors, juste un passe plat ?
 ====
 
-[.cleanarch-background]
+[.cleanarch-sample]
 == Et le use case dans ce cas ?
 
 [NOTE.speaker]
@@ -276,8 +292,11 @@ On peut très bien avoir des use cases qui font appel à plusieurs classes méti
 Transition : Allons voir niveau code ce que ça donne, de retour avec Thomas
 ====
 
-[.cleanarch-background]
+[%notitle]
+[.cleanarch-demo]
 == DEMO TIME !
+
+image::demo-loop.svg[IDE,opts=inline]
 
 [NOTE.speaker]
 ====
@@ -289,7 +308,7 @@ Transition : Allons voir niveau code ce que ça donne, de retour avec Thomas
 Transition : Passons à la couche suivante avec Nico
 ====
 
-[.cleanarch-background]
+[.cleanarch]
 == Interface adapters
 
 image::clean-archi/clean-archi-layered-step-3.png[]
@@ -312,7 +331,7 @@ C'est ici qu'on va se brancher avec l'exterieur :
 Transition : Pour être plus explicatifs dans les exemples, on va devoir être un peu plus précis.
 ====
 
-[.cleanarch-background]
+[.cleanarch-sample]
 == Interface adapters
 
 * Deux façons de copier
@@ -331,17 +350,20 @@ Lire le slides
 Transition : et pour l'exemple, on le concevoir deux façons différentes, en onion et en hexa.
 ====
 
-[%notitle,role="cleanarch-background"]
-== Interface adapters : Exemple Onion
+[%notitle]
+[.cleanarch-sample]
+== Interface adapters
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/sample/adapters-interfaces.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/sample/adapters-interfaces.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
 ====
 *[NGI]* +
+Onion Simple => pas de séparation des userside/serverside +
 Un controller pour accueillir les requètes. +
 Une commande pour les lignes de commandes. +
 Un repo pour le stockage. +
@@ -352,33 +374,36 @@ Le nommage des paramètres est naze mais sinon le schéma est illisible.
 Transition : Et regardons côté Hexa
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-sample]
 == Interface adapters : Exemple Hexa
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/sample/adapters-onion.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/sample/adapters-onion.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
 ====
 *[NGI]* +
-
-On sépare la partie input et output.
+En hexa, on verra pourquoi après, on sépare la partie input et output.
 
 Et on rajoute un product Identifier comme valueobject. Ca nous évitera de manipuler des types primaires pour assurer l'openclosed principle.
 
-Pour la suite, on va garder l'approche hexa pour faire plaisir à Nicolas Giraud et on va utiliser des strings comme identifier de produit.
+Pour la suite, on va garder l'approche hexa et on va utiliser des strings comme identifier de produit.
 
 Transition : Voyons ce que ça donne
 ====
 
-[%notitle,role="cleanarch-background"]
-== Interface adapters : Exemple pour la suite
+[%notitle]
+[.cleanarch-sample]
+== Interface adapters
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/sample/adapters-value-objects.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/sample/adapters-value-objects.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -390,12 +415,14 @@ Voila, c'est mieux
 Transition : branchons ça avec le reste.
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-sample]
 == Interface adapters : Branchement avec la couche adapters
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/sample/adapters.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/sample/adapters.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -409,12 +436,14 @@ Les controllers attaquent les use cases, et on a bien une dependences vers le ce
 Transition ; Par contre, on voit un truc bizarre ici.
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-sample]
 == Interface adapters : Le point de blocage/discorde/questionnement
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/sample/adapters-question.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/sample/adapters-question.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -422,18 +451,20 @@ include::{plantumldir}cleanarchi/sample/adapters-question.puml[]
 *[NGI]* +
 
 * Une question reste ouverte ici
-** On a une incompabitilité de signature et de logique.
-** Le controller a des value objects et le use case attend des objects
+** On a une incompatibilité de signature et de logique.
+** Le controller a des values objects et le use case attend des objects
 
 Transition : On fait quoi ?
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-warn]
 == Interface adapters : Repo use by api
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/sample/adapters-problem.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/sample/adapters-problem.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -445,12 +476,14 @@ On pourrait laisser les controllers attaquer les repos pour récuperer des objec
 Transition : Mais on peut avoir une approche en modifiant le use case
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-idea]
 == Interface adapters : Modification du use case
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/sample/adapters-solution.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/sample/adapters-solution.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -465,12 +498,14 @@ include::{plantumldir}cleanarchi/sample/adapters-solution.puml[]
 Transition : et donc, ça donne quoi tout ça ?
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-sample]
 == Interface adapters : Final approach
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/sample/adapters-final.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/sample/adapters-final.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -483,8 +518,11 @@ Mais on regarde attentivement, les flèches vont bien dans le bon sens, on respe
 Transition : Voyons notre implementation de tout ça, Thomas ?
 ====
 
-[.cleanarch-background]
+[%notitle]
+[.cleanarch-demo]
 == DEMO TIME !
+
+image::demo-loop.svg[IDE,opts=inline]
 
 [NOTE.speaker]
 ====
@@ -496,7 +534,7 @@ Transition : Voyons notre implementation de tout ça, Thomas ?
 Transition : Ok, l'application, au sens Clean Archi, est prête, maintenant branchons ça avec le framework. Vas-y Nico
 ====
 
-[.cleanarch-background]
+[.cleanarch]
 == Frameworks & Drivers
 
 image::clean-archi/clean-archi-layered-step-4.png[]
@@ -518,7 +556,8 @@ Par exemple :
 Transition : un petit disclaimer sur la partie framework et drivers
 ====
 
-[.cleanarch-background]
+[%notitle]
+[.cleanarch-idea]
 == Framework & Drivers : interpretation
 
 [NOTE.speaker]
@@ -541,12 +580,14 @@ Mais généralement, on a le choix entre les trois solutions : annotation, fichi
 Transition : Allons voir les exemples.
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-sample]
 == Framework & Drivers : quelques exemples
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/sample/infrastructure-kernel.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/sample/infrastructure-kernel.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -560,12 +601,14 @@ On voit les élements assez classique d'un framework web moderne ici. On va pas 
 Transition : Vu qu'on a une approche hexa, on va le brancher en deux fois côté api puis côté spi. Commençons par l'API.
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-sample]
 == Framework & Drivers : branchement api
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/sample/infrastructure-controllers.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/sample/infrastructure-controllers.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -579,12 +622,14 @@ On peut enfin vers apparaitre l'utilisateur. (qui est une classe ici, mais je ne
 Transition : Et maintenant la partie spi
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-sample]
 == Framework & Drivers : branchement spi
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/sample/infrastructure-gateway.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/sample/infrastructure-gateway.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -596,12 +641,14 @@ Ici, c'est un peu plus étrange : le DB Client qui utilise le repo. D'où le que
 Transition : Mais ça peut se résoudre avec une interface.
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-sample]
 == Framework & Drivers : branchement spi step 2
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/sample/infrastructure-gateway-inversion.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/sample/infrastructure-gateway-inversion.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -615,12 +662,14 @@ Cette inversion de dépendance qui rend l'approche plus logique et conserve le b
 Transition : et maintenant le schéma qui fait saigner les yeux. Le tout ensemble
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-sample]
 == Framework & Drivers : le tout ensemble
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/sample/infrastructure.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/sample/infrastructure.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -636,12 +685,13 @@ On va pas s'étendre sur ce schéma, c'est juste pour avoir un aperçu. Et promi
 Transition : Un dernier point sur la couche framework & drivers
 ====
 
-[.cleanarch-background]
+[.cleanarch-warn]
 == Framework & Drivers : le problème des annotations
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/sample/infrastructure-annotations.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/sample/infrastructure-annotations.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -658,8 +708,11 @@ Ou utiliser les annotations du langage.
 Transition : maintenant on a fini avec la couche framework, Voyons notre implementation de tout ça : Thomas go
 ====
 
-[.cleanarch-background]
+[.cleanarch-demo]
+[%notitle]
 == DEMO TIME !
+
+image::demo-loop.svg[IDE,opts=inline]
 
 [NOTE.speaker]
 ====
@@ -672,7 +725,7 @@ Transition : maintenant on a fini avec la couche framework, Voyons notre impleme
 Transition : Ok, l'application, au sens Clean Archi, est prête, maintenant branchons ça avec le framework. Yann tu prend la suite ?
 ====
 
-[.cleanarch-background]
+[.cleanarch-all]
 == C'est fini ?
 
 [%step]

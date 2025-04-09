@@ -1,4 +1,7 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+
 package business {
     interface Port {}
 }
@@ -6,4 +9,5 @@ package userside {
     class Adapter {}
     Adapter -> Port
 }
+'//end::plantuml[]
 @enduml

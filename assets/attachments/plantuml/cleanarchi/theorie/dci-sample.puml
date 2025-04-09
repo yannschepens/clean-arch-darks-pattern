@@ -1,5 +1,6 @@
-
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
 
 class ProductCopier {
     public void copyProductData(Product sourceProduct, Product targetProduct);
@@ -10,4 +11,5 @@ class Product {}
 ProductCopier ..> Product: Product with role : source
 ProductCopier ..> Product: Product with role : target
 
+'//end::plantuml[]
 @enduml

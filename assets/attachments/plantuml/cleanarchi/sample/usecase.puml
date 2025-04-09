@@ -1,8 +1,11 @@
-
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+
 package application {
     class CopyDataFromProductToAnotherUseCase {
         public copyProductDataToAnother(Product sourceProduct, Product targetProduct)
     }
 }
+'//end::plantuml[]
 @enduml

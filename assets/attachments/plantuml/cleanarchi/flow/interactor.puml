@@ -1,4 +1,7 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+
     package application {
         class CopyDataFromProductToAnotherUseCase {}
         interface CopyDataFromProductToAnotherUseCaseInputPort {
@@ -7,4 +10,5 @@
 
         CopyDataFromProductToAnotherUseCaseInputPort <|.. CopyDataFromProductToAnotherUseCase
     }
+'//end::plantuml[]
 @enduml

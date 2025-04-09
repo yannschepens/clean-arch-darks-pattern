@@ -1,4 +1,7 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+
 package application {
     class CopyDataFromProductToAnotherUseCase {
         public invoke(SourceProduct, TargetProduct)
@@ -32,4 +35,5 @@ package business {
 CopyDataFromProductToAnotherUseCase --> ProductRepository: use to persist
 ProductHTTPController --> ProductRepository #red: use to fetch by String
 ProductCommandController --> ProductRepository #red: use to fetch by String
+'//end::plantuml[]
 @enduml

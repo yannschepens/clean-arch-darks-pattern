@@ -1,4 +1,6 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
 !include <C4/C4_Container>
 
 Container_Boundary(domain, "myproj.<domain>") {
@@ -14,4 +16,5 @@ Container_Boundary(domain, "myproj.<domain>") {
         Container(client, "External system clients")
     }
 }
+'//end::plantuml[]
 @enduml

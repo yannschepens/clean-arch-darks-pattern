@@ -1,39 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 50">
     <style>
-        @font-face {
-        font-family: P;
-        src: url('data:font/woff2;charset=utf-8;base64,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') format(woff2);
-        }
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700');
+
         * { transform-origin: 50%; }
         text { opacity: 0; paint-order: stroke; scale: 0; }
 
         @media (prefers-reduced-motion: no-preference) {
-        .opening { --transform: translate3d(53px, -6px, 0); }
-        .closing { --transform: translate3d(-53px, 6px, 0); }
+            .opening { --transform: translate3d(53px, -6px, 0); }
+            .closing { --transform: translate3d(-53px, 6px, 0); }
 
-        @keyframes chevron {
-        5% { transform: var(--transform); rotate: 0deg; }
-        10%, 45% { transform: translate3d(0, 0, 0); rotate: 0deg; }
-        50% { transform: translate3d(0, 0, 0); rotate: 5deg; }
-        0%, 55%, 100% { transform: var(--transform); rotate: 5deg; }
-        }
-        .chevron {
-        animation: chevron 10s cubic-bezier(.5, 0, .5, 1) var(--delay, 5s) infinite;
-        rotate: 5deg;
-        transform: var(--transform);
-        }
+            @keyframes chevron {
+                5% { transform: var(--transform); rotate: 0deg; }
+                10%, 45% { transform: translate3d(0, 0, 0); rotate: 0deg; }
+                50% { transform: translate3d(0, 0, 0); rotate: 5deg; }
+                0%, 55%, 100% { transform: var(--transform); rotate: 5deg; }
+            }
+            .chevron {
+                animation: chevron 10s cubic-bezier(.5, 0, .5, 1) var(--delay, 1s) infinite;
+                rotate: 5deg;
+                transform: var(--transform);
+            }
 
-        @keyframes enter {
-        10%, 47.5% { opacity: 1; scale: 1; }
-        0%, 7.5%, 50%, 100% { opacity: 0; scale: 0; }
-        }
-        text { animation: enter 10s cubic-bezier(0, .5, .5, 1) calc(var(--delay, 5s) + .25s) infinite; }
+            @keyframes enter {
+                10%, 47.5% { opacity: 1; scale: 1; }
+                0%, 7.5%, 50%, 100% { opacity: 0; scale: 0; }
+            }
+            text { animation: enter 10s cubic-bezier(0, .5, .5, 1) calc(var(--delay, 1s) + .25s) infinite; }
         }
     </style>
     <g transform="translate(12, 6)">
         <path class="chevron closing" fill="#54280b" d="M164.682 17.118 133.465 4.17c-2.354-.976-.41 2.965.846 3.486l26.1 10.827-28.74 12.52 1.188-3.019c.541-1.377-2.64-4.565-3.209-3.117l-3.409 8.67c-.51 1.297 1.67 3.952 3.038 3.357l37.26-16.232c1.275-.556-1.283-3.305-1.857-3.543z"/>
         <path class="chevron opening" fill="#40481F" d="M36.447.082.667 15.278c-1.716.728.305 3.208 1.315 3.638l29.744 12.66c2.351 1.001.895-2.92-.537-3.528L6.381 17.488c9.126-3.875 18.252-7.75 27.378-11.627l-1.167 2.891c-.613 1.515 2.463 4.593 3.131 2.937l3.337-8.264c.455-1.125-1.206-3.94-2.613-3.343z"/>
-        <text fill="#A88300" stroke="var(--stroke, #A88300)" stroke-width="1" x="44" y="27" font-size="33" font-family="P">
+        <text fill="#A88300" stroke="var(--stroke, #A88300)" stroke-width="1" x="41" y="27" font-size="28" font-family="Poppins">
             <tspan>Démo</tspan>
         </text>
     </g>

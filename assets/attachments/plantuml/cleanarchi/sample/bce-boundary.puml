@@ -1,7 +1,11 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+
 class Product {
     public Product();
     public bool canBeCopied();
     public void copyDataFromAnotherProduct(Product);
 }
+'//end::plantuml[]
 @enduml

@@ -1,5 +1,7 @@
+[.main-title]
 = Conclusion
 
+[.main-title]
 == Rappel de ce qu'on a vu
 
 [%step]
@@ -17,9 +19,10 @@
 Transition : D'autres messages à faire passer, Yann ?
 ====
 
+[.main-title]
 == Les messages principaux
 
-
+[.main-title]
 == Les patterns sont des outils
 
 [NOTE.speaker]
@@ -36,6 +39,7 @@ Transition : D'autres messages à faire passer, Yann ?
 Transition : Et ces outils
 ====
 
+[.main-title]
 == Il faut connaitre ces outils
 
 [NOTE.speaker]
@@ -51,6 +55,7 @@ Transition : Et ces outils
 Transition : tout ça pour...
 ====
 
+[.main-title]
 == Pour pouvoir les utiliser quand c'est nécessaire
 
 [NOTE.speaker]
@@ -63,6 +68,7 @@ Transition : tout ça pour...
 Transition : Mais surtout
 ====
 
+[.main-title]
 == Mais seulement quand c'est nécessaire
 
 [NOTE.speaker]

@@ -1,8 +1,12 @@
 @startuml
+!include ../styles.puml
+'//tag::plantuml[]
+
 package http {
     class ProductHttpController {}
 }
 package commandline {
     class ProductCommandLineController {}
 }
+'//end::plantuml[]
 @enduml

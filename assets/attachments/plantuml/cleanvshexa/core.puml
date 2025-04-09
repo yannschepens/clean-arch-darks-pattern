@@ -1,4 +1,7 @@
 @startuml
+!include ../styles.puml
+'//tag::plantuml[]
+
 package business {
     class Product {
         public Product();
@@ -18,4 +21,5 @@ package business {
     ConcreteProductDataCopier -down-> ProductRepository: use to store product
     Product<. ProductRepository: handle
 }
+'//end::plantuml[]
 @enduml

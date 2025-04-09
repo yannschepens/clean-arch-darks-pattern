@@ -1,4 +1,4 @@
-[.cleanarch-background]
+[.cleanarch-warn]
 = Les dogmes
 
 [NOTE.speaker]
@@ -8,12 +8,14 @@
 Transition : alors Thomas, qu'as-tu pensé de cette implémentation ?
 ====
 
-[%notitle,role="cleanarch-background"]
+[%notitle]
+[.cleanarch-warn]
 == 1. Application de la théorie brute
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/flow/presenter.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/flow/presenter.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -29,7 +31,7 @@ Pour nos cas d'utilisation c'est souvent : ::
 => Donc, il y a un équilibre, un compromis à trouver.
 ====
 
-[.cleanarch-background]
+[.cleanarch-warn]
 == 2. Une architecture par défaut ?
 
 image::clean-archi/illustrations/same-houses.png[]
@@ -42,12 +44,13 @@ Si votre besoin, c'est un CRUD REST pour un micro/macro services, faites du MVC.
 Vous allez pourrir votre parc applicatif en mettant de la clean arch partout.
 ====
 
-[.cleanarch-background]
+[.cleanarch-warn]
 == 3. Le pattern presenter et le flow de control
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/flow/presenter-concrete.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/flow/presenter-concrete.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -61,19 +64,21 @@ Il est cependant adapté à des cas où avez besoin de faire plusieurs types/for
 Transition : Mais si ça s'arrêtait là...
 ====
 
-[.cleanarch-background]
+[.cleanarch-warn]
 == 4. L'enfer des mappers ?
 
 |===
 a|
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/compensation/mapper-warn.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/compensation/mapper-warn.puml[tag=plantuml]
 ....
 a|
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/compensation/mapper.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/compensation/mapper.puml[tag=plantuml]
 
 ....
 |===
@@ -90,12 +95,13 @@ include::{plantumldir}cleanarchi/compensation/mapper.puml[]
 * Utiliser la POO à base d'héritage, d'interface et de générique risquerait de vous simplifier vous la vie, alors utilisez là !
 ====
 
-[.cleanarch-background]
+[.cleanarch-warn]
 == 5. Quid des entités anémiques ?
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/sample/entity.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/sample/entity.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -110,7 +116,7 @@ Si on reprend l'exemple, on a aucun interet à faire une entité anémique ici. 
 Et c'est pas DDD.
 ====
 
-[.cleanarch-background]
+[.cleanarch-warn]
 == Découper (trop) le code
 
 image::clean-archi/illustrations/jackson-pollock.png[1, 90%]
@@ -125,7 +131,7 @@ C'est un défi pour toute archi applicatif, mais ici, la clean archi est déjà 
 //TODO Slide Vraiment utile ?
 ====
 
-[.cleanarch-background]
+[.cleanarch-warn]
 == 6. Attention aux mélanges
 
 image::clean-archi/illustrations/megaburger.png[1, 30%]

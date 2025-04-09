@@ -1,4 +1,7 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+
 package business {
     class Product {
         public Product();
@@ -51,4 +54,5 @@ package spi {
     ProductRepository <|-- ProductDBRepository
 }
 
+'//end::plantuml[]
 @enduml

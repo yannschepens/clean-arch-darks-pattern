@@ -1,4 +1,6 @@
 @startuml
+!include ../styles.puml
+'//tag::plantuml[]
 
 package userside {
     package http {
@@ -37,4 +39,5 @@ package serverside {
     DBProductRepositoryFacade -|> ProductRepository
     DBProductRepositoryFacade --> ORMProductRepository : use
 }
+'//end::plantuml[]
 @enduml

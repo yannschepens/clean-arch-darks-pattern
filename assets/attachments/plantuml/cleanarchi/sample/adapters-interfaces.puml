@@ -1,4 +1,6 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
 
 package interfaceadapters {
     class ProductHTTPController {
@@ -12,4 +14,5 @@ package interfaceadapters {
     class ProductDBRepository {}
 }
 
+'//end::plantuml[]
 @enduml

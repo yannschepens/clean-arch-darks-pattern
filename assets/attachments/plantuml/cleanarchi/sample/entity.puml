@@ -1,4 +1,7 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+
 package business {
     class Product {
         public Product();
@@ -15,4 +18,5 @@ package business {
     ProductDataCopier .> Product: handle
     Product<.. ProductRepository: handle
 }
+'//end::plantuml[]
 @enduml

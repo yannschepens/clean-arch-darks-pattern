@@ -1,4 +1,6 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
 
 class Actor
 
@@ -18,4 +20,5 @@ Actor -> ProductRestController
 ProductRestController -> GetProduct
 GetProduct -> Product
 
+'//end::plantuml[]
 @enduml

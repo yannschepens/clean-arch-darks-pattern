@@ -1,4 +1,6 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
 
 class Actor
 class Boundary
@@ -9,4 +11,5 @@ Actor <-> Boundary: communicate
 Boundary <-> Control: communicate
 Control <-> Entity: communicate
 
+'//end::plantuml[]
 @enduml

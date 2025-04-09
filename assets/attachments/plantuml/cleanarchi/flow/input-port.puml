@@ -1,4 +1,7 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+
 package before {
     package application {
         class CopyDataFromProductToAnotherUseCase {}
@@ -28,4 +31,5 @@ package after {
     }
 }
 
+'//end::plantuml[]
 @enduml

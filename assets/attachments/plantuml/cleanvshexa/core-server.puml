@@ -1,4 +1,7 @@
 @startuml
+!include ../styles.puml
+'//tag::plantuml[]
+
 package business {
     class Product {
         public Product();
@@ -22,4 +25,5 @@ package serverside {
     class DBProductRepository{}
     DBProductRepository -|> ProductRepository
 }
+'//end::plantuml[]
 @enduml

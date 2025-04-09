@@ -1,4 +1,7 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+
 package application {
      class CopyDataFromProductToAnotherUseCase {}
      interface CopyDataFromProductToAnotherUseCaseInputPort {}
@@ -21,4 +24,5 @@ package application {
      JSONPresenter --|> CopyDataPresenter
      CommandLinePresenter --|> CopyDataPresenter
  }
+'//end::plantuml[]
 @enduml

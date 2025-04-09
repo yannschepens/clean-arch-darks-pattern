@@ -1,4 +1,7 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+
 package application {
 
     class CopyDataFromProductToAnotherUseCase {
@@ -36,4 +39,5 @@ package business {
 }
 CopyDataFromProductToAnotherUseCase --> ProductRepository: use to persist
 CopyDataFromProductToAnotherUseCase --> ProductRepository: use to fetch by String
+'//end::plantuml[]
 @enduml

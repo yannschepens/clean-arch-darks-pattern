@@ -1,4 +1,7 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+
 package product.storage {
     interface EmployeeDataSource
     class ExternalEmployeeRepository
@@ -16,4 +19,5 @@ ExternalEmployeeRepository -> EmployeeDataSource: uses
 PersonEmployeeDataSource -|> EmployeeDataSource
 PersonEmployeeDataSource -> GetPersonsUseCase: uses
 
+'//end::plantuml[]
 @enduml

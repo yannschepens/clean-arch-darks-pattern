@@ -1,4 +1,7 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+
 package application {
     class CopyDataFromProductToAnotherUseCase {}
 }
@@ -13,4 +16,5 @@ package api {
     ProductHTTPController -u-> HTTPResultRecord: use
     ProductCommandController -u-> CommandLineResultRecord: use
 }
+'//end::plantuml[]
 @enduml

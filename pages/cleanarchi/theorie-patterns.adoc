@@ -68,7 +68,8 @@ Profitons de ce moment pour identifier les impacts de ces premiers principes, et
 
 [plantuml]
 ....
-include::{plantumldir}mvc/mvc.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}mvc/mvc.puml[tag=plantuml]
 ....
 
 
@@ -95,7 +96,8 @@ Transition : D'un point de vue plus globale, ça donne ça.
 
 [plantuml]
 ....
-include::{plantumldir}mvc/mvc-simple.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}mvc/mvc-simple.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -114,7 +116,8 @@ Transition : C'est une des origines de l'architecture en onion
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/theorie/onion-inversion.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/theorie/onion-inversion.puml[tag=plantuml]
 ....
 
 [%step]
@@ -138,7 +141,8 @@ Reprenons le diagramme MVC d'orgine et voyons les changements...
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/theorie/onion.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/theorie/onion.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -188,7 +192,8 @@ Transition : l'aspect screaming peut s'appliquer dans au moins 2 aspects du code
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/theorie/screaming-principe.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/theorie/screaming-principe.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -208,7 +213,8 @@ Transition : mais ça s'applique aussi au niveau de l'organisation du code et du
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/theorie/screaming-sample.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/theorie/screaming-sample.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -276,7 +282,8 @@ Transition : Voyons comment appliquer cette approche sur un exemple
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/theorie/dci-principe.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/theorie/dci-principe.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -298,7 +305,8 @@ Transition : Essayons d'apporter la notion de role là dedans.
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/theorie/dci-roles.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/theorie/dci-roles.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -322,7 +330,8 @@ Transition : on peut même aller un peu loin en poussant le pattern, rendre ça 
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/theorie/dci-roles-interfaces.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/theorie/dci-roles-interfaces.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -392,7 +401,8 @@ Transition : mais prenons un exemple quand même
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/theorie/dci-sample.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/theorie/dci-sample.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -412,7 +422,8 @@ Transition : mais on peut aller plus loin
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/theorie/dci-sample-next.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/theorie/dci-sample-next.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -431,7 +442,8 @@ Transition : par contre, ça entraine un souci de sens de dépendances.
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/theorie/dci-sample-problem.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/theorie/dci-sample-problem.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -451,7 +463,8 @@ Transition : mais on peut regler ça
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/theorie/dci-sample-proxy.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/theorie/dci-sample-proxy.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -487,7 +500,8 @@ Transition : mais prenons encore un exemple pour voir les implications.
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/theorie/dci-sample-interaction.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/theorie/dci-sample-interaction.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -578,12 +592,14 @@ Transition : Le BCE amène aussi la notion de contrainte de robustesse, schémat
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/theorie/bce-base.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/theorie/bce-base.puml[tag=plantuml]
 ....
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/theorie/bce-principe.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/theorie/bce-principe.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -616,7 +632,8 @@ Besoin fonctionnel simple : Récupérer un produit
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/theorie/bce-sample.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/theorie/bce-sample.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]

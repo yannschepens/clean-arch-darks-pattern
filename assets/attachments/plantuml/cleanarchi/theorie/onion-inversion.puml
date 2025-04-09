@@ -1,4 +1,7 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+
 package Entrypoints {}
 package BusinessLayer {
     interface DataAccessInterface
@@ -8,4 +11,5 @@ package DataAccess {}
 Entrypoints -> BusinessLayer
 DataAccessInterface <|. DataAccess
 
+'//end::plantuml[]
 @enduml

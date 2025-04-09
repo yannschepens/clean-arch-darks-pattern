@@ -1,4 +1,7 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+
 interface DataPresenter {
     public presentData()
 }
@@ -10,4 +13,5 @@ DataPresenter <|.. JSONPresenter
 DataPresenter <|.. HTMLPresenter
 DataPresenter <|.. InBrokerPresenter
 DataPresenter <|.. InMessageQueuePresenter
+'//end::plantuml[]
 @enduml

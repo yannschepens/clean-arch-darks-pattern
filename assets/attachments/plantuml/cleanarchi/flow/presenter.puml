@@ -1,5 +1,7 @@
-
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+
 package business {
     class Product {
         public Product();
@@ -78,4 +80,5 @@ package infrastructure-api {
     CommandLineClient --> ProductCommandController
 }
 
+'//end::plantuml[]
 @enduml

@@ -25,15 +25,22 @@
     background-color: var(--background);
 }
 
+.reveal.slide:has(section.end-title.present),
 .reveal.slide:has(section.main-title.present) {
     --decoration-background-images: var(--clean-logo);
     --event-background-images: var(--onepoint-logo-light);
     --part-background-images: var(--hexa-logo);
-    --type-background-images: url("../images/abeille.svg");
+    --type-background-images: url("../images/picto/abeille.svg");
 
     --decoration-background-size: 20%;
     --part-background-size: 20%;
     --type-background-size: 20%;
+}
+
+.end-title {
+    h2 {
+        font-size: 2.5em;
+    }
 }
 
 .reveal.slide:has(section.speakers.present) {
@@ -63,6 +70,7 @@
 .reveal.slide:has(section.cleanarch.present),
 .reveal.slide:has(section.cleanarch-theorie.present),
 .reveal.slide:has(section.cleanarch-demo.present),
+.reveal.slide:has(section.cleanarch-sample.present),
 .reveal.slide:has(section.cleanarch-warn.present),
 .reveal.slide:has(section.cleanarch-idea.present),
 .reveal.slide:has(section.cleanarch-all.present)  {
@@ -77,6 +85,7 @@
 .reveal.slide:has(section.hexa.present),
 .reveal.slide:has(section.hexa-theorie.present),
 .reveal.slide:has(section.hexa-demo.present),
+.reveal.slide:has(section.hexa-sample.present),
 .reveal.slide:has(section.hexa-warn.present),
 .reveal.slide:has(section.hexa-idea.present),
 .reveal.slide:has(section.hexa-all.present)  {
@@ -89,6 +98,7 @@
 
 .reveal.slide:has(section.together.present),
 .reveal.slide:has(section.together-theorie.present),
+.reveal.slide:has(section.together-sample.present),
 .reveal.slide:has(section.together-demo.present),
 .reveal.slide:has(section.together-warn.present),
 .reveal.slide:has(section.together-idea.present),
@@ -108,12 +118,20 @@
     --type-background-size: 10%;
 }
 
+.reveal.slide:has(section.cleanarch-sample.present),
+.reveal.slide:has(section.hexa-sample.present),
+.reveal.slide:has(section.together-sample.present)
+{
+    --type-background-images: var(--sample-picto);
+    --type-background-size: 10%;
+}
+
 .reveal.slide:has(section.mvc-demo.present),
 .reveal.slide:has(section.cleanarch-demo.present),
 .reveal.slide:has(section.hexa-demo.present),
 .reveal.slide:has(section.together-demo.present)
 {
-    --decoration-background-images: var(--demo-picto);
+    --decoration-background-images: none;
     --decoration-background-size: 50%;
     --decoration-background-position: 50% 50%;
 }

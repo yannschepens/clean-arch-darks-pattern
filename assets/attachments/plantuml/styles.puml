@@ -1,0 +1,8 @@
+skinparam backgroundColor transparent
+
+<style>
+    root {
+      FontColor #2C1506
+      LineColor #212410
+    }
+</style>

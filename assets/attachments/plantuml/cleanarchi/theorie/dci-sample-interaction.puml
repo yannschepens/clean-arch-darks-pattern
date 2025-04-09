@@ -1,4 +1,6 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
 
 package Services {
     class ProductCopier {
@@ -14,4 +16,5 @@ package Interaction {
 
 Services ..> Interaction: On donne un "sens" au service
 
+'//end::plantuml[]
 @enduml

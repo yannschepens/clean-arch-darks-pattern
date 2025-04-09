@@ -1,4 +1,6 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
 
 cloud Cloud
 
@@ -13,4 +15,5 @@ Control -> Boundary
 Control -> Entity
 Entity -> Control
 
+'//end::plantuml[]
 @enduml

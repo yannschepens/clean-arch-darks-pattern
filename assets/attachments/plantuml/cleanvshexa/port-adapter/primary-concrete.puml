@@ -1,4 +1,7 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+
 package business {
     interface Service {}
 }
@@ -6,4 +9,5 @@ package userside {
     class HTTPController {}
     HTTPController -> Service
 }
+'//end::plantuml[]
 @enduml

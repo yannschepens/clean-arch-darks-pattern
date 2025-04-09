@@ -1,4 +1,6 @@
 @startuml
+!include ../styles.puml
+'//tag::plantuml[]
 
 package business {
     interface BusinessUserSideInterface {}
@@ -15,4 +17,5 @@ package serverside {
     class ServerClass {}
     BusinessServerSideInterface <|- ServerClass: implement
 }
+'//end::plantuml[]
 @enduml

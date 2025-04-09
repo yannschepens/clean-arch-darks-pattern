@@ -1,4 +1,6 @@
 @startuml
+!include ../styles.puml
+'//tag::plantuml[]
 
 package ViewLayer {
     class View
@@ -21,4 +23,5 @@ Controller -> Service: "Use to manipulate model"
 Service ..> Model: "Manipulate model"
 Service -> Repository: "Use to store data"
 
+'//end::plantuml[]
 @enduml

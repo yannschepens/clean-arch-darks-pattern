@@ -1,4 +1,7 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+
 package BasicNaming {
     package Controller {}
     package Business {}
@@ -21,4 +24,5 @@ package ScreamingNaming {
     ProductStorage -[hidden]> NotificationProvider
 }
 
+'//end::plantuml[]
 @enduml

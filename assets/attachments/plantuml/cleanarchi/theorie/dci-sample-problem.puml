@@ -1,4 +1,6 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
 
 package Services {
     class ProductCopier {
@@ -20,4 +22,5 @@ Product ..|> TargetProduct
 ProductCopier ..> SourceProduct: Product with role : source
 ProductCopier ..> TargetProduct: Product with role : target
 
+'//end::plantuml[]
 @enduml

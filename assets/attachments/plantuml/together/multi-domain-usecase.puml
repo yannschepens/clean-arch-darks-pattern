@@ -1,4 +1,6 @@
 @startuml
+!include ../styles.puml
+'//tag::plantuml[]
 
 package business-product {
     class Product {
@@ -36,4 +38,5 @@ package application {
     CopyDataFromProductToAnotherUseCase --> Catalog: update
     CopyDataFromProductToAnotherUseCase ..> CatalogItem: use
 }
+'//end::plantuml[]
 @enduml

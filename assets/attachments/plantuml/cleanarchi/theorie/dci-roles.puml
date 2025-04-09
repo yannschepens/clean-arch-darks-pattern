@@ -1,4 +1,6 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
 
 interface ProductRepository {
     public void modifyProduct(ProductToModify product)
@@ -16,4 +18,5 @@ ProductRepository ..> ProductToModify: manipulate
 ProductRepository ..> NewProductToCreate: manipulate
 ProductRepository ..> Product: manipulate
 
+'//end::plantuml[]
 @enduml

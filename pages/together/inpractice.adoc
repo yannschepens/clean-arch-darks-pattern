@@ -1,4 +1,4 @@
-[.together-background]
+[.together-sample]
 = En pratique
 
 [NOTE.speaker]
@@ -7,7 +7,7 @@
 On va reprendre notre exemple qui nous suit depuis le début
 ====
 
-[.together-background]
+[.together-sample]
 == Rappel sur le besoin
 
 * Les données d’un produit qu’on peut copier dans un autre et qu’on peut persister
@@ -22,12 +22,14 @@ On va reprendre notre exemple qui nous suit depuis le début
 ====
 
 
-[%notitle,role="together-background"]
+[%notitle]
+[.together-sample]
 == On part de l'hexa comme structure de base
 
 [plantuml]
 ....
-include::{plantumldir}cleanvshexa/all.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanvshexa/all.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -38,7 +40,7 @@ On part de l'hexa car l'architecture est plus flexible et il sera plus simple d'
 Transition : on va rajouter un découpage au core
 ====
 
-[.together-background]
+[.together-theorie]
 == Conservation de la découpe business/app
 
 * Pour garder le code metier pur langage
@@ -57,12 +59,13 @@ Transition : regardons comment s'était fait en clean archi.
 ====
 
 
-[%notitle,role="together-background"]
+[.together-theorie]
 == Conservation de la découpe business/app : version clean
 
 [plantuml]
 ....
-include::{plantumldir}together/hexa-with-full-app.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}together/hexa-with-full-app.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -78,12 +81,14 @@ Transition : Au final, on va retrouver ça
 ====
 
 
-[%notitle,role="together-background"]
+[%notitle]
+[.together-sample]
 == Conservation de la découpe business/app : version together
 
 [plantuml]
 ....
-include::{plantumldir}together/hexa-with-app.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}together/hexa-with-app.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -100,12 +105,13 @@ include::{plantumldir}together/hexa-with-app.puml[]
 * Transition : Et le fait de reprendre cette découpe amène un second point plutôt interessant., je laisse Nico prendre le relai
 ====
 
-[.together-background]
+[.together-idea]
 == Notion de use case
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/sample/usecase.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/sample/usecase.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -123,7 +129,7 @@ include::{plantumldir}cleanarchi/sample/usecase.puml[]
 Transition : et ça a un autre avantage, interessant d'un point de vue technique, archi, urba et fonctionnel
 ====
 
-[.together-background]
+[.together-idea]
 == Approche domain dans la couche business
 
 * Une application => Un ou plusieurs domaine
@@ -140,12 +146,14 @@ Transition : je m'explique
 ====
 
 
-[%notitle,role="together-background"]
+[%notitle]
+[.together-sample]
 == Entraine la notion de découpage par Domain : new sample
 
 [plantuml]
 ....
-include::{plantumldir}cleanvshexa/all.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanvshexa/all.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -160,12 +168,14 @@ include::{plantumldir}cleanvshexa/all.puml[]
 ====
 
 
-[%notitle,role="together-background"]
+[%notitle]
+[.together-warn]
 == Entraine la notion de découpage par Domain : case 1 ajout au business
 
 [plantuml]
 ....
-include::{plantumldir}together/sub-domain.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}together/sub-domain.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -180,13 +190,14 @@ include::{plantumldir}together/sub-domain.puml[]
 Transition : L'autre solution par Yann
 ====
 
-
-[%notitle,role="together-background"]
+[%notitle]
+[.together-warn]
 == Entraine la notion de découpage par Domain : case 2 deux business
 
 [plantuml]
 ....
-include::{plantumldir}together/multi-domain.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}together/multi-domain.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -202,12 +213,14 @@ Transition : soit on utilise cette nouvelle couche
 ====
 
 
-[%notitle,role="together-background"]
+[%notitle]
+[.together-sample]
 == Entraine la notion de découpage par Domain : avec le use case
 
 [plantuml]
 ....
-include::{plantumldir}together/multi-domain-usecase.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}together/multi-domain-usecase.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -224,12 +237,14 @@ Transition : Au global, ça donne ça
 ====
 
 
-[%notitle,role="together-background"]
+[%notitle]
+[.together-sample]
 == Entraine la notion de découpage par Domain : Global
 
 [plantuml]
 ....
-include::{plantumldir}together/hexa-multi-with-usecase.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}together/hexa-multi-with-usecase.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -243,7 +258,7 @@ include::{plantumldir}together/hexa-multi-with-usecase.puml[]
 Transition : Pour le reste, on ne va pas rajouter de couche mais quand même quelques considérations liés aux couches interfaceadapter et framework/infra, Nico ?
 ====
 
-[.together-background]
+[.together-idea]
 == Partie infra
 
 * Vive la configuration
@@ -260,7 +275,7 @@ Transition : Pour le reste, on ne va pas rajouter de couche mais quand même que
 * Transition : pourquoi
 ====
 
-[.together-background]
+[.together-idea]
 == Cassé les liaisons fortes avec le framework
 
 [NOTE.speaker]
@@ -271,7 +286,7 @@ Transition : Pour le reste, on ne va pas rajouter de couche mais quand même que
 * A votre experience de juger
 ====
 
-[.together-background]
+[.together-idea]
 == Arreter avec le développement par annotation
 
 TODO : exemple
@@ -286,7 +301,7 @@ TODO : exemple
 Transition : mais surtout
 ====
 
-[.together-background]
+[.together-idea]
 == 12 factors app
 
 [NOTE.speaker]
@@ -299,7 +314,7 @@ Transition : mais surtout
 Transition : mais encore
 ====
 
-[.together-background]
+[.together-idea]
 == Centralisation de la configuration
 
 TODO : exemple d'un fichier de conf avec les routes
@@ -316,7 +331,7 @@ TODO : exemple d'un fichier de conf avec les routes
 Transition : Bref, ça a pas mal d'avantages, et Yann a un dernier point à aborder
 ====
 
-[.together-background]
+[.together-idea]
 == Passage des object core vers API et SPI
 
 [NOTE.speaker]
@@ -331,7 +346,7 @@ Transition : Bref, ça a pas mal d'avantages, et Yann a un dernier point à abor
 Transition : D'un point de vue code défensif, ça donne quoi Nico
 ====
 
-[.together-background]
+[.together-sample]
 == Découpe modulaire => Nico avec challenge Yann
 
 [NOTE.speaker]

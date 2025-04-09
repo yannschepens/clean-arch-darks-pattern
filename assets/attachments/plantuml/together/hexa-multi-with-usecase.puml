@@ -1,4 +1,6 @@
 @startuml
+!include ../styles.puml
+'//tag::plantuml[]
 
 package business-product {
     class Product {
@@ -51,4 +53,5 @@ package commandlineapi {
     ProductCommandLineController --> CopyDataFromProductToAnotherUseCase
 }
 
+'//end::plantuml[]
 @enduml

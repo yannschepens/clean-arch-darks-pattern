@@ -1,4 +1,7 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+
 package BasicNaming {
     interface ProductUseCaseInputPort
     class ProductUseCaseInputPortImpl
@@ -10,4 +13,5 @@ package ScreamingNaming {
     ProductJsonPresenter .up.|> ProductPresenter
 }
 
+'//end::plantuml[]
 @enduml

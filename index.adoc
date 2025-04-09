@@ -12,6 +12,9 @@
 :imagesdir: ./assets/default/images/
 :plantumldir: ../../assets/attachments/plantuml/
 
+Thomas Blaisot - Nicolas Giraud +
+Yann Schepens
+
 [NOTE.speaker]
 ====
 *[YSC]* +

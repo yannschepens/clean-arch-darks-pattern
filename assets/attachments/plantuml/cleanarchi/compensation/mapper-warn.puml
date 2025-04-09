@@ -1,4 +1,6 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
 
 package interfaceadapter {
     class Controller {}
@@ -12,4 +14,5 @@ package business {
 Controller -> UseCase
 Controller -> Entite #red: interdit
 
+'//end::plantuml[]
 @enduml

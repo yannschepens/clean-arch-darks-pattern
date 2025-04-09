@@ -1,4 +1,5 @@
-= Clean archi - pour quels cas ?
+[.cleanarch-all]
+= Finalement, dans quels cas ?
 
 [NOTE.speaker]
 ====
@@ -10,7 +11,8 @@
 Transition : Déjà, elle n'est pas toute jeune cette architecture
 ====
 
-== Clean archi - 20 ans
+[.cleanarch-all]
+== 20 ans plus tard !
 
 image::clean-archi/illustrations/20years.png[]
 
@@ -28,7 +30,7 @@ image::clean-archi/illustrations/20years.png[]
 Transition : Ceci dit, elle reste clairement applicables dans certains contexte, mais pour ça, on va devoir ouvrir un peu notre champs d'étude
 ====
 
-
+[.cleanarch-all]
 == Le monde du software
 
 image::clean-archi/illustrations/softwares.png[]
@@ -50,6 +52,7 @@ Transition : En ouvrant notre champ de vision, regardons quelques élements qui 
 
 ====
 
+[.cleanarch-all]
 == Ne pas utiliser le framework dans le code
 
 [NOTE.speaker]
@@ -66,7 +69,8 @@ Transition : En ouvrant notre champ de vision, regardons quelques élements qui 
 Transtion : un autre pattern qu'on a pas mal critiqué
 ====
 
-== Le pattern presenter et le flow de control
+[.cleanarch-all]
+== Le pattern _presenter_ et le _control flow_
 
 [NOTE.speaker]
 ====

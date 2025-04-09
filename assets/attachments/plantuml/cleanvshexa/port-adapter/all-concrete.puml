@@ -1,14 +1,18 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+
 package business {
     interface Service {}
     interface ObjectRepository {}
 }
 package serveride {
     class ConcreteRepository {}
-    ConcreteRepository -l\|> ObjectRepository
+    ConcreteRepository -l|> ObjectRepository
 }
 package userside {
     class HTTPController {}
     HTTPController --> Service
 }
+'//end::plantuml[]
 @enduml

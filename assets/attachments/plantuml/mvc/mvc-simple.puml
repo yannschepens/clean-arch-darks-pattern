@@ -1,4 +1,6 @@
 @startuml
+!include ../styles.puml
+'//tag::plantuml[]
 
 package Controller {}
 
@@ -10,4 +12,5 @@ Controller --> View: depends on
 Controller -> Business: depends on
 Business -> DataAccess: depends on
 
+'//end::plantuml[]
 @enduml

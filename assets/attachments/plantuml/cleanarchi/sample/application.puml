@@ -1,4 +1,7 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+
 package business {
     class Product {
         public Product();
@@ -21,4 +24,5 @@ package application {
     }
     CopyDataFromProductToAnotherUseCase --> ProductDataCopier
 }
+'//end::plantuml[]
 @enduml

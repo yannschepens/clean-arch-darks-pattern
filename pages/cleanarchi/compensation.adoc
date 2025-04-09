@@ -1,4 +1,4 @@
-[.cleanarch-background]
+[.cleanarch-idea]
 = Méthodes compensatoires
 
 [NOTE.speaker]
@@ -11,7 +11,7 @@ On a pu voir ensemble tout un tas de problème, ou difficulté lié à la mise e
 Transition : commençons par un gros morceau.
 ====
 
-[.cleanarch-background]
+[.cleanarch-idea]
 == Concevoir son API en CQRS
 
 * Command Query Responsibility Segregation
@@ -31,7 +31,7 @@ Transition : commençons par un gros morceau.
 * Transition : en parlant de flow control. Je laisse la main à Yann
 ====
 
-[.cleanarch-background]
+[.cleanarch-idea]
 == Garder les élements indispensables
 
 "L'enfer est pavé de bonnes intentions"
@@ -47,12 +47,13 @@ Transition : commençons par un gros morceau.
 * Transition : premier exemple
 ====
 
-[.cleanarch-background]
-== Gardez les éléments indispensable : Flow de control
+[.cleanarch-idea]
+== Gardez les éléments indispensables : Flow de control
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/flow/presenter-concrete.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/flow/presenter-concrete.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -63,11 +64,12 @@ Comme je le disais, on ne parle ici de faire n'importe quoi. Mais par exemple, l
 Transition : Idem pour un autre point
 ====
 
-[.cleanarch-background]
-== Gardez les éléments indispensable : Flow de control
+[.cleanarch-idea]
+== Gardez les éléments indispensables : Flow de control
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/compensation/flow-no-presenter.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/compensation/flow-no-presenter.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -78,12 +80,13 @@ Comme je le disais, on ne parle ici de faire n'importe quoi. Mais par exemple, l
 Transition : Idem pour un autre point
 ====
 
-[.cleanarch-background]
-== Gardez les éléments indispensable : L'interface du use case
+[.cleanarch-idea]
+== Gardez les éléments indispensables : L'interface du use case
 
 [plantuml]
 ....
-include::{plantumldir}cleanarchi/compensation/flow-nothing.puml[]
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/compensation/flow-nothing.puml[tag=plantuml]
 ....
 
 [NOTE.speaker]
@@ -96,7 +99,7 @@ include::{plantumldir}cleanarchi/compensation/flow-nothing.puml[]
 Transition : On pourrait prendre pas mal de cas comme ça, mais continuons sur un autre conseil, Thomas ?
 ====
 
-[.cleanarch-background]
+[.cleanarch-idea]
 == Ne rajouter pas de couche/pattern non nécessaire
 
 [%step]
@@ -119,7 +122,7 @@ Transition : On pourrait prendre pas mal de cas comme ça, mais continuons sur u
 * Transition : Vous avez compris le concept, passons à la suite.
 ====
 
-[.cleanarch-background]
+[.cleanarch-idea]
 == Se permettre des débordements entre framework et interface layer
 
 [%step]
@@ -139,7 +142,7 @@ Transition : On pourrait prendre pas mal de cas comme ça, mais continuons sur u
 Transition : Un point important pour la suite
 ====
 
-[.cleanarch-background]
+[.cleanarch-idea]
 == Réfléchir avant de commencer la stack
 
 [NOTE.speaker]
@@ -154,8 +157,8 @@ Transition : Un point important pour la suite
 Transition : d'ailleurs sur les choix de conception, Yann ?
 ====
 
-[.cleanarch-background]
-== Se permettre d'appliquer tel ou tel règles en fonction du domaine
+[.cleanarch-idea]
+== Se permettre d'appliquer telle ou telle règle en fonction du domaine
 
 * Une architecture par domaine !
 
@@ -172,7 +175,7 @@ Transition : d'ailleurs sur les choix de conception, Yann ?
 Transition : Si vous êtes dans une approche DDD, un conseil d'ailleurs
 ====
 
-[.cleanarch-background]
+[.cleanarch-idea]
 == Mise en place d'ACL
 
 Anticorruption layer
@@ -191,7 +194,7 @@ Anticorruption layer
 Transition : Et quelques points un peu plus simple mais tout aussi important, Nico
 ====
 
-[.cleanarch-background]
+[.cleanarch-idea]
 == Documenter
 
 [NOTE.speaker]
@@ -208,7 +211,7 @@ Transition : Et quelques points un peu plus simple mais tout aussi important, Ni
 * Transition : En fait, on va résumer tout ces conseils avec deux pratiques du software craftmanship
 ====
 
-[.cleanarch-background]
+[.cleanarch-idea]
 == YAGNI
 
 * You Ain't Gonna Need It
@@ -223,7 +226,7 @@ Topo sur Yagni
 Transition : suivi par son acolyte
 ====
 
-[.cleanarch-background]
+[.cleanarch-idea]
 == KISS
 
 * Keep It Simple, Stupid
@@ -238,7 +241,7 @@ Topo sur Kiss
 Transition : Mais surtout
 ====
 
-[.cleanarch-background]
+[.cleanarch-idea]
 == S'appuyer sur les outils
 
 Dont nos frameworks

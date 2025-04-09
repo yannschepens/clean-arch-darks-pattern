@@ -1,4 +1,7 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+
 package business {
     interface SPIPort {}
     interface APIPort {}
@@ -9,6 +12,7 @@ package userside {
 }
 package serverside {
     class Adapter {}
-    Adapter -l\|> SPIPort
+    Adapter -l|> SPIPort
 }
+'//end::plantuml[]
 @enduml

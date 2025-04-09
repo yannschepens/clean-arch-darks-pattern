@@ -1,4 +1,6 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
 
 package infrastructure {
     class ConfigurationManager {}
@@ -15,4 +17,5 @@ package infrastructure {
     FrameworkKernel --> CommandLineClient: configure
 }
 
+'//end::plantuml[]
 @enduml

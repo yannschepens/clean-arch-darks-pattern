@@ -11,9 +11,11 @@
 Transition : Mais allons voir directement sur l'IDE
 ====
 
-[%notitle]
 [.mvc-demo]
+[%notitle]
 == DEMO TIME !
+
+image::demo-loop.svg[IDE,opts=inline]
 
 [NOTE.speaker]
 ====

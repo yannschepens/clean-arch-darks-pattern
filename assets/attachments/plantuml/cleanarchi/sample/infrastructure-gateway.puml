@@ -1,4 +1,6 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
 
 package spi {
     class ProductDBRepository {}
@@ -9,4 +11,5 @@ package infrastructure {
     DBClient -> ProductDBRepository : use
 }
 
+'//end::plantuml[]
 @enduml

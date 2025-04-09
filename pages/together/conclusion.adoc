@@ -1,4 +1,4 @@
-[.together-background]
+[.together]
 = Conclusion
 
 [NOTE.speaker]
@@ -7,7 +7,7 @@
 On arrive enfin à la fin de tout ça, commençons par refaire un point sur cette dernière approchje.
 ====
 
-[.together-background]
+[.together-idea]
 == Qu'est ce qui a disparu du coup ?
 
 [%step]
@@ -35,26 +35,30 @@ Transition : Mais du coup, on a fait quoi ?
 ====
 
 
-[.together-background]
+[.together-warn]
 == Mélange de pattern ?
 
 * Pas vraiment
+
+TODO : illustrations & texte dans les speaker notes
 
 [NOTE.speaker]
 ====
 *[TBL]*
 
-* On va plutôt piocher dans les pattern qui nous paraissent pertinent.
-* Plus globalement, on part d'une hexa pour les avantages techniques, mais on va quand même reprendre certains des 5 paradgym de base de la clean arch car dans nos cas d'usage, ils ont du sens.
-* On évite les dogmes, mais on propose quand une architecture adapté et évolutive.
+* On va plutôt piocher dans les patterns qui nous paraissent pertinent.
+* Plus globalement, on part d'une hexagonale pour les avantages techniques, mais on va quand même reprendre certains des 5 paradigmes de base de la clean arch car dans nos cas d'usage, ils ont du sens.
+* On évite les dogmes, mais on propose quand une architecture adaptée et évolutive.
 
 Transition : On pourrait avoir envie de nous traiter d'....
 ====
 
-[.together-background]
+[.together-warn]
 == HERETIQUE !
 
-* Ben non en fait, on choisit les pattern en fonction de besoin
+* Ben non en fait, on choisit les patterns en fonction de besoin
+
+TODO : illustrations & texte dans les speaker notes
 
 [NOTE.speaker]
 ====
@@ -66,10 +70,12 @@ Transition : On pourrait avoir envie de nous traiter d'....
 Transition : Mais est-ce que ça marche ?
 ====
 
-[.together-background]
+[.together-idea]
 == Ca marche plutôt pas mal
 
 * Complexité moyenne : adapté aux équipes mixtes en niveau
+
+TODO : illustrations & texte dans les speaker notes
 
 [NOTE.speaker]
 ====

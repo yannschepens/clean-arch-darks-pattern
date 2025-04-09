@@ -1,4 +1,6 @@
 @startuml
+!include ../../styles.puml
+'//tag::plantuml[]
 
 package Entrypoints {
     package ControllerLayer {
@@ -33,4 +35,5 @@ Controller ..> ViewInterface: "Use to present"
 
 Repository .|> DataAccessInterface
 
+'//end::plantuml[]
 @enduml
