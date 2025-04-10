@@ -284,6 +284,8 @@ Transition : Pour le reste, on ne va pas rajouter de couche mais quand même que
 
 * Si on peut éviter de mettre du code du framework dans le code, ça reste mieux, même si on ne se l'interdit pas.
 * A votre experience de juger
+
+Transition : Bref, ça a pas mal d'avantages, et Yann a un dernier point à aborder
 ====
 
 [.together-idea]
