@@ -145,6 +145,8 @@ Transition : Un point important pour la suite
 [.cleanarch-idea]
 == Réfléchir avant de commencer la stack
 
+image::clean-archi/illustrations/plan.png[1, 60%]
+
 [NOTE.speaker]
 ====
 *[TBL]* +
@@ -197,6 +199,8 @@ Transition : Et quelques points un peu plus simple mais tout aussi important, Ni
 [.cleanarch-idea]
 == Documenter
 
+image::clean-archi/illustrations/diataxis.png[]
+
 [NOTE.speaker]
 ====
 *[NGI]* +
@@ -207,6 +211,8 @@ Transition : Et quelques points un peu plus simple mais tout aussi important, Ni
 * La clean archi est complexe, même en connaissant la théorie, le screaming fait que l'organisation sera différente de projet en projet. Donc documenter, mettez des schémas de conception générale. Classes ET séquences à minima.
 
 * Vos équipes vous remercieront et vous même vous vous remercierez
+
+* Petit tips : https://diataxis.fr/
 
 * Transition : En fait, on va résumer tout ces conseils avec deux pratiques du software craftmanship
 ====
