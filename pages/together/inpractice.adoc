@@ -287,51 +287,6 @@ Transition : Pour le reste, on ne va pas rajouter de couche mais quand même que
 ====
 
 [.together-idea]
-== Arreter avec le développement par annotation
-
-TODO : exemple
-
-[NOTE.speaker]
-====
-*[NGI]* +
-
-* Serieusement, vous trouvez ça serieux et clair ?
-* Moi, non
-
-Transition : mais surtout
-====
-
-[.together-idea]
-== 12 factors app
-
-[NOTE.speaker]
-====
-*[NGI]* +
-
-* Les 12 factors app demandent à ce que l'application puisse être configuré de l'exterieur
-* Donc moins votre conf sera profonde dans les couches, plus facile elle sera identifiable et surchargeable
-
-Transition : mais encore
-====
-
-[.together-idea]
-== Centralisation de la configuration
-
-TODO : exemple d'un fichier de conf avec les routes
-
-[NOTE.speaker]
-====
-*[NGI]* +
-
-* Il sera plus facile de la centraliser à un endroit spécifique et hors code
-* Exemple typique :
-** les routes vers les controllers
-** Les stratégie de stockage des object en DB
-
-Transition : Bref, ça a pas mal d'avantages, et Yann a un dernier point à aborder
-====
-
-[.together-idea]
 == Passage des object core vers API et SPI
 
 [NOTE.speaker]
