@@ -134,9 +134,35 @@ TODO: Je (NGI) suis pas du tout d'accord avec ça !
 [.hexa]
 == Conclusion
 
+[cols="3,3",frame=none,grid=none]
+|===
+<a| Avantages
+>a| Inconvénients
+<a|
+[%step]
+Moins contraignante
+[%step]
+Plus simple à aborder
+[%step]
+Plus rapide à développer
+[%step]
+Metier isolé
+>a|
+[%step]
+Moins robuste
+[%step]
+Orienté technique
+[%step]
+Bien plus dépendante du framework
+[%step]
+Moins modulaire by design
+|===
+
 [NOTE.speaker]
 ====
 *[YSC]* +
+
+* Déroule les steps puis enchaine
 
 * Globalement, on gagne en flexibilité mais on perd en robustesse.
 * Chose qui n'est pas une surprise, c'est le but de la clean archi.

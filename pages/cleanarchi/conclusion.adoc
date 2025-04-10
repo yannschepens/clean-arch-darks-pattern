@@ -1,0 +1,34 @@
+= En synthèse
+
+[cols="3,3",frame=none,grid=none]
+|===
+<a| Avantages
+>a| Inconvénients
+<a|
+[%step]
+Très robuste
+[%step]
+Très modulaire et flexible
+[%step]
+Metier by design
+[%step]
+Durée de vie du code importante
+>a|
+[%step]
+Complexe à mettre en œuvre
+[%step]
+Demande un niveau technique important
+[%step]
+Demande un temps de réalisation important
+[%step]
+Exclus l'usage du framework
+|===
+
+[NOTE.speaker]
+====
+*[YSC]* +
+
+* Déroule les steps
+
+* Transition : Reprenons le court de nos études sur le sujet sur ces archi dans un contexte web (on enchaine sur l'architecture hexa).
+====

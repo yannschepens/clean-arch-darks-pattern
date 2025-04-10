@@ -86,5 +86,5 @@ Transtion : un autre pattern qu'on a pas mal critiqué
 
 * on ne vas pas reprendre tous les cas, l'idée était surtout de bien repréciser que notre étude se porte dans un contexte très particulier et que la clean archi peut être justifié dans certains cas.
 
-* Transition : Reprenons le court de nos études sur le sujet sur ces archi dans un contexte web (on enchaine sur l'architecture hexa).
+* Transition : Concluons sur cette clean archi.
 ====

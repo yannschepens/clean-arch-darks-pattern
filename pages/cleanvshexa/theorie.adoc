@@ -357,6 +357,7 @@ Transition : Malgré tout, on voit pas mal de point commun avec la clean archi. 
 [.hexa-sample]
 == Les points communs avec la clean archi
 
+
 [plantuml]
 ....
 include::{plantumldir}styles.puml[]
