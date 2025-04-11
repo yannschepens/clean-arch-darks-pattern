@@ -7,18 +7,14 @@ package business-product {
         public Product();
         public bool canBeCopied();
     }
-    interface ProductDataCopier {
-        public void copyProductData(Product, Product);
-    }
 
-    class ConcreteProductDataCopier {}
+    class ProductDataCopier {}
 
     interface ProductRepository {
         public persist(Product)
     }
-    ConcreteProductDataCopier ..> Product: handle
-    ConcreteProductDataCopier -left-|> ProductDataCopier
-    ConcreteProductDataCopier -down-> ProductRepository: use to store product
+    ProductDataCopier ..> Product: handle
+    ProductDataCopier -down-> ProductRepository: use to store product
     Product<. ProductRepository: handle
 }
 
@@ -27,31 +23,32 @@ package business-catalog {
     class Catalog {
         public void updateCatalogForProduct(CatalogItem)
     }
-    interface CatalogUpdater {
+
+    class CatalogUpdater {
         public void updateCatalogue(CatalogItem);
     }
-
-    class ConcreteCatalogUpdater {}
 
     interface CatalogRepository {
         public persist(Product)
     }
 
     CatalogItem <- Catalog
-    ConcreteCatalogUpdater ..> Catalog: handle
-    ConcreteCatalogUpdater -right-|> CatalogUpdater
-    ConcreteCatalogUpdater -down-> CatalogRepository: use to store catalog
+    CatalogUpdater ..> Catalog: handle
+    CatalogUpdater -down-> CatalogRepository: use to store catalog
     CatalogRepository .> Catalog: handle
 }
 package application {
-    class CopyDataFromProductToAnotherUseCase {
+    interface CopyDataFromProductToAnotherUseCase {
         public invoke(Product, Product)
     }
+
+    class ConcreteCopyDataFromProductToAnotherUseCase {}
     class ProductToCatalogItem {}
-    CopyDataFromProductToAnotherUseCase --> ProductDataCopier
-    CopyDataFromProductToAnotherUseCase ..> Product: use
-    CopyDataFromProductToAnotherUseCase --> CatalogUpdater: update
-    CopyDataFromProductToAnotherUseCase ..> CatalogItem: use
+    ConcreteCopyDataFromProductToAnotherUseCase --> ProductDataCopier
+    ConcreteCopyDataFromProductToAnotherUseCase ..> Product: use
+    ConcreteCopyDataFromProductToAnotherUseCase --> CatalogUpdater: update
+    ConcreteCopyDataFromProductToAnotherUseCase ..> CatalogItem: use
+    ConcreteCopyDataFromProductToAnotherUseCase -u-|> CopyDataFromProductToAnotherUseCase
 }
 '//end::plantuml[]
 @enduml

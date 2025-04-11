@@ -7,42 +7,58 @@ package business-product {
         public Product();
         public bool canBeCopied();
     }
-    interface ProductDataCopier {
-        public void copyProductData(Product, Product);
-    }
 
-    class ConcreteProductDataCopier {}
+    class ProductDataCopier {}
 
     interface ProductRepository {
         public persist(Product)
     }
-    ConcreteProductDataCopier ..> Product: handle
-    ConcreteProductDataCopier -left-|> ProductDataCopier
-    ConcreteProductDataCopier -down-> ProductRepository: use to store product
+    ProductDataCopier ..> Product: handle
+    ProductDataCopier -down-> ProductRepository: use to store product
     Product<. ProductRepository: handle
 }
+
 package business-catalog {
     class CatalogItem {}
     class Catalog {
         public void updateCatalogForProduct(CatalogItem)
     }
-    Catalog -> CatalogItem
+
+    class CatalogUpdater {
+        public void updateCatalogue(CatalogItem);
+    }
+
+    interface CatalogRepository {
+        public persist(Product)
+    }
+
+    CatalogItem <- Catalog
+    CatalogUpdater ..> Catalog: handle
+    CatalogUpdater -down-> CatalogRepository: use to store catalog
+    CatalogRepository .> Catalog: handle
 }
 package application {
-    class CopyDataFromProductToAnotherUseCase {
+    interface CopyDataFromProductToAnotherUseCase {
         public invoke(Product, Product)
     }
+
+    class ConcreteCopyDataFromProductToAnotherUseCase {}
     class ProductToCatalogItem {}
-    CopyDataFromProductToAnotherUseCase --> ProductDataCopier
-    CopyDataFromProductToAnotherUseCase ..> Product: use
-    CopyDataFromProductToAnotherUseCase --> Catalog: update
-    CopyDataFromProductToAnotherUseCase ..> CatalogItem: use
+    ConcreteCopyDataFromProductToAnotherUseCase --> ProductDataCopier
+    ConcreteCopyDataFromProductToAnotherUseCase ..> Product: use
+    ConcreteCopyDataFromProductToAnotherUseCase --> CatalogUpdater: update
+    ConcreteCopyDataFromProductToAnotherUseCase ..> CatalogItem: use
+    ConcreteCopyDataFromProductToAnotherUseCase -u-|> CopyDataFromProductToAnotherUseCase
 }
 package serverside {
     class DBProductRepositoryFacade{}
     class ORMProductRepository{}
-    DBProductRepositoryFacade -|> ProductRepository
+    DBProductRepositoryFacade -u-|> ProductRepository
     DBProductRepositoryFacade --> ORMProductRepository : use
+    class DBCatalogRepositoryFacade{}
+    class ORMCatalogRepository{}
+    DBCatalogRepositoryFacade -u-|> CatalogRepository
+    DBCatalogRepositoryFacade --> ORMCatalogRepository : use
 }
 
 package userside {

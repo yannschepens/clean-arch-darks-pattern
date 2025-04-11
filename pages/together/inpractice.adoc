@@ -218,6 +218,27 @@ include::{plantumldir}together/multi-domain.puml[tag=plantuml]
 ** Soit, on met liaison forte entre le business product. Qui s'en fout franchement du catalog
 ** Soit, on laisse les controllers faire le lien, mais on duplique le code
 
+Transition : par contre, on a oublié de respecter le pattern port/adapter
+====
+
+[%notitle]
+[.together-warn]
+== Entraine la notion de découpage par Domain : Attention port/adapter
+
+[plantuml]
+....
+include::{plantumldir}styles.puml[]
+include::{plantumldir}together/multi-domain-port-adapter.puml[tag=plantuml]
+....
+
+[NOTE.speaker]
+====
+*[YSC]* +
+
+* Il faut qu'on rajoute une abstraction au-dessus des classes métier
+* Et les controllers ou l'autre use case attaquera le port(l'interface) du deuxième business
+* Ca commence à refaire beaucoup de classes, et d'interface
+
 Transition : soit on utilise cette nouvelle couche
 ====
 
@@ -241,9 +262,29 @@ include::{plantumldir}together/multi-domain-usecase.puml[tag=plantuml]
 * Les domains métiers sont conservés et indépendant
 * L'intention de l'application et sa logique est bien centralisé à un endroit
 
-Transition : Le pattern UseCase reprend alors de la valeur, et ça donne ça...
+Transition : par contre, ici, nos ports adapter, ne sont plus au bon endroit, il faut le remettre à la frontière de la couche application
 ====
 
+[%notitle]
+[.together-sample]
+== Entraine la notion de découpage par Domain : avec le use case
+
+[plantuml]
+....
+include::{plantumldir}styles.puml[]
+include::{plantumldir}together/multi-domain-usecase-iso.puml[tag=plantuml]
+....
+
+[NOTE.speaker]
+====
+*[YSC]* +
+
+* On vire donc les interface des domaines pour les remettre au niveau application
+
+* On respecte bien le pattern adapter, et on simplifie l'architecture générale.
+
+Transition : Le pattern UseCase reprend alors de la valeur, et ça donne ça...
+====
 
 [%notitle]
 [.together-sample]
@@ -269,8 +310,7 @@ Transition : Pour le reste, on ne va pas rajouter de couche mais quand même que
 [.together-idea]
 == Partie infra
 
-* Vive la configuration
-* A bas les annotations
+* Limiter l'intrusion du framework dans le code
 
 [NOTE.speaker]
 ====

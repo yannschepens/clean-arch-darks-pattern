@@ -26,7 +26,21 @@ package business-catalog {
     class Catalog {
         public void updateCatalogForProduct(CatalogItem)
     }
-    Catalog -> CatalogItem
+    interface CatalogUpdater {
+        public void updateCatalogue(CatalogItem);
+    }
+
+    class ConcreteCatalogUpdater {}
+
+    interface CatalogRepository {
+        public persist(Product)
+    }
+
+    CatalogItem <- Catalog
+    ConcreteCatalogUpdater ..> Catalog: handle
+    ConcreteCatalogUpdater -right-|> CatalogUpdater
+    ConcreteCatalogUpdater -down-> CatalogRepository: use to store catalog
+    CatalogRepository .> Catalog: handle
 }
 package application {
     class CopyDataFromProductToAnotherUseCase {
@@ -35,7 +49,7 @@ package application {
     class ProductToCatalogItem {}
     CopyDataFromProductToAnotherUseCase --> ProductDataCopier
     CopyDataFromProductToAnotherUseCase ..> Product: use
-    CopyDataFromProductToAnotherUseCase --> Catalog: update
+    CopyDataFromProductToAnotherUseCase --> CatalogUpdater: update
     CopyDataFromProductToAnotherUseCase ..> CatalogItem: use
 }
 '//end::plantuml[]
