@@ -18,6 +18,19 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 [.hexa-synthesis]
 == 1. Allègement des contraintes de robustesse
 
+[.left]
+[plantuml]
+....
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/compensation/mapper-warn.puml[tag=plantuml]
+....
+[.right]
+[plantuml]
+....
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanvshexa/mapper-yes.puml[tag=plantuml]
+....
+
 [NOTE.speaker]
 ====
 *[TBL]* +
@@ -30,6 +43,19 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 [.hexa-synthesis]
 == 2. Perte du pattern MVP
 
+[.left]
+[plantuml]
+....
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/flow/mvp-adapte-clean.puml[tag=plantuml]
+....
+[.right]
+[plantuml]
+....
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/flow/mvc-adapte-clean.puml[tag=plantuml]
+....
+
 [NOTE.speaker]
 ====
 *[TBL]* +
@@ -41,6 +67,16 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 
 [.hexa-synthesis]
 == 3. Lien avec le framework
+
+[source,java]
+....
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+class MyController {
+
+}
+....
 
 [NOTE.speaker]
 ====
@@ -55,6 +91,20 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 [.hexa-synthesis]
 == 4. Réduction du nombre de couches
 
+[.left]
+[plantuml]
+....
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/flow/presenter.puml[tag=plantuml]
+....
+
+[.right]
+[plantuml]
+....
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanvshexa/all.puml[tag=plantuml]
+....
+
 [NOTE.speaker]
 ====
 *[TBL]* +
@@ -65,6 +115,19 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 
 [.hexa-synthesis]
 == 5. Possibilité de standardiser
+
+[source,shellscript]
+....
+app/
+|-- userside/
+    -- adapter/
+|-- business/
+    -- api-port/
+    -- spi-port/
+    -- core/
+|-- serverside/
+    -- adapter/
+....
 
 [NOTE.speaker]
 ====
@@ -77,11 +140,23 @@ Transition : Voyons les inconvénients ou perte par rapport à la clean.
 ====
 
 [.hexa-warn]
-== Inconvenient
-//TODO: Trouver illustration pour décorer en bas à gauche.
+== Inconvénients
 
 [.hexa-warn]
 == 1. Perte de contraintes de robustesse
+
+[.left]
+[plantuml]
+....
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/compensation/mapper-warn.puml[tag=plantuml]
+....
+[.right]
+[plantuml]
+....
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanvshexa/mapper-yes.puml[tag=plantuml]
+....
 
 [NOTE.speaker]
 ====
@@ -101,6 +176,8 @@ Attention : Ça n'autorise pas en revanche à utiliser les objets techniques (JP
 
 [.hexa-warn]
 == 2. Perte de la notion fonctionnelle
+
+image::clean-archi/illustrations/travolta.png[]
 
 [NOTE.speaker]
 ====
@@ -125,6 +202,16 @@ Attention : Ça n'autorise pas en revanche à utiliser les objets techniques (JP
 
 [.hexa-warn]
 == 4. Lien fort avec le framework
+
+[source,java]
+....
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+class MyController {
+
+}
+....
 
 [NOTE.speaker]
 ====

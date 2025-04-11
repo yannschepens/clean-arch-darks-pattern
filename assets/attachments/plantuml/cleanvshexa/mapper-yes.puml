@@ -1,0 +1,18 @@
+@startuml
+!include ../styles.puml
+'//tag::plantuml[]
+
+package interfaceadapter {
+    class Controller {}
+}
+package application {
+    class UseCase {}
+}
+package business {
+    class Entite
+}
+Controller -> UseCase
+Controller -> Entite #green: OUI !
+
+'//end::plantuml[]
+@enduml
