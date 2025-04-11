@@ -24,7 +24,7 @@ Transition : commençons par un gros morceau.
 
 * Si vous voulez, ou pensez qu'il est indispensable de passer par une clean archi, ou au moins gardez la notion de usecase. Une approche CQRS peut être interessante.
 * A la base, c'est surtout pour avoir une API non bloquante (globalement), mais l'approche Command est plus proche du pattern UseCase
-* Et surtout les actions asynchrone, on pourrait très bien s'appuyer sur le flow de control et le pattern presenter pour gérer cette problématique et ainsi se détacher du côté "Synchrone" du controller
+* Et surtout les actions asynchrone, on pourrait très bien s'appuyer sur le flow de control et le pattern MVP pour gérer cette problématique et ainsi se détacher du côté "Synchrone" du controller
 
 * C'est une surtout une histoire de representation mentale, mais ça évitera de vouloir faire de la ressources management à la CRUD/REST alors qu'on a un archi orienté fonctionnalité.
 
@@ -59,7 +59,7 @@ include::{plantumldir}cleanarchi/flow/presenter-concrete.puml[tag=plantuml]
 [NOTE.speaker]
 ====
 *[YSC]* +
-Comme je le disais, on ne parle ici de faire n'importe quoi. Mais par exemple, l'implémentation du flow control avec le pattern presenter, alors que vous n'allez renvoyer que du JSON ou à la limite un 200 en synchrone. Est-ce que ça vaut le coup de le garder ? Vu toute la complexité, pas sur.
+Comme je le disais, on ne parle ici de faire n'importe quoi. Mais par exemple, l'implémentation du flow control avec le pattern MVP, alors que vous n'allez renvoyer que du JSON ou à la limite un 200 en synchrone. Est-ce que ça vaut le coup de le garder ? Vu toute la complexité, pas sur.
 
 Transition : Idem pour un autre point
 ====
@@ -75,7 +75,7 @@ include::{plantumldir}cleanarchi/compensation/flow-no-presenter.puml[tag=plantum
 [NOTE.speaker]
 ====
 *[YSC]* +
-Comme je le disais, on ne parle ici de faire n'importe quoi. Mais par exemple, l'implémentation du flow control avec le pattern presenter, alors que vous n'allez renvoyer que du JSON ou à la limite un 200 en synchrone. Est-ce que ça vaut le coup de le garder ? Vu toute la complexité, pas sur.
+Comme je le disais, on ne parle ici de faire n'importe quoi. Mais par exemple, l'implémentation du flow control avec le pattern MVP, alors que vous n'allez renvoyer que du JSON ou à la limite un 200 en synchrone. Est-ce que ça vaut le coup de le garder ? Vu toute la complexité, pas sur.
 
 Transition : Idem pour un autre point
 ====

@@ -20,7 +20,7 @@ On arrive enfin à la fin de tout ça, commençons par refaire un point sur cett
 *[TBL]*
 
 * On a perdu des bouts en chemin, mais lesquels en fait
-* Step 1: Pattern presenter : faites des records et faites des returns dans vos controllers
+* Step 1: Pattern MVP : faites des records et faites des returns dans vos controllers
 * Step 2 : Contrainte de robustesse du BCE
 ** oui les objets traversent
 ** oui ça met de la dépendance de en profondeur de l'exterieur vers l'interieur

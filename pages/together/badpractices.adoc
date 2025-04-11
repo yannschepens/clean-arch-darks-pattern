@@ -16,7 +16,7 @@ Proposition : on reprend les mauvaises pratiques des deux patterns et on voit si
 * On utilise le framework, mais on réduit au maximum les liens
 
 [.together-background]
-== Clean arch : Pattern presenter
+== Clean arch : Pattern MVP
 
 * Inutile dans notre cas
 

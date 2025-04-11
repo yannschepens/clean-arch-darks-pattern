@@ -169,7 +169,7 @@ Transition : maintenant qu'on a vu l'interactor, il est temps de se pencher sur 
 *[YSC]* +
 C'est globalement le presenter, prenons le temps de regarder ce qu'il fait et ce qu'on peut en faire
 
-La pattern presenter permet de décorreler la donnée de son affichage et la façon dont elle est affiché/distribuer.
+La pattern MVP permet de décorreler la donnée de son affichage et la façon dont elle est affiché/distribuer.
 
 Transition : prenons un exemple plutôt technique
 ====
@@ -238,7 +238,7 @@ Inutile dans la plupart de nos cas
 [NOTE.speaker]
 ====
 *[YSC]* +
-Bref, c'était une rapide présentation du pattern presenter
+Bref, c'était une rapide présentation du pattern MVP
 
 Transition : Revenons sur notre flow de control et la partie output port avec la mise en place de structure de code
 ====

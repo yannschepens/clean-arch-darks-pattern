@@ -392,14 +392,14 @@ Transition : Et niveau divergence alors ?
 
 [%step]
 * Absence de la couche application (usecase)
-* Absence du presenter (control flow)
+* Absence du pattern MVP (control flow)
 
 [NOTE.speaker]
 ====
 *[YSC]* +
 
 On voit surtout une approche beaucoup plus technique sur le découpage. +
-La disparation des use cases et du pattern presenter simplifie énormément l'architecture. +
+La disparation des use cases et du pattern MVP simplifie énormément l'architecture. +
 Mais on perd l'orientation fonctionnelle de la clean.
 
 L'architecture n'est plus opionated ! +

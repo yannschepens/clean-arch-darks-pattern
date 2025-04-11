@@ -27,7 +27,7 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 ====
 
 [.hexa-all]
-== 2. Perte du pattern Presenter
+== 2. Perte du pattern MVP
 
 [NOTE.speaker]
 ====
@@ -35,7 +35,7 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 
 * Alléluia !
 * On peut redonner la main à nos controllers
-* Attention, ça ne veut pas dire que le pattern presenter n'est pas intéressant, mais pour faire du web/synchrone, c'est clairement overkill
+* Attention, ça ne veut pas dire que le pattern MVP n'est pas intéressant, mais pour faire du web/synchrone, c'est clairement overkill
 ====
 
 [.hexa-all]

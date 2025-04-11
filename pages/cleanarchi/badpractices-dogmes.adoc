@@ -45,7 +45,7 @@ Vous allez pourrir votre parc applicatif en mettant de la clean arch partout.
 ====
 
 [.cleanarch-warn]
-== 3. Le pattern presenter et le flow de control
+== 3. Le pattern MVP et le flow de control
 
 [plantuml]
 ....
@@ -56,7 +56,7 @@ include::{plantumldir}cleanarchi/flow/presenter-concrete.puml[tag=plantuml]
 [NOTE.speaker]
 ====
 *[TBL]* +
-Le pattern presenter est hyper intéressant.
+Le pattern MVP est hyper intéressant.
 Il est cependant adapté à des cas où avez besoin de faire plusieurs types/format de retours. + Et il peut vous empecher de vous appuyer sur vos frameworks !
 
 => Challengez le besoin avant de partir sur ces principes !

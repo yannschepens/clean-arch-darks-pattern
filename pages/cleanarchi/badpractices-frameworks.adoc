@@ -35,5 +35,5 @@
 ====
 *[TBL]*
 
-* Avec spring, ça va, même si, avec l'application du pattern presenter, on ressort des trucs couches basses du framework, alors qu'on a pas trop l'habitude et qu'on sort des cas d'usage habituelle.
+* Avec spring, ça va, même si, avec l'application du pattern MVP, on ressort des trucs couches basses du framework, alors qu'on a pas trop l'habitude et qu'on sort des cas d'usage habituelle.
 ====
