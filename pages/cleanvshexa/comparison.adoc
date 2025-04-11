@@ -11,10 +11,11 @@ Donc, on va plutôt prendre une approche par comparaison, avantage/inconvenient.
 Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 ====
 
-[.hexa-all]
+[.hexa-synthesis]
 == Avantages
+//TODO: Trouver illustration pour décorer en bas à gauche.
 
-[.hexa-all]
+[.hexa-synthesis]
 == 1. Allègement des contraintes de robustesse
 
 [NOTE.speaker]
@@ -26,7 +27,7 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 * On ne parle pas de tout mettre dedans, mais ça permet de ne pas mettre des mappers partout
 ====
 
-[.hexa-all]
+[.hexa-synthesis]
 == 2. Perte du pattern MVP
 
 [NOTE.speaker]
@@ -38,7 +39,7 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 * Attention, ça ne veut pas dire que le pattern MVP n'est pas intéressant, mais pour faire du web/synchrone, c'est clairement overkill
 ====
 
-[.hexa-all]
+[.hexa-synthesis]
 == 3. Lien avec le framework
 
 [NOTE.speaker]
@@ -51,7 +52,7 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 * Attention, on ne fait pas n'importe quoi non plus ! Idéalement, pas de framework dans l'hexagone.
 ====
 
-[.hexa-all]
+[.hexa-synthesis]
 == 4. Réduction du nombre de couches
 
 [NOTE.speaker]
@@ -62,7 +63,7 @@ Transition : Commençons par la partie avantage, pour se faire un peu de bien.
 * Moins de question à la conception et moins d'erreurs possibles.
 ====
 
-[.hexa-all]
+[.hexa-synthesis]
 == 5. Possibilité de standardiser
 
 [NOTE.speaker]
@@ -77,6 +78,7 @@ Transition : Voyons les inconvénients ou perte par rapport à la clean.
 
 [.hexa-warn]
 == Inconvenient
+//TODO: Trouver illustration pour décorer en bas à gauche.
 
 [.hexa-warn]
 == 1. Perte de contraintes de robustesse
@@ -92,7 +94,9 @@ Transition : Voyons les inconvénients ou perte par rapport à la clean.
 * => Une modification du code métier aura un impact sur le reste de l'application.
 * Si c'est grave ou pas, à vous de voir.
 
-TODO: Je (NGI) suis pas du tout d'accord avec ça !
+*NGI* +
+Attention : Ça n'autorise pas en revanche à utiliser les objets techniques (JPA/Hibernate par exemple) dans le code domaine.
+
 ====
 
 [.hexa-warn]

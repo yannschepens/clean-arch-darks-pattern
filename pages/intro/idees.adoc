@@ -12,10 +12,14 @@
 ** On va se concentrer sur la réalisation
 ** On parle de clean archi et PAS de clean code
 
-== Le déroulement du deepdive
+== Déroulement
 
-* On va globalement faire théorie, exemple, problème, résolution
-* On va aborder des problèmes techniques et humain
+[%step]
+.Théorie, démonstration, problématiques et idées
+image:read-book-icon.svg[width=20%]
+image:demo.svg[width=25%]
+image:warn.svg[width=20%]
+image:idea.svg[width=15%]
 
 == L'idée principale
 

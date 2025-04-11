@@ -73,7 +73,7 @@
 .reveal.slide:has(section.cleanarch-sample.present),
 .reveal.slide:has(section.cleanarch-warn.present),
 .reveal.slide:has(section.cleanarch-idea.present),
-.reveal.slide:has(section.cleanarch-all.present)  {
+.reveal.slide:has(section.cleanarch-synthesis.present)  {
     --part-background-images: var(--clean-logo);
     --background: var(--second-ultra-light);
     --text: var(--text-light);
@@ -88,7 +88,7 @@
 .reveal.slide:has(section.hexa-sample.present),
 .reveal.slide:has(section.hexa-warn.present),
 .reveal.slide:has(section.hexa-idea.present),
-.reveal.slide:has(section.hexa-all.present)  {
+.reveal.slide:has(section.hexa-synthesis.present)  {
     --part-background-images: var(--hexa-logo);
     --background: var(--third-ultra-light);
     --text: var(--text-light);
@@ -102,7 +102,7 @@
 .reveal.slide:has(section.together-demo.present),
 .reveal.slide:has(section.together-warn.present),
 .reveal.slide:has(section.together-idea.present),
-.reveal.slide:has(section.together-all.present)  {
+.reveal.slide:has(section.together-synthesis.present)  {
     --part-background-images: var(--together-logo);
     --background: var(--fifth-ultra-light);
     --text: var(--text-light);
@@ -153,14 +153,15 @@
 .reveal.slide:has(section.together-idea.present)
 {
     --type-background-images: var(--idea-picto);
-    --type-background-size: 15%;
+    --type-background-size: 6%;
+    --type-background-position: 3% 1%;
 }
 .reveal.slide:has(section.all.present),
-.reveal.slide:has(section.cleanarch-all.present),
-.reveal.slide:has(section.hexa-all.present),
-.reveal.slide:has(section.together-all.present)
+.reveal.slide:has(section.cleanarch-synthesis.present),
+.reveal.slide:has(section.hexa-synthesis.present),
+.reveal.slide:has(section.together-synthesis.present)
 {
-    --decoration-background-images: var(--all-picto);
+    --decoration-background-images: var(--synthesis-picto);
     --type-background-size: 15%;
 }
 

@@ -3,6 +3,7 @@
 
 [NOTE.speaker]
 ====
+//TODO: Trouver illustration pour décorer en bas à gauche.
 *[TBL]*
 
 * Pour rappel, la clean archi n'est pas une archi dédié au web, c'est une approche du génie logiciel général.
@@ -15,7 +16,7 @@
 
 * Ajout d'un truc de chargement des services : un enfer
 * Les mécanismes d'injection de dépendances
-* N'interdisez pas complètement les lib' externes dans le coeur
+* N'interdisez pas les librairies externes dans le cœur
 
 [NOTE.speaker]
 ====
@@ -28,8 +29,6 @@
 
 [.cleanarch-warn]
 == 2. Tordre le framework
-
-
 
 [NOTE.speaker]
 ====

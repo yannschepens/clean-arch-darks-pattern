@@ -3,6 +3,7 @@
 
 [NOTE.speaker]
 ====
+//TODO: Trouver illustration pour décorer en bas à gauche.
 *[YSC]*
 
 ====

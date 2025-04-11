@@ -3,6 +3,7 @@
 
 [NOTE.speaker]
 ====
+//TODO: Trouver illustration pour décorer en bas à gauche.
 *[YSC]*
 
 Transition : alors Thomas, qu'as-tu pensé de cette implémentation ?
@@ -45,7 +46,7 @@ Vous allez pourrir votre parc applicatif en mettant de la clean arch partout.
 ====
 
 [.cleanarch-warn]
-== 3. Le pattern MVP et le flow de control
+== 3. Le pattern MVP et le Control flow
 
 [plantuml]
 ....

@@ -7,8 +7,7 @@ image::clean-archi/clean-archi.png[]
 [NOTE.speaker]
 ====
 *[YSC]* +
-
-"Question au public" : "Qui connait la clean architecture ?"
+"Question au public" : "Qui connait ce shéma représentant la clean architecture ?"
 
 Le schéma le plus connu. On va le reprendre en détails.
 
@@ -125,6 +124,8 @@ image::clean-archi/hexa-onion.png[width=60%]
 
 [NOTE.speaker]
 ====
+//TODO Revoir Schéma hexa
+
 *[NGI]* +
 Voici globalement l'approche de l'architecture en onion.
 

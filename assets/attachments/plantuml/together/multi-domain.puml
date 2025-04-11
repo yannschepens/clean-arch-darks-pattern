@@ -29,22 +29,27 @@ package business-catalog {
     }
     Catalog -> CatalogItem
 }
-package spi {
+package serverside {
     class DBProductRepositoryFacade{}
     class ORMProductRepository{}
     DBProductRepositoryFacade -|> ProductRepository
     DBProductRepositoryFacade --> ORMProductRepository : use
 }
-package httpapi {
-    class ProductHttpController {}
-    ProductHttpController --> ProductDataCopier
-    ProductHttpController ..> Catalog: update
+
+
+package userside {
+    package http {
+        class ProductHttpController {}
+        ProductHttpController --> ProductDataCopier
+        ProductHttpController ..> Catalog: update
+    }
+    package commandline {
+        class ProductCommandLineController {}
+        ProductCommandLineController --> ProductDataCopier
+        ProductCommandLineController ..> Catalog: update
+    }
 }
-package commandlineapi {
-    class ProductCommandLineController {}
-    ProductCommandLineController --> ProductDataCopier
-    ProductCommandLineController ..> Catalog: update
-}
-    ConcreteProductDataCopier ..> Catalog: update
+
+ConcreteProductDataCopier ..> Catalog: update
 '//end::plantuml[]
 @enduml

@@ -62,12 +62,13 @@
     --hexa-logo: url("../images/picto/hexa.svg");
     --together-logo: url("../images/picto/together.svg");
 
+    --base-picto: url("../images/picto/abeille.svg");
     --theorie-picto: url("../images/picto/read-book-icon.svg");
     --demo-picto: url("../images/demo-loop.svg");
     --sample-picto: url("../images/picto/demo.svg");
-    --warn-picto: url("../images/picto/together.svg");
-    --idea-picto: url("../images/picto/together.svg");
-    --all-picto: url("../images/picto/abeille.svg");
+    --warn-picto: url("../images/picto/warn.svg");
+    --idea-picto: url("../images/picto/idea.svg");
+    --synthesis-picto: url("../images/picto/ruche.svg");
 
 
     /* éléments de fond par défaut */
@@ -80,7 +81,7 @@
     --decoration-background-size: 10%;
     --event-background-size: 200px;
     --part-background-size: 10%;
-    --type-background-size: 20%;
+    --type-background-size: 10%;
 
     --decoration-background-position: 1% 99%;
     --event-background-position: 50% 100%;

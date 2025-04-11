@@ -1,0 +1,15 @@
+
+.reveal.slides:has(section.full.present) {
+    width: calc(100% - 40rem) !important;
+}
+
+.reveal div.left {
+    float: left;
+    max-width: 50%;
+}
+
+.reveal div.right {
+    float: right;
+    max-width: 50%;
+}
+

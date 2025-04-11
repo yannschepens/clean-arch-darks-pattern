@@ -1,11 +1,12 @@
 [%notitle]
 [.cleanarch-theorie]
-= Flow de control
+= Control flow
 
 image::clean-archi/clean-archi-layered-step-5.png[]
 
 [NOTE.speaker]
 ====
+//TODO: Revoir Schéma
 *[YSC]* +
 On oublie souvent ce petit schéma +
 Son role dans les principes BCE : Boundary
@@ -215,7 +216,7 @@ Transition : et donc ce pattern presenter ?
 ====
 
 [%notitle]
-[.cleanarch-all]
+[.cleanarch-synthesis]
 == Presenter : avantage/inconvenient
 
 [cols="3,3",frame=none,grid=none]
@@ -240,7 +241,7 @@ Inutile dans la plupart de nos cas
 *[YSC]* +
 Bref, c'était une rapide présentation du pattern MVP
 
-Transition : Revenons sur notre flow de control et la partie output port avec la mise en place de structure de code
+Transition : Revenons sur notre Control flow et la partie output port avec la mise en place de structure de code
 ====
 
 [%notitle]
@@ -284,7 +285,7 @@ On rajoute nos deux implémentation, une en JSON pour le controller rest et un a
 
 Pour le coup, le presenter a du sens ici.
 
-Transition : Voyons l'implem' du flow de control, Thomas, bon courage !
+Transition : Voyons l'implem' du Control flow, Thomas, bon courage !
 ====
 
 [.cleanarch-demo]
@@ -300,7 +301,7 @@ image::demo-loop.svg[IDE,opts=inline]
 
 * Mise en place du branchement avec les controllers et le framework
 
-Transition :  maintenant ce flow de control mis en place, branchons le avec le reste. Yann tu nous montre l'ensemble ?
+Transition :  maintenant ce Control flow mis en place, branchons le avec le reste. Yann tu nous montre l'ensemble ?
 ====
 
 [%notitle]
@@ -326,7 +327,7 @@ Ce que montre ce schéma, c'est surtout que cette architecture, prise par petit 
 Transition : Et tout ça pour...
 ====
 
-[.cleanarch-all]
+[.cleanarch-synthesis]
 == Rappel du besoin
 
 * Les données d’un produit qu’on peut copier dans un autre et qu’on peut persister
@@ -341,7 +342,7 @@ Relire le besoin.
 Transition : si on prend quelques métriques, ça donne quoi.
 ====
 
-[.cleanarch-all]
+[.cleanarch-synthesis]
 == Métrique d'implémentation
 
 * 12 classes

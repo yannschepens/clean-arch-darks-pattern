@@ -3,6 +3,7 @@
 
 [NOTE.speaker]
 ====
+//TODO: Trouver illustration pour décorer en bas à gauche.
 *[TBL]*
 
 * Parfois oublier des trucs, c'est pas bien grave, ou ça peut être fait à posteriori.

@@ -4,7 +4,7 @@
 
 package application {
     class CopyDataFromProductToAnotherUseCase {
-        public copyProductDataToAnother(Product sourceProduct, Product targetProduct)
+        public invoke(Product sourceProduct, Product targetProduct)
     }
 }
 '//end::plantuml[]

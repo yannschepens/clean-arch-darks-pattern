@@ -1,5 +1,5 @@
 [.mvc]
-= Le cas d'usage du deepdive
+= Notre cas d'usage
 
 [NOTE.speaker]
 ====
@@ -10,6 +10,8 @@
 
 Transition : Mais allons voir directement sur l'IDE
 ====
+
+
 
 [.mvc-demo]
 [%notitle]
@@ -28,4 +30,15 @@ image::demo-loop.svg[IDE,opts=inline]
 * Défauts du MVC => couplage for avec le framework et entity fourre tout
 
 Transition : Du coup, qu'est ce qu'on a comme solution pour gérer ces défaults. On entend parler beaucoup de clean archi, allons.
+====
+
+
+
+[.all]
+== C'est parti !
+
+[NOTE.speaker]
+====
+*[TBL]* +
+include::../story.adoc[tag=go]
 ====

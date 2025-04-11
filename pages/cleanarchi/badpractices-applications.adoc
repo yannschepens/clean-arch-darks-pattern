@@ -3,6 +3,7 @@
 
 [NOTE.speaker]
 ====
+//TODO: Trouver illustration pour décorer en bas à gauche.
 *[NGI]* +
 On va surtout parler d'erreur d'application de l'architecture, plutôt sur les aspects applications des patterns et une mécompréhension globale de l'archi.
 ====
@@ -84,8 +85,33 @@ image::clean-archi/illustrations/postit.png[]
 
 * Concevez bien avant de commencer à développer, prenez le temps de challenger.
 * Vu la quantité de couche, chaque erreur d'architecture ou de positionnement peut impacter une quantité considérable de classe et de code.
-* Exemples classiques : Partir sur des Exception au lieu des runtimes, mettre des DTOs et mapper partout et oublier un élément du modèle.
+* Exemples classiques : Partir sur des Exceptions au lieu des runtimes, mettre des DTOs et mapper partout et oublier un élément du modèle.
+
+====
+
+[.cleanarch-warn]
+== Complexifier le compliqué
+
+N'ajoutez pas de couche/pattern non nécessaire
+
+[%step]
+* Avez-vous besoin d'objets distincts pour chaque couche ?
+** Et donc de mapper ?
+* Mettre des couches de services _par habitude_
+* Avoir jeu d'exceptions pour chaque couche
+
+[NOTE.speaker]
+====
+//TODO à déplacer dans bad practice ?
+*[TBL]* +
+
+* Franchement, c'est pas assez compliqué comme ça ?
+* Vous voulez vraiment rajouter des couches ?
+* Quelques exemples de trucs pas forcement utile (et je dis bien pas forcement)
+
+* Step 1 : Utilisez les objects des couches en dessous si vous le pouvez, les DTO et mappers, on en a même pas parlé pendant la partie théorie. Ne les rajouter pas, je vous en supplie. C'est aussi un dogme.
+* Step 2 : Pas besoin de rajouter des couches de services pour encapsuler le comportement de chaque layer, je pense surtout à remettre des couches de services dans les 2 layers business. Application et Entity
+* Step 3 : là, c'est tricky. Il va falloir jouer entre les RuntimeException et les exceptions standards pour le ne pas avoir de dépendances dans le mauvais sens et éviter de try catch à chaque couche. Mais faites gaffe avec les exceptions, ça peut devoir un enfer de gestion à terme.
 
 Transition : Et le framework dans tout ça, Thomas ?
 ====
-

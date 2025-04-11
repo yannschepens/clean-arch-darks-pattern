@@ -174,11 +174,30 @@ Mais avant tout, nous avons quelques points à clarifier :
 
 ====
 
-[.all]
-== C'est parti !
+
+== Déroulement
+
+[cols="1,1,1,1",frame=none,grid=none]
+|===
+^a|[%step]
+image:read-book-icon.svg[width=90%] +
+Théorie
+
+^a|[%step]
+image:demo.svg[width=100%] +
+Cas d'usage
+
+^a|[%step]
+image:warn.svg[width=85%] +
+Problématiques
+
+^a|[%step]
+image:idea.svg[width=60%] +
+Solutions
+
+|===
 
 [NOTE.speaker]
 ====
-*[NGI]* +
-include::../story.adoc[tag=go]
+
 ====

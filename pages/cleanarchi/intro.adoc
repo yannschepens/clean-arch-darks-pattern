@@ -74,7 +74,7 @@ La mise en pratique
 *[NGI]*
 
 Deux aspects à bien différencier :::
-Nous vous parlerons de pratiques "By the book" +
+Y compris dans les exemples proposé, nous vous parlerons de pratiques "By the book" +
 Et de pratiques "adaptées" prenant en compte notre contexte.
 
 Prise en compte des compétences des équipes

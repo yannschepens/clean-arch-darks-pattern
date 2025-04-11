@@ -38,19 +38,22 @@ package application {
     CopyDataFromProductToAnotherUseCase --> Catalog: update
     CopyDataFromProductToAnotherUseCase ..> CatalogItem: use
 }
-package spi {
+package serverside {
     class DBProductRepositoryFacade{}
     class ORMProductRepository{}
     DBProductRepositoryFacade -|> ProductRepository
     DBProductRepositoryFacade --> ORMProductRepository : use
 }
-package httpapi {
-    class ProductHttpController {}
-    ProductHttpController --> CopyDataFromProductToAnotherUseCase
-}
-package commandlineapi {
-    class ProductCommandLineController {}
-    ProductCommandLineController --> CopyDataFromProductToAnotherUseCase
+
+package userside {
+    package http {
+        class ProductHttpController {}
+        ProductHttpController --> CopyDataFromProductToAnotherUseCase
+    }
+    package commandline {
+        class ProductCommandLineController {}
+        ProductCommandLineController --> CopyDataFromProductToAnotherUseCase
+    }
 }
 
 '//end::plantuml[]

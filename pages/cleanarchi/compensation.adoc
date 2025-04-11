@@ -24,7 +24,7 @@ Transition : commençons par un gros morceau.
 
 * Si vous voulez, ou pensez qu'il est indispensable de passer par une clean archi, ou au moins gardez la notion de usecase. Une approche CQRS peut être interessante.
 * A la base, c'est surtout pour avoir une API non bloquante (globalement), mais l'approche Command est plus proche du pattern UseCase
-* Et surtout les actions asynchrone, on pourrait très bien s'appuyer sur le flow de control et le pattern MVP pour gérer cette problématique et ainsi se détacher du côté "Synchrone" du controller
+* Et surtout les actions asynchrone, on pourrait très bien s'appuyer sur le Control flow et le pattern MVP pour gérer cette problématique et ainsi se détacher du côté "Synchrone" du controller
 
 * C'est une surtout une histoire de representation mentale, mais ça évitera de vouloir faire de la ressources management à la CRUD/REST alors qu'on a un archi orienté fonctionnalité.
 
@@ -48,7 +48,9 @@ Transition : commençons par un gros morceau.
 ====
 
 [.cleanarch-idea]
-== Gardez les éléments indispensables : Flow de control
+== Gardez l'indispensable
+
+Le control flow ?
 
 [plantuml]
 ....
@@ -65,7 +67,11 @@ Transition : Idem pour un autre point
 ====
 
 [.cleanarch-idea]
-== Gardez les éléments indispensables : Flow de control
+== Gardez l'indispensable
+
+[%step]
+Une interface pour vos use case ?
+
 [plantuml]
 ....
 include::{plantumldir}styles.puml[]
@@ -77,11 +83,13 @@ include::{plantumldir}cleanarchi/compensation/flow-no-presenter.puml[tag=plantum
 *[YSC]* +
 Comme je le disais, on ne parle ici de faire n'importe quoi. Mais par exemple, l'implémentation du flow control avec le pattern MVP, alors que vous n'allez renvoyer que du JSON ou à la limite un 200 en synchrone. Est-ce que ça vaut le coup de le garder ? Vu toute la complexité, pas sur.
 
-Transition : Idem pour un autre point
+Step -> Idem pour un autre point
+
+Transition : Et ça donne...
 ====
 
 [.cleanarch-idea]
-== Gardez les éléments indispensables : L'interface du use case
+== Gardez l'indispensable
 
 [plantuml]
 ....
@@ -100,33 +108,10 @@ Transition : On pourrait prendre pas mal de cas comme ça, mais continuons sur u
 ====
 
 [.cleanarch-idea]
-== Ne rajouter pas de couche/pattern non nécessaire
-
-[%step]
-* DTO+Mapper entre chaque couche
-* Mettre des couches de services
-* Un jeu d'exceptions pour chaque couche
-
-[NOTE.speaker]
-====
-*[TBL]* +
-
-* Franchement, c'est pas assez compliqué comme ça ?
-* Vous voulez vraiment rajouter des couches ?
-* Quelques exemples de trucs pas forcement utile (et je dis bien pas forcement)
-
-* Step 1 : Utilisez les objects des couches en dessous si vous le pouvez, les DTO et mappers, on en a même pas parlé pendant la partie théorie. Ne les rajouter pas, je vous en supplie. C'est aussi un dogme.
-* Step 2 : Pas besoin de rajouter des couches de services pour encapsuler le comportement de chaque layer, je pense surtout à remettre des couches de services dans les 2 layers business. Application et Entity
-* Step 3 : là, c'est tricky. Il va falloir jouer entre les RuntimeException et les exception standard pour le ne pas avoir de dépendances dans le mauvais sens et eviter de try catch à chaque couche. Mais faites gaffe avec les exceptions, ça peut devoir un enfer de gestion à terme.
-
-* Transition : Vous avez compris le concept, passons à la suite.
-====
-
-[.cleanarch-idea]
 == Se permettre des débordements entre framework et interface layer
 
 [%step]
-* "Pas de framework dans la couche interface layer" =
+* "Pas de framework dans la couche interface layer"
 * Pas d'annotation
 * ...
 
@@ -134,9 +119,9 @@ Transition : On pourrait prendre pas mal de cas comme ça, mais continuons sur u
 ====
 *[TBL]* - _Dérouler les steps_
 
-* Serieusement, on ne va pas se passer des annotations du framework dans les controllers, on a trop l'habitude, c'est hyper pratique et facilement maintenable et développable.
+* Sérieusement, on ne va pas se passer des annotations du framework dans les controllers, on a trop l'habitude, c'est hyper pratique et facilement maintenable et développable.
 * Je ne parle pas de traverser les couches de bout en bout. Mais au moins de se permettre d'utiliser le framework dans la couche d'interface layer.
-* Evidement, on ne va utiliser les annotations hybernate dans le business.
+* Évidemment, on ne va utiliser les annotations JPA/Hibernate dans le business.
 * Encore une fois, c'est surtout du bon sens.
 
 Transition : Un point important pour la suite
@@ -180,25 +165,34 @@ Transition : Si vous êtes dans une approche DDD, un conseil d'ailleurs
 [.cleanarch-idea]
 == Mise en place d'ACL
 
-Anticorruption layer
+Anti-Corruption Layer
+
+[%step]
+https://www.youtube.com/watch?v=HNQJW5iMZgQ[Model Mitosis: ne plus se tromper entre les microservices et le monolithe - Julien Topcu, Josian Chevalier]
 
 [NOTE.speaker]
 ====
 *[YSC]* +
 
 * Depuis tout à l'heure, on vous dit surtout d'enlever des couches
-* Ben là on va plutôt vous conseillez d'en rajouter.
+* Là, on va plutôt vous proposer d'en rajouter.
 * Si deux domaines doivent discuter, évitez les liaisons fortes de l'un vers l'autre.
 * Pour faire simple, on peut faire des concessions sur les liaisons fortes au sein d'un même domaine (vertical), mais gardons quand même les domaines séparés.
 * Pour les faire communiquer, utiliser des ACL
-* Concernant ce point, je vous conseil l'excellent talk "Model mitosis" de Julien Topcu, Josian Chevalier
+* Step-> Concernant ce point, je vous conseil l'excellent talk "Model mitosis" de Julien Topcu, Josian Chevalier
 
 Transition : Et quelques points un peu plus simple mais tout aussi important, Nico
 ====
 
 [.cleanarch-idea]
-== Documenter
+== Garder les basiques
 
+[%step]
+* You Ain't Gonna Need It (YAGNI)
+* Keep It Simple, Stupid/Smart (KISS)
+* Documenter
+
+[%step]
 image::clean-archi/illustrations/diataxis.png[]
 
 [NOTE.speaker]
@@ -206,43 +200,12 @@ image::clean-archi/illustrations/diataxis.png[]
 *[NGI]* +
 
 * Est-ce que j'ai besoin d'en dire plus ?
-* Bon, un peu.
-
-* La clean archi est complexe, même en connaissant la théorie, le screaming fait que l'organisation sera différente de projet en projet. Donc documenter, mettez des schémas de conception générale. Classes ET séquences à minima.
-
-* Vos équipes vous remercieront et vous même vous vous remercierez
-
 * Petit tips : https://diataxis.fr/
-
-* Transition : En fait, on va résumer tout ces conseils avec deux pratiques du software craftmanship
-====
-
-[.cleanarch-idea]
-== YAGNI
-
-* You Ain't Gonna Need It
-* "Do the needed"
-
-[NOTE.speaker]
-====
-*[NGI]* +
-
-Topo sur Yagni
-
-Transition : suivi par son acolyte
-====
-
-[.cleanarch-idea]
-== KISS
-
-* Keep It Simple, Stupid
-* "Do it simple"
-
-[NOTE.speaker]
-====
-*[NGI]* +
-
-Topo sur Kiss
+* La clean archi est complexe, même en connaissant la théorie, le screaming fait que l'organisation sera différente de projet en projet. Donc documenter, mettez des schémas de conception générale. Classes ET séquences à minima.
+* Vos équipes vous remercieront et vous même vous vous remercierez
+* En fait, on va résumer tout ces conseils avec deux pratiques du software craftmanship
+** C'est un peu le principe proposé juste avant sur le flux de controle et les interfaces
+** Smart, Stupid a vous de voir de quel coté vous vous trouvez, mais n'ayez pas peur de rester simple voir simpliste !
 
 Transition : Mais surtout
 ====
@@ -250,15 +213,15 @@ Transition : Mais surtout
 [.cleanarch-idea]
 == S'appuyer sur les outils
 
-Dont nos frameworks
+* Garder à l'esprit le rapport Signal/Bruit
+* Frameworks et librairies sont conçus doivent réduire le bruit
 
 [NOTE.speaker]
 ====
 *[NGI]* +
 
-Ces outils sont là pour nous simplifier la tache, utilisons les.
-
-Intelligement, mais utilisez-on les.
+Ces outils sont là pour nous simplifier la tâche, utilisons-les. +
+Intelligemment, mais utilisons-les.
 
 Transition : on a dit beaucoup de chose négatif, inutile sur la clean, donc avant de passer à la suite, on va quand même refaire un point sur l'utilité de cette architecture. Yann ?
 ====

@@ -43,6 +43,7 @@ Transition : Malgré l'importance de problème, on va se focaliser sur les erreu
 
 [NOTE.speaker]
 ====
+//TODO: Trouver  5 illustrations pour décorer en bas à gauche pour les parties d'après.
 *[YSC]* - _Dérouler les steps_
 
 On va aborder ces catégories une par une

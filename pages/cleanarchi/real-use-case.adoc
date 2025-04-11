@@ -1,4 +1,4 @@
-[.cleanarch-all]
+[.cleanarch-synthesis]
 = Finalement, dans quels cas ?
 
 [NOTE.speaker]
@@ -11,7 +11,7 @@
 Transition : Déjà, elle n'est pas toute jeune cette architecture
 ====
 
-[.cleanarch-all]
+[.cleanarch-synthesis]
 == 20 ans plus tard !
 
 image::clean-archi/illustrations/20years.png[]
@@ -30,7 +30,7 @@ image::clean-archi/illustrations/20years.png[]
 Transition : Ceci dit, elle reste clairement applicables dans certains contexte, mais pour ça, on va devoir ouvrir un peu notre champs d'étude
 ====
 
-[.cleanarch-all]
+[.cleanarch-synthesis]
 == Le monde du software
 
 image::clean-archi/illustrations/softwares.png[1, 80%]
@@ -52,8 +52,8 @@ Transition : En ouvrant notre champ de vision, regardons quelques élements qui 
 
 ====
 
-[.cleanarch-all]
-== Ne pas utiliser le framework dans le code
+[.cleanarch-synthesis]
+== Si vous n'avez pas de framework adapter à votre contexte
 
 [NOTE.speaker]
 ====
@@ -69,8 +69,8 @@ Transition : En ouvrant notre champ de vision, regardons quelques élements qui 
 Transtion : un autre pattern qu'on a pas mal critiqué
 ====
 
-[.cleanarch-all]
-== Le pattern _MVP_ et le _control flow_
+[.cleanarch-synthesis]
+== Usage du pattern _MVP_ et du _control flow_
 
 [plantuml]
 ....

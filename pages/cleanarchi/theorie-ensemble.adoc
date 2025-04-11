@@ -6,6 +6,7 @@ image::clean-archi/clean-archi.png[]
 
 [NOTE.speaker]
 ====
+//TODO: Revoir Schéma
 *[NGI]* +
 
 "Question au public" : "Qui connait la clean architecture maintenant qu'on a revu les patterns sous-jacents ?"
@@ -15,7 +16,7 @@ Avec une compréhension des patterns sous-jacents, normalement le role de chaque
 Transition : reprenons les couches une par une avec cette nouvelle compréhension
 ====
 
-[.cleanarch-all]
+[.cleanarch-synthesis]
 == Revue des couches et de notre compréhension de chacune
 
 [%step]
@@ -63,6 +64,7 @@ image::clean-archi/clean-archi-layered-step-1.png[]
 
 [NOTE.speaker]
 ====
+//TODO: Revoir Schéma
 *[NGI]*
 Rappel des concepts :
 
@@ -128,6 +130,7 @@ image::clean-archi/clean-archi-layered-step-2.png[]
 
 [NOTE.speaker]
 ====
+//TODO: Revoir Schéma
 *[NGI]* +
 Role BCE : Control
 
@@ -315,6 +318,7 @@ image::clean-archi/clean-archi-layered-step-3.png[]
 
 [NOTE.speaker]
 ====
+//TODO: Revoir Schéma
 *[NGI]* +
 
 Role BCE : Boundary
@@ -541,6 +545,7 @@ image::clean-archi/clean-archi-layered-step-4.png[]
 
 [NOTE.speaker]
 ====
+//TODO: Revoir Schéma
 *[NGI]* +
 
 Sur cette dernière couche, on va trouver l'ensemble des usages des frameworks et des lib externes.
@@ -725,13 +730,13 @@ image::demo-loop.svg[IDE,opts=inline]
 Transition : Ok, l'application, au sens Clean Archi, est prête, maintenant branchons ça avec le framework. Yann tu prend la suite ?
 ====
 
-[.cleanarch-all]
+[.cleanarch-synthesis]
 == C'est fini ?
 
 [%step]
 * On a fait les quatres couches
 * C'est souvent l'approche employée
-* Mais il manque la gestion du flow de control
+* Mais il manque la gestion du Control flow
 * Qui va encore apporter des modifs (et des nouvelles classes)
 
 [NOTE.speaker]

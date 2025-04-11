@@ -10,14 +10,19 @@ On va reprendre notre exemple qui nous suit depuis le début
 [.together-sample]
 == Rappel sur le besoin
 
-* Les données d’un produit qu’on peut copier dans un autre et qu’on peut persister
-* Via une ligne de commande et un appel REST
+[plantuml]
+....
+include::{plantumldir}styles.puml[]
+include::{plantumldir}sample/case.puml[tag=plantuml]
+....
 
 [NOTE.speaker]
 ====
 *[YSC]*
 
-* Allez go
+* Les données d’un produit qu’on peut copier dans un autre et qu’on peut persister
+* Via une ligne de commande et un appel REST
+
 * Transition : on commence par prendre une base
 ====
 
@@ -40,7 +45,7 @@ On part de l'hexa car l'architecture est plus flexible et il sera plus simple d'
 Transition : on va rajouter un découpage au core
 ====
 
-[.together-theorie]
+[.together-idea]
 == Conservation de la découpe business/app
 
 * Pour garder le code metier pur langage
@@ -72,10 +77,13 @@ include::{plantumldir}together/hexa-with-full-app.puml[tag=plantuml]
 ====
 *[YSC]*
 
-* Ca reste très complexe, mais on va pouvoir virer des trucs :
-** L'interface sur le business, inutile
-** L'approche Role based, clairement overkill, donc on, va virer le proxy
-** Les accès tranversant, idem, ce n'est pas plus un problème
+* Ca reste très complexe, mais on va pouvoir simplifier :
+** L'interface sur le business n'est pas utile à ce niveau là
+** L'approche Role based, clairement overkill, donc on enlève le proxy
+** Les accès traversants, idem, ce n'est pas plus un problème
+
+//TODO: YCH il y a pas un soucis avec les accès traversant ? Je ne les vois pas !
+
 
 Transition : Au final, on va retrouver ça
 ====
@@ -118,21 +126,21 @@ include::{plantumldir}cleanarchi/sample/usecase.puml[tag=plantuml]
 ====
 *[NGI]*
 
-* La notion de use case réapparait
-* Ok, on a dit que pour du CRUD c'était pas ouf
-* Mais on remet le logiciel et le besoin utilisateur au centre du développement
-* Et ça, c'est important
-* Ca permet aussi de voir, dans les fichiers, ce que fait l'application, quelle est son but.
-* D'un point de vue test, c'est interessant aussi, ça permet de tester que notre application répond bien au besoin, tout en utilisant des outils de tests unitaires.
-* De mon point de vue, c'est un important de garder le besoin utilisateur  dans le code.
+* La notion de use case réapparait +
+Alors oui, on a dit que c'était loind d'être indispensable pour du CRUD +
+Mais on remet le logiciel et le besoin utilisateur au centre du développement,  et ça, c'est important
+* Ca permet aussi de voir, dans les fichiers, ce que fait l'application, quelle est son but (tendre vers du screaming).
+* D'un point de vue test, c'est intéressant aussi, ça permet de tester que notre application répond bien au besoin, tout en utilisant des outils de tests unitaires.
+* De mon point de vue, c'est important d'isoler le besoin utilisateur  dans le code.
 
-Transition : et ça a un autre avantage, interessant d'un point de vue technique, archi, urba et fonctionnel
+Transition : et ça a un autre avantage, intéressant d'un point de vue technique, archi, urbanisme et fonctionnel
 ====
 
 [.together-idea]
 == Approche domain dans la couche business
 
-* Une application => Un ou plusieurs domaine
+[%step]
+Une application peut avoir un ou plusieurs domaines/sous-domaines
 
 [NOTE.speaker]
 ====
@@ -162,7 +170,7 @@ include::{plantumldir}cleanvshexa/all.puml[tag=plantuml]
 
 * Si on reprend notre archi hexagonale standard
 * Et si on veut ajouter une nouvelle notion
-** Une notion de catalog qui doit être mise à jour après une copie
+** Une notion de catalogue qui doit être mise à jour après une copie
 ** Qui est d'un autre domaine pour le coup
 * On va avoir plusieurs choix
 ====
@@ -183,9 +191,10 @@ include::{plantumldir}together/sub-domain.puml[tag=plantuml]
 *[NGI]* +
 
 * On rajoute un objet Catalog et son item
-** Oui, je ne vais pas expliquer pourquoi on utilise pas l'object product directement, sinon on va rentrer dans une conf sur le DDD ou le S de SOLID
-* Du coup, soit, c'est le copier qui lance l'appel, soit ce sont les controllers
-* On mélange deux notions différentes et on ne sait pas trop qui doit faire quoi
+** Ici, on vous demande de considérer que l'objet product n'est pas le même dans le cas du catalogue. +
+Si vous ne voyez pas pourquoi, aller voir la litérature sur DDD et/ou le Single responsibility de SOLID, mais on pourrait tenir 2h dessus !
+* Coté interaction, soit, c'est le copier qui lance l'appel, soit ce sont les controllers
+* On mélange deux notions différentes et on ne sait pas trop qui doit faire quoi => on tend vers de l'appli spaghetti !
 
 Transition : L'autre solution par Yann
 ====
@@ -227,13 +236,12 @@ include::{plantumldir}together/multi-domain-usecase.puml[tag=plantuml]
 ====
 *[YSC]* +
 
-* C'est le use case qui orchestre les appels, sans polluer les controllers ni les business
+* C'est le usecase qui orchestre les appels, sans polluer les controllers ni les business
 * On peut même lui faire porter l'intention d'une ACL avec la conversion du product vers le catalog item.
-* Les domains métiers sont conservés et independant
+* Les domains métiers sont conservés et indépendant
 * L'intention de l'application et sa logique est bien centralisé à un endroit
 
-
-Transition : Au global, ça donne ça
+Transition : Le pattern UseCase reprend alors de la valeur, et ça donne ça...
 ====
 
 

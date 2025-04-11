@@ -1,0 +1,57 @@
+@startuml
+!include ../styles.puml
+'//tag::plantuml[]
+
+package business-product {
+    class Product {
+        public Product();
+        public bool canBeCopied();
+    }
+    interface ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+
+    class ConcreteProductDataCopier {}
+
+    interface ProductRepository {
+        public persist(Product)
+    }
+    ConcreteProductDataCopier ..> Product: handle
+    ConcreteProductDataCopier -left-|> ProductDataCopier
+    ConcreteProductDataCopier -down-> ProductRepository: use to store product
+    Product<. ProductRepository: handle
+}
+
+package business-catalog {
+    class CatalogItem {}
+    class Catalog {
+        public void updateCatalogForProduct(CatalogItem)
+    }
+    interface CatalogUpdater {
+        public void updateCatalogue(CatalogItem);
+    }
+
+    class ConcreteCatalogUpdater {}
+
+    interface CatalogRepository {
+        public persist(Product)
+    }
+
+    CatalogItem <- Catalog
+    ConcreteCatalogUpdater ..> Catalog: handle
+    ConcreteCatalogUpdater -right-|> CatalogUpdater
+    ConcreteCatalogUpdater -down-> CatalogRepository: use to store catalog
+    CatalogRepository .> Catalog: handle
+}
+package application {
+    class CopyDataFromProductToAnotherUseCase {
+        public invoke(Product, Product)
+    }
+    class ProductToCatalogItem {}
+    CopyDataFromProductToAnotherUseCase --> ProductDataCopier
+    CopyDataFromProductToAnotherUseCase ..> Product: use
+    CopyDataFromProductToAnotherUseCase --> CatalogUpdater: update
+    CopyDataFromProductToAnotherUseCase ..> CatalogItem: use
+}
+'//end::plantuml[]
+@enduml
