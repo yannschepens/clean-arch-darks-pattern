@@ -70,16 +70,19 @@ Transtion : un autre pattern qu'on a pas mal critiqué
 ====
 
 [.cleanarch-all]
-== Le pattern _presenter_ et le _control flow_
+== Le pattern _MVP_ et le _control flow_
 
-
+[plantuml]
+....
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/flow/mvp.puml[tag=plantuml]
+....
 
 [NOTE.speaker]
 ====
 *[YSC]* +
 
 * Thomas, tu veux en parler ? <= Joke inside
-* Ce pattern provient du pattern Model View Presenter
 * Dans du web ou de la ligne, c'est difficile (pas impossible) de voir un cas d'usage, le principe request/response synchrone fait que l'affichage passe dans le même flux que la demande.
 * Ex. : Dans un monde asynchrone, la presentation est décorrelée de la demande
 * Ex. : Dans une application où la vue est géré par un système différent, voir un thread différent, ce n'est plus de la responsabilité du controller (aka point d'entrée), de savoir comment et où afficher l'information.
