@@ -1,0 +1,15 @@
+@startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+class Model {}
+
+class View {}
+
+class Controller {}
+
+Controller -u-> Model : Manipulates
+Model -d-> View : Updates
+View -l-> Controller : Send input from user
+Controller -r-> View : Sometimes update directly
+'//end::plantuml[]
+@enduml

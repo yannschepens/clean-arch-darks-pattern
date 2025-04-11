@@ -1,0 +1,14 @@
+@startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+class Controller {}
+class UseCase {}
+
+class WebServer {}
+
+WebServer -u-> Controller: Call via Controller
+Controller -u-> UseCase : Use
+UseCase -d-> Controller : Return data
+Controller -d-> WebServer : Can be a HTTP Response
+'//end::plantuml[]
+@enduml

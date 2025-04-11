@@ -1,0 +1,15 @@
+@startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+class Model {}
+
+class View {}
+
+class Presenter {}
+
+Model -u-> Presenter : Model changed
+Presenter -d-> Model : Update model
+View -u-> Presenter : User actions
+Presenter -d-> View : Update UI
+'//end::plantuml[]
+@enduml

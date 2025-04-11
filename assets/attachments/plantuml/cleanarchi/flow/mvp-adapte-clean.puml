@@ -1,0 +1,16 @@
+@startuml
+!include ../../styles.puml
+'//tag::plantuml[]
+class Controller {}
+class UseCase {}
+
+class WebServer {}
+
+class Presenter {}
+WebServer -u-> Controller: Call via Controller
+Controller -u-> UseCase : Use
+UseCase -u-> Presenter : Data to send
+Presenter -d-> OutputService : Use to send response (HTTP Server)
+OutputService .d.> WebServer : Can be a HTTP Response
+'//end::plantuml[]
+@enduml
