@@ -16,8 +16,9 @@ Globalement :
 * Sert à décorreler complèment le businns de l'app avec l'affichage et la liaison forte controller -> usecase
 * Dans l'idée : Permet de changer le core sans changer le framework et la couche externe
 
-Transition : commençons le use case input port
+Transition : cette approche est très inspiré de pattern MVP. Regardons un peu ce pattern
 ====
+
 
 [%notitle]
 [.cleanarch-theorie]
@@ -59,15 +60,78 @@ include::{plantumldir}cleanarchi/flow/interactor.puml[tag=plantuml]
 *[YSC]*
 
 * C'est l'implémentation du use case
-* Changement de paradigme par rapport à nos habitudes =>
+* Ici : Changement de paradigme par rapport à nos habitudes
+* On passe d'une approche MVC à une approche MVP
 ** C'est lui qui est responsable de renvoyer les informations
 ** En tout cas, déclencher l'affichage ou le renvoie, etc.
 ** Alors que d'habitude, on laisse nos controllers le faire.
 ** On remet la responsabilité à l'application et plus au framework/adapters
 ** Ca ne veut pas dire qu'on sait comment à ça va être présenté/renvoyé
 
-Transition : Avec un diag de séquence c'est plus simple
+Transition : pour que ce soit un peu clair, regardons un peu ce pattern MVP vs l'approche MVC habituelle
 ====
+
+[.cleanarch-theorie]
+== Modèle-View-Presenter
+
+[cols=2]
+|===
+a|[plantuml]
+....
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/flow/mvp.puml[tag=plantuml]
+....
+a|
+[plantuml]
+....
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/flow/mvc.puml[tag=plantuml]
+....
+|===
+
+[NOTE.speaker]
+====
+*[YSC]* +
+
+Question au public : "Qui connait le pattern MVP ?"
+
+Ce pattern garde les mêmes principes que MVC sauf qu'il élimine l'interaction entre la vue et le modèle parce qu'elle sera effectuée par le biais de la présentation, qui organise les données à afficher dans la vue.
+
+Ce pattern fonctionne très bien quand on a une interaction direct avec la vue/l'utilisateur, comme sur une application mobile, ou une application de bureau par exemple. Mais ici, dans un contexte web, on a pas vraiment de view.
+
+Enfin, si on considère la view comme étant l'élement qui permet l'interaction avec l'utilisateur, alors dans notre cas, c'est le serveur web.
+
+Transition : Si on compare l'approche MVC et MVP dans notre archi, voici ce que ça donne.
+====
+
+[.cleanarch-theorie]
+== MVP : appliqué
+
+[cols=2]
+|===
+a|[plantuml]
+....
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/flow/mvp-adapte-clean.puml[tag=plantuml]
+....
+a|[plantuml]
+....
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanarchi/flow/mvc-adapte-clean.puml[tag=plantuml]
+....
+|===
+
+[NOTE.speaker]
+====
+*[YSC]* +
+
+On voit bien la différence d'approche, entre une approche MVP à gauche et une approche MVC à droite.
+
+De toute façon, tout repasse par le serveur web si on est dans le cas d'une réponse HTTP. On reboucle sur le même système. Par contre, si on utilise un autre moyen d'afficher les infos, ça peut valoir le coup.
+
+Transition : Si on reprend notre flow of control dans le cadre de la clean archi, on peut voir ça un diag de séquence ce sera plus simple
+====
+
 
 [.cleanarch-theorie]
 == Use case interactor : changement d'approche
@@ -92,9 +156,9 @@ include::{plantumldir}cleanarchi/flow/interactor-presenter.puml[tag=plantuml]
 *[YSC]* +
 Lire les deux schémas avec un avant/après
 
-Globalement, on applique le pattern presenter.
+Globalement, on applique le pattern presenter/MVP.
 
-Transition : maintenant qu'on a vu l'interactor, il est temps de se pencher sur ce fameux presenter
+Transition : maintenant qu'on a vu l'interactor, il est temps de se pencher sur ce fameux presenter du pattern MVP
 ====
 
 [.cleanarch-theorie]
@@ -103,7 +167,7 @@ Transition : maintenant qu'on a vu l'interactor, il est temps de se pencher sur 
 [NOTE.speaker]
 ====
 *[YSC]* +
-C'est globalement le pattern presenter, prenons le temps de regarder ce qu'il fait.
+C'est globalement le presenter, prenons le temps de regarder ce qu'il fait et ce qu'on peut en faire
 
 La pattern presenter permet de décorreler la donnée de son affichage et la façon dont elle est affiché/distribuer.
 

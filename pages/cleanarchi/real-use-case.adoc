@@ -33,7 +33,7 @@ Transition : Ceci dit, elle reste clairement applicables dans certains contexte,
 [.cleanarch-all]
 == Le monde du software
 
-image::clean-archi/illustrations/softwares.png[]
+image::clean-archi/illustrations/softwares.png[1, 80%]
 
 [NOTE.speaker]
 ====
@@ -72,17 +72,21 @@ Transtion : un autre pattern qu'on a pas mal critiqué
 [.cleanarch-all]
 == Le pattern _presenter_ et le _control flow_
 
+
+
 [NOTE.speaker]
 ====
 *[YSC]* +
 
 * Thomas, tu veux en parler ? <= Joke inside
+* Ce pattern provient du pattern Model View Presenter
 * Dans du web ou de la ligne, c'est difficile (pas impossible) de voir un cas d'usage, le principe request/response synchrone fait que l'affichage passe dans le même flux que la demande.
 * Ex. : Dans un monde asynchrone, la presentation est décorrelée de la demande
 * Ex. : Dans une application où la vue est géré par un système différent, voir un thread différent, ce n'est plus de la responsabilité du controller (aka point d'entrée), de savoir comment et où afficher l'information.
 * Ex. : Imaginez, vous êtes chez McDo, le caissier prend votre commande, l'affiche du résultat va se faire sur son écran, imprimer un ticket, envoyer la commande sur les autres écrans du restau, etc.
 * Idem : vous voyez le principe.
 
+* En java : https://www.baeldung.com/mvc-vs-mvp-pattern#bd-2-mvp-model-and-presenter-classes
 
 * on ne vas pas reprendre tous les cas, l'idée était surtout de bien repréciser que notre étude se porte dans un contexte très particulier et que la clean archi peut être justifié dans certains cas.
 
