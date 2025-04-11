@@ -243,6 +243,20 @@ Transition : Thomas Demo ?
 [%notitle]
 [.hexa-theorie]
 == Le pattern Port/Adapters
+[.left]
+[plantuml]
+....
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanvshexa/port-adapter/primary.puml[tag=plantuml]
+....
+
+[.right]
+[plantuml]
+....
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanvshexa/port-adapter/secondary.puml[tag=plantuml]
+....
+
 
 [NOTE.speaker]
 ====

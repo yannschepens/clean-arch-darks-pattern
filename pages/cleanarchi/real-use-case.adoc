@@ -55,6 +55,8 @@ Transition : En ouvrant notre champ de vision, regardons quelques élements qui 
 [.cleanarch-synthesis]
 == Si vous n'avez pas de framework adapter à votre contexte
 
+image::clean-archi/illustrations/smart-guy.png[]
+
 [NOTE.speaker]
 ====
 *[YSC]* +
