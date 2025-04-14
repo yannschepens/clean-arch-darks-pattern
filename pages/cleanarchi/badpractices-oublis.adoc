@@ -1,9 +1,10 @@
 [.cleanarch-warn]
 = Les oublis tragiques
 
+image::bad/stress.svg[width=15%]
+
 [NOTE.speaker]
 ====
-//TODO: Trouver illustration pour décorer en bas à gauche.
 *[TBL]*
 
 * Parfois oublier des trucs, c'est pas bien grave, ou ça peut être fait à posteriori.
@@ -11,7 +12,7 @@
 * Deux trois élements important en plus de ce qu'on a dis avant.
 ====
 
-[.cleanarch-warn]
+[.cleanarch-forget]
 == 1. Le temps de réalisation
 
 x 30000
@@ -30,7 +31,7 @@ x 30000
 Transition : ce qui m'emmène sur le point suivant
 ====
 
-[.cleanarch-warn]
+[.cleanarch-forget]
 == 2. Ne pas documenter
 
 * Vu la complexité et les choix à faire
@@ -46,7 +47,7 @@ Transition : ce qui m'emmène sur le point suivant
 * FAITES DES SCHEMAS !
 ====
 
-[.cleanarch-warn]
+[.cleanarch-forget]
 == 3. Les compétences de vos équipes
 
 image::clean-archi/illustrations/dev-team.png[1, 80%]
@@ -61,7 +62,7 @@ The last but not least.
 * Il faut que les équipes soient capables de reflechir DDD, que ce soit technique ou fonctionnel. Sans DDD, la clean ne vous apportera pas les bénéfices attendus.
 ====
 
-[.cleanarch-warn]
+[.cleanarch-forget]
 == Bon, on fait quoi maintenant ?
 
 [NOTE.speaker]

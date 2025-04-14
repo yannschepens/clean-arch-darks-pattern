@@ -1,16 +1,17 @@
 [.cleanarch-warn]
 = Les dogmes
 
+image::bad/no-expression.svg[width=15%]
+
 [NOTE.speaker]
 ====
-//TODO: Trouver illustration pour décorer en bas à gauche.
 *[YSC]*
 
 Transition : alors Thomas, qu'as-tu pensé de cette implémentation ?
 ====
 
 [%notitle]
-[.cleanarch-warn]
+[.cleanarch-dogme]
 == 1. Application de la théorie brute
 
 [plantuml]
@@ -32,7 +33,7 @@ Pour nos cas d'utilisation c'est souvent : ::
 => Donc, il y a un équilibre, un compromis à trouver.
 ====
 
-[.cleanarch-warn]
+[.cleanarch-dogme]
 == 2. Une architecture par défaut ?
 
 image::clean-archi/illustrations/same-houses.png[]
@@ -45,7 +46,7 @@ Si votre besoin, c'est un CRUD REST pour un micro/macro services, faites du MVC.
 Vous allez pourrir votre parc applicatif en mettant de la clean arch partout.
 ====
 
-[.cleanarch-warn]
+[.cleanarch-dogme]
 == 3. Le pattern MVP et le Control flow
 
 [plantuml]
@@ -65,7 +66,7 @@ Il est cependant adapté à des cas où avez besoin de faire plusieurs types/for
 Transition : Mais si ça s'arrêtait là...
 ====
 
-[.cleanarch-warn]
+[.cleanarch-dogme]
 == 4. L'enfer des mappers ?
 
 |===
@@ -96,7 +97,7 @@ include::{plantumldir}cleanarchi/compensation/mapper.puml[tag=plantuml]
 * Utiliser la POO à base d'héritage, d'interface et de générique risquerait de vous simplifier vous la vie, alors utilisez là !
 ====
 
-[.cleanarch-warn]
+[.cleanarch-dogme]
 == 5. Quid des entités anémiques ?
 
 [plantuml]
@@ -117,7 +118,7 @@ Si on reprend l'exemple, on a aucun interet à faire une entité anémique ici. 
 Et c'est pas DDD.
 ====
 
-[.cleanarch-warn]
+[.cleanarch-dogme]
 == Découper (trop) le code
 
 image::clean-archi/illustrations/jackson-pollock.png[1, 90%]
@@ -132,7 +133,7 @@ C'est un défi pour toute archi applicatif, mais ici, la clean archi est déjà 
 //TODO Slide Vraiment utile ?
 ====
 
-[.cleanarch-warn]
+[.cleanarch-dogme]
 == 6. Attention aux mélanges
 
 image::clean-archi/illustrations/megaburger.png[1, 30%]

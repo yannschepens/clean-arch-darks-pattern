@@ -34,12 +34,35 @@ Transition : Malgré l'importance de problème, on va se focaliser sur les erreu
 [.cleanarch-warn]
 == Catégories de mauvaises pratiques
 
-[%step]
-* Les dogmes
-* La compréhension et la conception
-* Les erreurs d'application
-* Fight with framework
-* Les oublis tragiques
+[cols="3,3,3,3,3",frame=none,grid=none]
+|===
+
+^a|[%step]
+[.small]
+image:bad/no-expression.svg[width=40%] +
+Dogmes
+
+^a|[%step]
+[.small]
+image:bad/suspicious.svg[width=35%] +
+Compréhension et conception
+
+^a|[%step]
+[.small]
+image:bad/angry.svg[width=40%] +
+Erreurs d'application
+
+^a|[%step]
+[.small]
+image:bad/moustache.svg[width=40%] +
+Fight with framework
+
+^a|[%step]
+[.small]
+image:bad/stress.svg[width=40%] +
+Oublis tragiques
+
+|===
 
 [NOTE.speaker]
 ====

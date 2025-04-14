@@ -1,9 +1,10 @@
 [.cleanarch-warn]
 = Fight with framework
 
+image::bad/moustache.svg[width=15%]
+
 [NOTE.speaker]
 ====
-//TODO: Trouver illustration pour décorer en bas à gauche.
 *[TBL]*
 
 * Pour rappel, la clean archi n'est pas une archi dédié au web, c'est une approche du génie logiciel général.
@@ -11,7 +12,7 @@
 
 ====
 
-[.cleanarch-warn]
+[.cleanarch-fight]
 == 1. Ne pas utiliser les services ou refaire ce que propose le framework
 
 * Ajout d'un truc de chargement des services : un enfer
@@ -27,7 +28,7 @@
 * Donc, si on veut bénéficier d'injection de dépendances, etc, il faut le faire sur la couche extérieure (.i.e. framework).
 ====
 
-[.cleanarch-warn]
+[.cleanarch-fight]
 == 2. Tordre le framework
 
 [NOTE.speaker]

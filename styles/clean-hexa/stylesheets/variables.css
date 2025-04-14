@@ -78,12 +78,12 @@
     --type-background-images: url("../images/picto/abeille.svg");
 
     /* éléments de fond par défaut */
-    --decoration-background-size: 10%;
+    --decoration-background-size: 7%;
     --event-background-size: 200px;
     --part-background-size: 10%;
     --type-background-size: 10%;
 
-    --decoration-background-position: 1% 99%;
+    --decoration-background-position: 2% 98%;
     --event-background-position: 50% 100%;
     --part-background-position: 99% 1%;
     --type-background-position: 1% 1%;

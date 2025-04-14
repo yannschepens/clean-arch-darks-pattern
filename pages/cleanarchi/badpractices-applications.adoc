@@ -1,14 +1,15 @@
 [.cleanarch-warn]
 = Les erreurs d'application
 
+image::bad/angry.svg[width=15%]
+
 [NOTE.speaker]
 ====
-//TODO: Trouver illustration pour décorer en bas à gauche.
 *[NGI]* +
 On va surtout parler d'erreur d'application de l'architecture, plutôt sur les aspects applications des patterns et une mécompréhension globale de l'archi.
 ====
 
-[.cleanarch-warn]
+[.cleanarch-apply]
 == 1. Utiliser un nommage technique et non fonctionnel
 
 [source, shellscript]
@@ -39,7 +40,7 @@ On va surtout parler d'erreur d'application de l'architecture, plutôt sur les a
 ** Sinon on se retrouve avec un bordel de classe et packages qui porte le même nom
 ====
 
-[.cleanarch-warn]
+[.cleanarch-apply]
 == 2. Appliquer les patterns à moitié ou en inter couche
 
 [%step]
@@ -56,7 +57,7 @@ On va surtout parler d'erreur d'application de l'architecture, plutôt sur les a
 * Vaut mieux ne pas les appliquer et faire un truc maison.
 ====
 
-[.cleanarch-warn]
+[.cleanarch-apply]
 == 3. Ne pas se protéger des débordements de couche
 
 [%step]
@@ -74,7 +75,7 @@ On va surtout parler d'erreur d'application de l'architecture, plutôt sur les a
 ** Ou des outils de tests d'architecture
 ====
 
-[.cleanarch-warn]
+[.cleanarch-apply]
 == 4. Chaque erreur entraine une charge considérable de correction
 
 image::clean-archi/illustrations/postit.png[]
@@ -89,7 +90,7 @@ image::clean-archi/illustrations/postit.png[]
 
 ====
 
-[.cleanarch-warn]
+[.cleanarch-apply]
 == Complexifier le compliqué
 
 N'ajoutez pas de couche/pattern non nécessaire
@@ -102,7 +103,6 @@ N'ajoutez pas de couche/pattern non nécessaire
 
 [NOTE.speaker]
 ====
-//TODO à déplacer dans bad practice ?
 *[TBL]* +
 
 * Franchement, c'est pas assez compliqué comme ça ?

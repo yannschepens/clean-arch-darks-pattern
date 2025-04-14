@@ -72,6 +72,7 @@
 .reveal.slide:has(section.cleanarch-demo.present),
 .reveal.slide:has(section.cleanarch-sample.present),
 .reveal.slide:has(section.cleanarch-warn.present),
+.reveal.slide:has(section.cleanarch-dogme.present),
 .reveal.slide:has(section.cleanarch-idea.present),
 .reveal.slide:has(section.cleanarch-synthesis.present)  {
     --part-background-images: var(--clean-logo);
@@ -138,6 +139,11 @@
 
 .reveal.slide:has(section.warn.present),
 .reveal.slide:has(section.cleanarch-warn.present),
+.reveal.slide:has(section.cleanarch-dogme.present),
+.reveal.slide:has(section.cleanarch-concept.present),
+.reveal.slide:has(section.cleanarch-apply.present),
+.reveal.slide:has(section.cleanarch-fight.present),
+.reveal.slide:has(section.cleanarch-forget.present),
 .reveal.slide:has(section.hexa-warn.present),
 .reveal.slide:has(section.together-warn.present)
 {
@@ -146,6 +152,22 @@
     --background: var(--hightlight-background-light);
     --title: var(--hightlight-light);
     --sub-title: var(--hightlight-light);
+}
+
+.reveal.slide:has(section.cleanarch-dogme.present) {
+    --decoration-background-images: url("../images/picto/no-expression.svg");
+}
+.reveal.slide:has(section.cleanarch-concept.present) {
+    --decoration-background-images: url("../images/picto/suspicious.svg");
+}
+.reveal.slide:has(section.cleanarch-apply.present) {
+    --decoration-background-images: url("../images/picto/angry.svg");
+}
+.reveal.slide:has(section.cleanarch-fight.present) {
+    --decoration-background-images: url("../images/picto/moustache.svg");
+}
+.reveal.slide:has(section.cleanarch-forget.present) {
+    --decoration-background-images: url("../images/picto/stress.svg");
 }
 
 .reveal.slide:has(section.cleanarch-idea.present),

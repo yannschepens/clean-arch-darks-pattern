@@ -1,14 +1,15 @@
 [.cleanarch-warn]
 = Les erreurs de compréhension
 
+image::bad/suspicious.svg[width=15%]
+
 [NOTE.speaker]
 ====
-//TODO: Trouver illustration pour décorer en bas à gauche.
 *[YSC]*
 
 ====
 
-[.cleanarch-warn]
+[.cleanarch-concept]
 == 1. Se tromper de couche
 
 image::clean-archi/illustrations/roundinsquare.png[]
@@ -21,7 +22,7 @@ image::clean-archi/illustrations/roundinsquare.png[]
 ** Doit se faire dans le model et p-e dans les controller, mais les permissions, c'est une contrainte principalement métier, donc elle doit être à minima dans le coeur.
 ====
 
-[.cleanarch-warn]
+[.cleanarch-concept]
 == 2. Avoir un standard clean arch
 
 image::clean-archi/illustrations/same-houses.png[]
@@ -34,7 +35,7 @@ image::clean-archi/illustrations/same-houses.png[]
 * Une archi est au service d'un besoin et pas l'inverse
 ====
 
-[.cleanarch-warn]
+[.cleanarch-concept]
 == 3. Attention à la gestion d'erreur
 
 [source,java]
@@ -59,7 +60,7 @@ Exception in thread "main" java.lang.RuntimeException: Something has gone wrong,
 * De toute façon, vous allez avoir un paquet de code en plus à gérer et le découpage en niveau d'abstration des jeux d'erreurs est aussi, voir plus, complexe que le code en lui même.
 ====
 
-[.cleanarch-warn]
+[.cleanarch-concept]
 == 4. Confondre code défensif et l'application du pattern
 
 image::clean-archi/illustrations/300-defense.png[1, 60%]
@@ -73,7 +74,7 @@ Un des plus gros sujet de débat entre Nico et Yann.
 * Le fait d'avoir plusieurs packages avec contrôle de débordement de couche, c'est du code défensif, ce n'est pas du ressort de l'architecture.
 ====
 
-[.cleanarch-warn]
+[.cleanarch-concept]
 == 5. Attention avec le DDD et le niveau d'isolation
 
 [plantuml]
