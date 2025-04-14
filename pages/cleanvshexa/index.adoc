@@ -1,3 +1,4 @@
 include::intro.adoc[leveloffset=+1]
 include::theorie.adoc[leveloffset=+1]
 include::comparison.adoc[leveloffset=+1]
+include::defensif.adoc[leveloffset=+1]

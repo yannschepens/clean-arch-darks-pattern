@@ -1,0 +1,50 @@
+@startuml
+!include ../styles.puml
+'//tag::plantuml[]
+
+package http {
+    class ProductHttpController {}
+}
+package commandline {
+    class ProductCommandLineController {}
+}
+
+package api {
+    interface ProductDataCopier {
+        public void copyProductData(Product, Product);
+    }
+}
+package model {
+
+    class Product {
+        public Product();
+    }
+}
+package spi {
+    interface ProductRepository {
+        public persist(Product)
+    }
+}
+package business {
+
+    class ConcreteProductDataCopier {
+        public bool canBeCopied()
+    }
+
+}
+package serverside {
+    class DBProductRepositoryFacade{}
+    class ORMProductRepository{}
+    DBProductRepositoryFacade --> ORMProductRepository : use
+}
+
+ProductHttpController -> ProductDataCopier
+ProductDataCopier <-- ProductCommandLineController
+ProductDataCopier <|- ConcreteProductDataCopier
+ProductDataCopier .down.> Product: handle
+ConcreteProductDataCopier .down.> Product: handle
+ConcreteProductDataCopier --> ProductRepository: use to store product
+Product<. ProductRepository: handle
+DBProductRepositoryFacade -|> ProductRepository
+'//end::plantuml[]
+@enduml

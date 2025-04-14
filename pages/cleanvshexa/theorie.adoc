@@ -424,8 +424,15 @@ On est beaucoup libre.
 Ce sont des patterns de découpage, plus une philosophie complète d'architecture multi pattern.
 ====
 
+[%notitle]
 [.hexa]
 == Conclusion
+
+[plantuml]
+....
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanvshexa/all.puml[tag=plantuml]
+....
 
 [NOTE.speaker]
 ====

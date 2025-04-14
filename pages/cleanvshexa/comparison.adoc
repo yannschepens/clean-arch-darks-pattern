@@ -229,6 +229,7 @@ class MyController {
 |===
 <a| Avantages
 >a| Inconvénients
+
 <a|
 [%step]
 Moins contraignante
@@ -238,6 +239,7 @@ Plus simple à aborder
 Plus rapide à développer
 [%step]
 Metier isolé
+
 >a|
 [%step]
 Moins robuste
@@ -260,5 +262,5 @@ Moins modulaire by design
 * Par contre, le point le plus important, c'est qu'on peut s'appuyer beaucoup plus sur notre framework.
 * C'est un compromis pour chaque élément, calculer l'impact, le bénéfice risque, d'une relation forte entre les couches et le framework.
 
-* Transition : Mais pour ça, on a des propositions à vous faire. Nico ?
+Transition : Mais pour ça, on a des propositions à vous faire. Nico ?
 ====
