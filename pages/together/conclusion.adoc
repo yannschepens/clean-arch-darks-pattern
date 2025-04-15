@@ -38,14 +38,13 @@ Transition : Mais du coup, on a fait quoi ?
 [.together-warn]
 == Mélange de pattern ?
 
-* Pas vraiment
-
-TODO : illustrations & texte dans les speaker notes
+image::together/illustrations/rhone.png[1, 60%]
 
 [NOTE.speaker]
 ====
 *[TBL]*
 
+* Pas vraiment
 * On va plutôt piocher dans les patterns qui nous paraissent pertinent.
 * Plus globalement, on part d'une hexagonale pour les avantages techniques, mais on va quand même reprendre certains des 5 paradigmes de base de la clean arch car dans nos cas d'usage, ils ont du sens.
 * On évite les dogmes, mais on propose quand une architecture adaptée et évolutive.
@@ -56,14 +55,13 @@ Transition : On pourrait avoir envie de nous traiter d'....
 [.together-warn]
 == HERETIQUE !
 
-* Ben non en fait, on choisit les patterns en fonction de besoin
-
-TODO : illustrations & texte dans les speaker notes
+image::together/illustrations/shame.png[]
 
 [NOTE.speaker]
 ====
 *[TBL]*
 
+* Ben non en fait, on choisit les patterns en fonction de besoin
 * Ca pourrait, d'un point de vue théorique
 * Mais de manière pragmatique, autant en maintenance qu'en build, ajuster son architecture en fonction de ses équipes et besoins, ben c'est le boulot d'un architecte.
 
@@ -73,13 +71,14 @@ Transition : Mais est-ce que ça marche ?
 [.together-idea]
 == Ca marche plutôt pas mal
 
-* Complexité moyenne : adapté aux équipes mixtes en niveau
-
-TODO : illustrations & texte dans les speaker notes
+image::together/illustrations/steve-carel.png[]
 
 [NOTE.speaker]
 ====
 *[TBL]* +
+
+* Complexité moyenne : adapté aux équipes mixtes en niveau
+
 Plutôt oui, mais à vous d'essayer et d'adapter pour trouver l'archi qui correspond à vos besoins.
 
 Transition : une vrai conclusion à tout ça ? Nico
