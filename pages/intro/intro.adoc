@@ -67,9 +67,9 @@ image::intro/onepoint-black.png[onepoint]
 
 a|
 [.intro-title]
-Phrase de Thomas
+Dev Back Java -> Front -> DevOps & Cloud
 [.intro-event]
-image::intro/thomas.png[logos-thomas]
+image::intro/thomas-logos.png[logos-thomas]
 
 |===
 
