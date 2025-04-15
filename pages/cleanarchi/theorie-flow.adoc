@@ -6,7 +6,6 @@ image::clean-archi/clean-archi-layered-step-5.png[]
 
 [NOTE.speaker]
 ====
-//TODO: Revoir Schéma
 *[YSC]* +
 On oublie souvent ce petit schéma +
 Son role dans les principes BCE : Boundary

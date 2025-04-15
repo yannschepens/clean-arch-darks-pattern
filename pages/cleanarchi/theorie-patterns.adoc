@@ -124,7 +124,6 @@ image::clean-archi/hexa-onion.png[width=60%]
 
 [NOTE.speaker]
 ====
-//TODO Revoir Schéma hexa
 
 *[NGI]* +
 Voici globalement l'approche de l'architecture en onion.

@@ -64,7 +64,6 @@ image::clean-archi/clean/enterprise-business-rules.svg[EBD, width=50%, opts=inli
 
 [NOTE.speaker]
 ====
-//TODO: Revoir Schéma
 *[NGI]*
 Rappel des concepts :
 
