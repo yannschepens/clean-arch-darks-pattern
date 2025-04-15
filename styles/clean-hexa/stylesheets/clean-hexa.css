@@ -70,10 +70,24 @@
 .reveal.slide:has(section.cleanarch.present),
 .reveal.slide:has(section.cleanarch-theorie.present),
 .reveal.slide:has(section.cleanarch-demo.present),
+.reveal.slide:has(section.cleanarch-demo-entities.present),
+.reveal.slide:has(section.cleanarch-demo-usecases.present),
+.reveal.slide:has(section.cleanarch-demo-adapter.present),
+.reveal.slide:has(section.cleanarch-demo-framework.present),
 .reveal.slide:has(section.cleanarch-sample.present),
+.reveal.slide:has(section.cleanarch-sample-entities.present),
+.reveal.slide:has(section.cleanarch-sample-usecases.present),
+.reveal.slide:has(section.cleanarch-sample-adapter.present),
+.reveal.slide:has(section.cleanarch-sample-framework.present),
 .reveal.slide:has(section.cleanarch-warn.present),
+.reveal.slide:has(section.cleanarch-warn-adapter.present),
+.reveal.slide:has(section.cleanarch-warn-framework.present),
 .reveal.slide:has(section.cleanarch-dogme.present),
 .reveal.slide:has(section.cleanarch-idea.present),
+.reveal.slide:has(section.cleanarch-idea-entities.present),
+.reveal.slide:has(section.cleanarch-idea-usecases.present),
+.reveal.slide:has(section.cleanarch-idea-adapter.present),
+.reveal.slide:has(section.cleanarch-idea-framework.present),
 .reveal.slide:has(section.cleanarch-synthesis.present)  {
     --part-background-images: var(--clean-logo);
     --background: var(--second-ultra-light);
@@ -120,6 +134,10 @@
 }
 
 .reveal.slide:has(section.cleanarch-sample.present),
+.reveal.slide:has(section.cleanarch-sample-entities.present),
+.reveal.slide:has(section.cleanarch-sample-usecases.present),
+.reveal.slide:has(section.cleanarch-sample-adapter.present),
+.reveal.slide:has(section.cleanarch-sample-framework.present),
 .reveal.slide:has(section.hexa-sample.present),
 .reveal.slide:has(section.together-sample.present)
 {
@@ -127,18 +145,10 @@
     --type-background-size: 10%;
 }
 
-.reveal.slide:has(section.mvc-demo.present),
-.reveal.slide:has(section.cleanarch-demo.present),
-.reveal.slide:has(section.hexa-demo.present),
-.reveal.slide:has(section.together-demo.present)
-{
-    --decoration-background-images: none;
-    --decoration-background-size: 50%;
-    --decoration-background-position: 50% 50%;
-}
-
 .reveal.slide:has(section.warn.present),
 .reveal.slide:has(section.cleanarch-warn.present),
+.reveal.slide:has(section.cleanarch-warn-adapter.present),
+.reveal.slide:has(section.cleanarch-warn-framework.present),
 .reveal.slide:has(section.cleanarch-dogme.present),
 .reveal.slide:has(section.cleanarch-concept.present),
 .reveal.slide:has(section.cleanarch-apply.present),
@@ -170,7 +180,34 @@
     --decoration-background-images: url("../images/picto/stress.svg");
 }
 
+.reveal.slide:has(section.cleanarch-sample-entities.present),
+.reveal.slide:has(section.cleanarch-demo-entities.present),
+.reveal.slide:has(section.cleanarch-idea-entities.present) {
+    --decoration-background-images: url("../images/clean/enterprise-business-rules.svg");
+}
+.reveal.slide:has(section.cleanarch-sample-usecases.present),
+.reveal.slide:has(section.cleanarch-demo-usecases.present),
+.reveal.slide:has(section.cleanarch-idea-usecases.present) {
+    --decoration-background-images: url("../images/clean/application-business-rules.svg");
+}
+.reveal.slide:has(section.cleanarch-sample-adapter.present),
+.reveal.slide:has(section.cleanarch-demo-adapter.present),
+.reveal.slide:has(section.cleanarch-warn-adapter.present),
+.reveal.slide:has(section.cleanarch-idea-adapter.present) {
+    --decoration-background-images: url("../images/clean/interface-adapters.svg");
+}
+.reveal.slide:has(section.cleanarch-sample-framework.present),
+.reveal.slide:has(section.cleanarch-demo-framework.present),
+.reveal.slide:has(section.cleanarch-warn-framework.present),
+.reveal.slide:has(section.cleanarch-idea-framework.present) {
+    --decoration-background-images: url("../images/clean/frameworks-drivers.svg");
+}
+
 .reveal.slide:has(section.cleanarch-idea.present),
+.reveal.slide:has(section.cleanarch-idea-entities.present),
+.reveal.slide:has(section.cleanarch-idea-usecases.present),
+.reveal.slide:has(section.cleanarch-idea-adapter.present),
+.reveal.slide:has(section.cleanarch-idea-framework.present),
 .reveal.slide:has(section.hexa-idea.present),
 .reveal.slide:has(section.together-idea.present)
 {

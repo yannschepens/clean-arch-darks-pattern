@@ -179,20 +179,24 @@ Mais avant tout, nous avons quelques points à clarifier :
 
 [cols="1,1,1,1",frame=none,grid=none]
 |===
-^a|[%step]
+^a|
+[.small]
 image:read-book-icon.svg[width=90%] +
 Théorie
 
-^a|[%step]
+^a|
+[.small]
 image:demo.svg[width=100%] +
 Cas d'usage
 
-^a|[%step]
-image:warn.svg[width=85%] +
+^a|
+[.small]
+image:warn.svg[width=75%] +
 Problématiques
 
-^a|[%step]
-image:idea.svg[width=60%] +
+^a|
+[.small]
+image:idea.svg[width=55%] +
 Solutions
 
 |===

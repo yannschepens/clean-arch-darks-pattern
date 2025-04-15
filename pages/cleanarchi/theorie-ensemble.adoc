@@ -6,7 +6,6 @@ image::clean-archi/clean-archi.png[]
 
 [NOTE.speaker]
 ====
-//TODO: Revoir Schéma
 *[NGI]* +
 
 "Question au public" : "Qui connait la clean architecture maintenant qu'on a revu les patterns sous-jacents ?"
@@ -60,7 +59,8 @@ include::{plantumldir}sample/case.puml[tag=plantuml]
 [.cleanarch]
 == Entreprises business rules
 
-image::clean-archi/clean-archi-layered-step-1.png[]
+image::clean-archi/clean/enterprise-business-rules.svg[EBD, width=50%, opts=inline]
+//image::clean-archi/clean-archi-layered-step-1.png[]
 
 [NOTE.speaker]
 ====
@@ -77,7 +77,7 @@ Transition : niveau modélisation, on obtient ça
 ====
 
 [%notitle]
-[.cleanarch-sample]
+[.cleanarch-sample-entities]
 == Entreprises business rules: exemple
 
 [plantuml]
@@ -106,7 +106,7 @@ Cette couche est relativement simple d'un point de vue modélisation mais attent
 Transition : Allons voir niveau code ce que ça donne, et c'est Thomas au clavier. Changement d'écran, etc.
 ====
 
-[.cleanarch-demo]
+[.cleanarch-demo-entities]
 [%notitle]
 == DEMO TIME !
 
@@ -125,12 +125,12 @@ Transition : Passons au code qui défini la raison d'exister de notre applicatio
 [.cleanarch]
 == Application business rules
 
-image::clean-archi/clean-archi-layered-step-2.png[]
+image::clean-archi/clean/application-business-rules.svg[ABD, width=50%, opts=inline]
+//image::clean-archi/clean-archi-layered-step-2.png[]
 
 
 [NOTE.speaker]
 ====
-//TODO: Revoir Schéma
 *[NGI]* +
 Role BCE : Control
 
@@ -143,7 +143,7 @@ Ici, on retrouve l'expression de besoin de l'application, ce qu'elle fait. Orche
 ====
 
 [%notitle]
-[.cleanarch-sample]
+[.cleanarch-sample-usecases]
 == Application business rules
 
 [plantuml]
@@ -161,7 +161,7 @@ Transition : Maintenant, on va le brancher avec la partie Business
 ====
 
 [%notitle]
-[.cleanarch-sample]
+[.cleanarch-sample-usecases]
 == Application business rules
 
 [plantuml]
@@ -181,7 +181,7 @@ Transition : Mais quitte à être dans un deepdive, on va pousser le concept sur
 ====
 
 [%notitle]
-[.cleanarch-sample]
+[.cleanarch-sample-usecases]
 == Application business rules
 
 [plantuml]
@@ -202,7 +202,7 @@ On voit que ça pique un peu déjà.
 Transition : On va prendre quelques minutes pour bien détailler la différence entre application layer et business layer. Principalement sur ce qu'on entend par code métier, c'est Yann qui va détaillé ce point.
 ====
 
-[.cleanarch-idea]
+[.cleanarch-idea-usecases]
 == Le code métier : Business Layer ou Application Layer
 
 [%step]
@@ -219,7 +219,7 @@ A appliquer, c'est une autre paire de manche. Et on vous en parle car on a pass�
 Transition : on va reprendre l'exemple
 ====
 
-[.cleanarch-sample]
+[.cleanarch-sample-usecases]
 == Pourquoi le ProductDataCopier dans la partie business
 
 [NOTE.speaker]
@@ -235,7 +235,7 @@ Transition : on va reprendre l'exemple
 Transition : Que nous dit la théorie sur cette couche  ?
 ====
 
-[.cleanarch-sample]
+[.cleanarch-sample-usecases]
 == Les pratiques préconisées dans la couche business
 
 * Les entités portent la logique métier
@@ -255,7 +255,7 @@ Généralement, vu qu'on est dans de la programmation pur POO, les entités ne s
 Transition : Pourquoi tu cherches à nous perdre alors en rajoutant une classe inutile ?
 ====
 
-[.cleanarch-sample]
+[.cleanarch-sample-usecases]
 == La couche business
 
 [%step]
@@ -271,7 +271,7 @@ Mon exemple (Yann) n'est pas ouf, car peu représentatif.
 Transition : Et le use case alors, juste un passe plat ?
 ====
 
-[.cleanarch-sample]
+[.cleanarch-sample-usecases]
 == Et le use case dans ce cas ?
 
 [NOTE.speaker]
@@ -296,7 +296,7 @@ Transition : Allons voir niveau code ce que ça donne, de retour avec Thomas
 ====
 
 [%notitle]
-[.cleanarch-demo]
+[.cleanarch-demo-usecases]
 == DEMO TIME !
 
 image::demo-loop.svg[IDE,opts=inline]
@@ -314,11 +314,11 @@ Transition : Passons à la couche suivante avec Nico
 [.cleanarch]
 == Interface adapters
 
-image::clean-archi/clean-archi-layered-step-3.png[]
+image::clean-archi/clean/interface-adapters.svg[Interface, width=50%, opts=inline]
+//image::clean-archi/clean-archi-layered-step-3.png[]
 
 [NOTE.speaker]
 ====
-//TODO: Revoir Schéma
 *[NGI]* +
 
 Role BCE : Boundary
@@ -335,7 +335,7 @@ C'est ici qu'on va se brancher avec l'exterieur :
 Transition : Pour être plus explicatifs dans les exemples, on va devoir être un peu plus précis.
 ====
 
-[.cleanarch-sample]
+[.cleanarch-sample-adapter]
 == Interface adapters
 
 * Deux façons de copier
@@ -355,7 +355,7 @@ Transition : et pour l'exemple, on le concevoir deux façons différentes, en on
 ====
 
 [%notitle]
-[.cleanarch-sample]
+[.cleanarch-sample-adapter]
 == Interface adapters
 
 [plantuml]
@@ -379,7 +379,7 @@ Transition : Et regardons côté Hexa
 ====
 
 [%notitle]
-[.cleanarch-sample]
+[.cleanarch-sample-adapter]
 == Interface adapters : Exemple Hexa
 
 [plantuml]
@@ -401,7 +401,7 @@ Transition : Voyons ce que ça donne
 ====
 
 [%notitle]
-[.cleanarch-sample]
+[.cleanarch-sample-adapter]
 == Interface adapters
 
 [plantuml]
@@ -420,7 +420,7 @@ Transition : branchons ça avec le reste.
 ====
 
 [%notitle]
-[.cleanarch-sample]
+[.cleanarch-sample-adapter]
 == Interface adapters : Branchement avec la couche adapters
 
 [plantuml]
@@ -441,7 +441,7 @@ Transition ; Par contre, on voit un truc bizarre ici.
 ====
 
 [%notitle]
-[.cleanarch-sample]
+[.cleanarch-sample-adapter]
 == Interface adapters : Le point de blocage/discorde/questionnement
 
 [plantuml]
@@ -462,7 +462,7 @@ Transition : On fait quoi ?
 ====
 
 [%notitle]
-[.cleanarch-warn]
+[.cleanarch-warn-adapter]
 == Interface adapters : Repo use by api
 
 [plantuml]
@@ -481,7 +481,7 @@ Transition : Mais on peut avoir une approche en modifiant le use case
 ====
 
 [%notitle]
-[.cleanarch-idea]
+[.cleanarch-idea-adapter]
 == Interface adapters : Modification du use case
 
 [plantuml]
@@ -503,7 +503,7 @@ Transition : et donc, ça donne quoi tout ça ?
 ====
 
 [%notitle]
-[.cleanarch-sample]
+[.cleanarch-sample-adapter]
 == Interface adapters : Final approach
 
 [plantuml]
@@ -523,7 +523,7 @@ Transition : Voyons notre implementation de tout ça, Thomas ?
 ====
 
 [%notitle]
-[.cleanarch-demo]
+[.cleanarch-demo-adapter]
 == DEMO TIME !
 
 image::demo-loop.svg[IDE,opts=inline]
@@ -541,11 +541,11 @@ Transition : Ok, l'application, au sens Clean Archi, est prête, maintenant bran
 [.cleanarch]
 == Frameworks & Drivers
 
-image::clean-archi/clean-archi-layered-step-4.png[]
+image::clean-archi/clean/frameworks-drivers.svg[Framework, width=50%, opts=inline]
+//image::clean-archi/clean-archi-layered-step-4.png[]
 
 [NOTE.speaker]
 ====
-//TODO: Revoir Schéma
 *[NGI]* +
 
 Sur cette dernière couche, on va trouver l'ensemble des usages des frameworks et des lib externes.
@@ -562,7 +562,7 @@ Transition : un petit disclaimer sur la partie framework et drivers
 ====
 
 [%notitle]
-[.cleanarch-idea]
+[.cleanarch-idea-framework]
 == Framework & Drivers : interpretation
 
 [NOTE.speaker]
@@ -586,7 +586,7 @@ Transition : Allons voir les exemples.
 ====
 
 [%notitle]
-[.cleanarch-sample]
+[.cleanarch-sample-framework]
 == Framework & Drivers : quelques exemples
 
 [plantuml]
@@ -607,7 +607,7 @@ Transition : Vu qu'on a une approche hexa, on va le brancher en deux fois côté
 ====
 
 [%notitle]
-[.cleanarch-sample]
+[.cleanarch-sample-framework]
 == Framework & Drivers : branchement api
 
 [plantuml]
@@ -628,7 +628,7 @@ Transition : Et maintenant la partie spi
 ====
 
 [%notitle]
-[.cleanarch-sample]
+[.cleanarch-sample-framework]
 == Framework & Drivers : branchement spi
 
 [plantuml]
@@ -647,7 +647,7 @@ Transition : Mais ça peut se résoudre avec une interface.
 ====
 
 [%notitle]
-[.cleanarch-sample]
+[.cleanarch-sample-framework]
 == Framework & Drivers : branchement spi step 2
 
 [plantuml]
@@ -668,7 +668,7 @@ Transition : et maintenant le schéma qui fait saigner les yeux. Le tout ensembl
 ====
 
 [%notitle]
-[.cleanarch-sample]
+[.cleanarch-sample-framework]
 == Framework & Drivers : le tout ensemble
 
 [plantuml]
@@ -690,7 +690,7 @@ On va pas s'étendre sur ce schéma, c'est juste pour avoir un aperçu. Et promi
 Transition : Un dernier point sur la couche framework & drivers
 ====
 
-[.cleanarch-warn]
+[.cleanarch-warn-framework]
 == Framework & Drivers : le problème des annotations
 
 [plantuml]
@@ -713,7 +713,7 @@ Ou utiliser les annotations du langage.
 Transition : maintenant on a fini avec la couche framework, Voyons notre implementation de tout ça : Thomas go
 ====
 
-[.cleanarch-demo]
+[.cleanarch-demo-framework]
 [%notitle]
 == DEMO TIME !
 

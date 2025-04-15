@@ -3,7 +3,7 @@
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700');
 
         * { transform-origin: 50%; }
-        text { opacity: 0; paint-order: stroke; scale: 0; }
+        .demo { opacity: 0; paint-order: stroke; scale: 0; }
 
         @media (prefers-reduced-motion: no-preference) {
             .opening { --transform: translate3d(53px, -6px, 0); }
@@ -25,13 +25,13 @@
                 10%, 47.5% { opacity: 1; scale: 1; }
                 0%, 7.5%, 50%, 100% { opacity: 0; scale: 0; }
             }
-            text { animation: enter 10s cubic-bezier(0, .5, .5, 1) calc(var(--delay, 1s) + .25s) infinite; }
+            .demo { animation: enter 10s cubic-bezier(0, .5, .5, 1) calc(var(--delay, 1s) + .25s) infinite; }
         }
     </style>
     <g transform="translate(12, 6)">
         <path class="chevron closing" fill="#54280b" d="M164.682 17.118 133.465 4.17c-2.354-.976-.41 2.965.846 3.486l26.1 10.827-28.74 12.52 1.188-3.019c.541-1.377-2.64-4.565-3.209-3.117l-3.409 8.67c-.51 1.297 1.67 3.952 3.038 3.357l37.26-16.232c1.275-.556-1.283-3.305-1.857-3.543z"/>
         <path class="chevron opening" fill="#40481F" d="M36.447.082.667 15.278c-1.716.728.305 3.208 1.315 3.638l29.744 12.66c2.351 1.001.895-2.92-.537-3.528L6.381 17.488c9.126-3.875 18.252-7.75 27.378-11.627l-1.167 2.891c-.613 1.515 2.463 4.593 3.131 2.937l3.337-8.264c.455-1.125-1.206-3.94-2.613-3.343z"/>
-        <text fill="#A88300" stroke-width="1" x="41" y="27" font-size="28" font-family="Poppins">
+        <text class="demo" fill="#A88300" stroke-width="1" x="41" y="27" font-size="28" font-family="Poppins">
             <tspan>Démo</tspan>
         </text>
     </g>
