@@ -2,8 +2,8 @@
 
 [cols="3,3",frame=none,grid=none]
 |===
-<a| Avantages
->a| Inconvénients
+<h| Avantages
+>h| Inconvénients
 <a|
 [%step]
 Très robuste

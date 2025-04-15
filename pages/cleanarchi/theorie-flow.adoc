@@ -221,8 +221,8 @@ Transition : et donc ce pattern presenter ?
 
 [cols="3,3",frame=none,grid=none]
 |===
-<a| Avantages
->a| Inconvénients
+<h| Avantages
+>h| Inconvénients
 <a|
 [%step]
 Découplage data/affichage
