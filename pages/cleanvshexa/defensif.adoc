@@ -78,7 +78,7 @@ image::cleanvshexa/Extreme_Programming-tools.svg[]
 [%notitle]
 == Utilisation des modules
 
-[plantuml]
+[plantuml, width=40%]
 ....
 include::{plantumldir}styles.puml[]
 include::{plantumldir}cleanvshexa/modules.puml[tag=plantuml]
@@ -96,6 +96,7 @@ Attention, dans ce schéma on utilise les packages pour indiquer les modules au 
 [%notitle]
 == DEMO TIME !
 
+image::demo-loop.svg[IDE,opts=inline]
 
 [NOTE.speaker]
 ====
@@ -110,11 +111,10 @@ Step 6 - Exemple avec un découpage maven
 [.hexa-sample]
 == Compromis
 
-[%step]
 [plantuml]
 ....
 include::{plantumldir}styles.puml[]
-include::{plantumldir}cleanvshexa/modules.puml[tag=plantuml]
+include::{plantumldir}cleanvshexa/modules-smart.puml[tag=plantuml]
 ....
 
 

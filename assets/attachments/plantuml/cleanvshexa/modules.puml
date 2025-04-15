@@ -2,49 +2,54 @@
 !include ../styles.puml
 '//tag::plantuml[]
 
-package http {
-    class ProductHttpController {}
-}
-package commandline {
-    class ProductCommandLineController {}
-}
 
-package api {
-    interface ProductDataCopier {
-        public void copyProductData(Product, Product);
-    }
-}
-package model {
-
-    class Product {
-        public Product();
-    }
-}
-package spi {
-    interface ProductRepository {
-        public persist(Product)
-    }
-}
 package business {
+    package api {
+        interface ProductDataCopier {
+            public void copyProductData(Product, Product);
+        }
+    }
+    package model {
+        class Product {
+            public Product();
+        }
+    }
+    package spi {
+        interface ProductRepository {
+            public persist(Product)
+        }
+    }
+    package core {
 
-    class ConcreteProductDataCopier {
-        public bool canBeCopied()
+        class ConcreteProductDataCopier {
+            public bool canBeCopied()
+        }
     }
 
+    ProductDataCopier <|-- ConcreteProductDataCopier
+    ProductDataCopier .> Product: handle
+    ConcreteProductDataCopier .> Product: handle
+    ConcreteProductDataCopier --> ProductRepository: use to store product
 }
+
+package userside {
+    package http {
+        class ProductHttpController {}
+    }
+    package commandline {
+        class ProductCommandLineController {}
+    }
+    ProductHttpController --> ProductDataCopier
+    ProductCommandLineController --> ProductDataCopier
+}
+
 package serverside {
     class DBProductRepositoryFacade{}
     class ORMProductRepository{}
-    DBProductRepositoryFacade --> ORMProductRepository : use
+    DBProductRepositoryFacade -> ORMProductRepository : use
 }
 
-ProductHttpController -> ProductDataCopier
-ProductDataCopier <-- ProductCommandLineController
-ProductDataCopier <|- ConcreteProductDataCopier
-ProductDataCopier .down.> Product: handle
-ConcreteProductDataCopier .down.> Product: handle
-ConcreteProductDataCopier --> ProductRepository: use to store product
-Product<. ProductRepository: handle
+ProductRepository .> Product : handle
 DBProductRepositoryFacade -|> ProductRepository
 '//end::plantuml[]
 @enduml
