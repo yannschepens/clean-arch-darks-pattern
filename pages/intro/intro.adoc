@@ -203,5 +203,7 @@ Solutions
 
 [NOTE.speaker]
 ====
+*[NGI]* +
+include::../story.adoc[tag=go]
 
 ====
