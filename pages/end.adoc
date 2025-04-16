@@ -28,3 +28,7 @@ Slides
 * Conférences :
 ** https://www.youtube.com/watch?v=HNQJW5iMZgQ[Model Mitosis : ne plus se tromper entre les microservices et le monolithe - Julien Topcu, Josian Chevalier]
 ** https://www.youtube.com/watch?v=3Zl6kA1uilU[Adoptez la clean archigonale - Christophe Breheret-Girardin]
+* Dépôts de code
+** https://gitlab.com/darks-patterns/call4papermvc[Call for paper MVC]
+** https://gitlab.com/darks-patterns/call4paperhexa[Call for paper Hexa]
+** https://gitlab.com/darks-patterns/call4paperclean[Call for paper Clean]
