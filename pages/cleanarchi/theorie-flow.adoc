@@ -74,7 +74,7 @@ Transition : pour que ce soit un peu clair, regardons un peu ce pattern MVP vs l
 [.cleanarch-theorie]
 == Modèle-View-Presenter
 
-[cols=2]
+[cols=2,frame=none,grid=none]
 |===
 a|[plantuml]
 ....
@@ -107,7 +107,7 @@ Transition : Si on compare l'approche MVC et MVP dans notre archi, voici ce que 
 [.cleanarch-theorie]
 == MVP : appliqué
 
-[cols=2]
+[cols=2,frame=none,grid=none]
 |===
 a|[plantuml]
 ....
@@ -136,7 +136,7 @@ Transition : Si on reprend notre flow of control dans le cadre de la clean archi
 [.cleanarch-theorie]
 == Use case interactor : changement d'approche
 
-[cols=2]
+[cols=2,frame=none,grid=none]
 |===
 ^a|[plantuml]
 ....

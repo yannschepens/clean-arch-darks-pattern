@@ -147,7 +147,7 @@ Transition : d'ailleurs sur les choix de conception, Yann ?
 [.cleanarch-idea]
 == Se permettre d'appliquer telle ou telle règle en fonction du domaine
 
-* Une architecture par domaine !
+Une architecture par domaine !
 
 [NOTE.speaker]
 ====

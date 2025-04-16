@@ -69,6 +69,7 @@ Transition : Mais si ça s'arrêtait là...
 [.cleanarch-dogme]
 == 4. L'enfer des mappers ?
 
+[frame=none,grid=none]
 |===
 a|
 [plantuml]

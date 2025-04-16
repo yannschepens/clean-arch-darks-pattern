@@ -1,6 +1,6 @@
 = En synthèse
 
-[cols="3,3",frame=none,grid=none]
+[cols="2,3",frame=none,grid=none]
 |===
 <h| Avantages
 >h| Inconvénients
