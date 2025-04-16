@@ -37,6 +37,13 @@
     --type-background-size: 20%;
 }
 
+.reveal.slide:has(section.end-title.present) {
+
+    --decoration-background-size: 10%;
+    --part-background-size: 10%;
+    --type-background-size: 10%;
+}
+
 .end-title {
     h2 {
         font-size: 1.5em;
