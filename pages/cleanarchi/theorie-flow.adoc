@@ -16,7 +16,7 @@ Globalement :
 * Sert à décorreler complèment le businns de l'app avec l'affichage et la liaison forte controller -> usecase
 * Dans l'idée : Permet de changer le core sans changer le framework et la couche externe
 
-Transition : cette approche est très inspiré de pattern MVP. Regardons un peu ce pattern
+Transition :Commençons par le usecase input port, tout en bas à droite et lié au controller
 ====
 
 
@@ -377,7 +377,7 @@ image::clean-archi/illustrations/travolta.png[]
 
 * On l'a dit plus tôt, les patterns d'archi ne parlent pas d'organisation de code
 
-Transition : On a vu l'implem' by the book, donc sans structure, mais il y a point à faire avec la réalité : Nico ?
+Transition : On a vu l'implem' by the book, donc sans structure, mais il y a point à faire avec la réalité
 ====
 
 [.cleanarch-warn]

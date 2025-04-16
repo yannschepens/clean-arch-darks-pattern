@@ -20,7 +20,7 @@ image::clean-archi/illustrations/20years.png[]
 ====
 *[YSC]* +
 
-* Le pattern a été développé, il y a 20 ans.
+* Le pattern a été développé, il y a 13 ans.
 * On faisait encore beaucoup de monolithe
 * Maintenant, on va plus facilement vers des services plus petits, et on a donc moins de besoin de découpe intra applicatif
 * Y'a un changement de mentalité sur l'architecture solution de manière générale
@@ -53,7 +53,7 @@ Transition : En ouvrant notre champ de vision, regardons quelques élements qui 
 ====
 
 [.cleanarch-synthesis]
-== Si vous n'avez pas de framework adapter à votre contexte
+== Si vous n'avez pas de framework adapté à votre contexte
 
 image::clean-archi/illustrations/smart-guy.png[]
 
