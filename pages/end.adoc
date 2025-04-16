@@ -4,6 +4,13 @@
 Thomas Blaisot - Nicolas Giraud +
 Yann Schepens
 
+[.left]
+image:qrcode.png[] +
+Feedback
+
+[.right]
+image:qrcode-slide.png[] +
+Slides
 
 == Références
 
