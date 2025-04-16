@@ -14,7 +14,7 @@ include::../story.adoc[tag=accueil]
 [%notitle]
 == Pourquoi ?
 
-image::alveoles-coules.svg[Des alvéoles qui fondent, width=40%]
+image::coule.png[Des alvéoles qui fondent, width=40%]
 
 [NOTE.speaker]
 ====

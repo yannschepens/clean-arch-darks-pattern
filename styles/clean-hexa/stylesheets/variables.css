@@ -73,7 +73,7 @@
 
     /* éléments de fond par défaut */
     --decoration-background-images: none;
-    --event-background-images: var(--onepoint-logo-light);
+    --event-background-images: url("../images/Devoxx2025_Light.svg");
     --part-background-images: none;
     --type-background-images: url("../images/picto/abeille.svg");
 
@@ -84,7 +84,7 @@
     --type-background-size: 10%;
 
     --decoration-background-position: 2% 98%;
-    --event-background-position: 50% 100%;
+    --event-background-position: 50% 99%;
     --part-background-position: 99% 1%;
     --type-background-position: 1% 1%;
 

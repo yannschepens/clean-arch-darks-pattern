@@ -1,1 +1,2 @@
-include::conclusion.adoc[leveloffset=+1]
+//include::conclusion.adoc[leveloffset=+1]
+include::bilan.adoc[leveloffset=+1]

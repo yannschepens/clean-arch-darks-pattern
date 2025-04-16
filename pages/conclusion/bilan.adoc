@@ -1,0 +1,185 @@
+[.all]
+= En quelques mots
+
+[NOTE.speaker]
+====
+*[TBL]* +
+Une synthèse...
+====
+
+[.clean]
+== La clean architecture
+
+image::clean-archi/clean/frameworks-drivers.svg[clean, width=50%]
+
+[NOTE.speaker]
+====
+*[TBL]* +
+
+* Quatre patterns
+* Sans oublier les flow de contrôle (non représenté !)
+
+====
+
+[.haxa]
+== L'architecture hexagonale
+
+image::cleanvshexa/hexa.png[]
+
+[NOTE.speaker]
+====
+*[TBL]* +
+
+* Une facon plus simple, mais plus technique d'isoler le métier.
+* En revanche, elle ne donne pas comment organiser le métier
+* On peut reproduire des spagethis dans le cœur
+
+Transition : des idés pour choisir ?
+====
+
+
+[.all]
+== Des critères de choix ?
+
+[NOTE.speaker]
+====
+*[NGI]* +
+A défaut de schéma UML, on vous propose quelques critères pour guider vos choix :
+====
+
+[.hexa]
+== Architecture hexagonale ?
+
+[%step]
+* Une isolation technique
+* Un métier peu dense
+
+
+[NOTE.speaker]
+====
+*[NGI]* +
+Une forme de minima pour ne pas vous perdre.
+
+====
+
+[.together]
+== Le pattern défensif ?
+
+[%step]
+* Adapté à des modèles anémiques
+* Limiter les fuites techniques
+* Raccourci la boucle de rétroaction
+
+[NOTE.speaker]
+====
+*[NGI]* +
+Un vrai compromis qui peut vite se heurter aux concepts théoriques
+====
+
+[.together]
+== Des use cases ?
+
+[%step]
+* Une approche DDD au-delà du CRUD
+* Apparition de sous-domaines
+
+[NOTE.speaker]
+====
+*[NGI]* +
+Redonne de la complexité, au moins au démarrage, mais peut permettre de conserver plus longtemps la maintenabilité de votre application.
+
+====
+
+[.together]
+== Le pattern Presenter ?
+
+[%step]
+* Un besoin de représentation multiple
+* Une approche asynchrone.
+
+[NOTE.speaker]
+====
+*[NGI]* +
+Ce n'est pas notre ami, mais si votre contexte l'exige, allez-y !
+
+====
+
+[.clean]
+== Clean architecture ?
+
+[%step]
+* Des domaines et des sous domaines
+* Une forte pérennité des applicatifs
+* Besoin de tous les patterns
+
+[NOTE.speaker]
+====
+*[NGI]* +
+Une forme de Graal, mais il a un cout de départ et d maintenance que vous devez être prêt à absorber.
+
+* Application d'une DDD stratégique
+* Pérennité du besoin et des équipes pour assurer la compréhension et l'adoption
+* Qui justifie la mise en place d'un pattern presenter.
+
+Transition : D'autres messages à faire passer, Yann ?
+
+====
+
+
+[.all]
+== Les patterns sont des outils
+
+[NOTE.speaker]
+====
+*[YSC]*
+
+* En aucun cas, un pattern ne devrait être une obligation
+* C'est un outil de réalisation et de conception
+* Il y en a beaucoup
+* Certains très utiles tout le temps : SOLID, Les design pattern
+* D'autres très utiles mais moins souvent : Les pattern de gestion de la concurrence en multi région
+* D'autres clairement naze : Le singleton <=  C'est une blague
+
+Transition : Et ces outils
+====
+
+[.all]
+== Il faut connaitre ces outils
+
+[NOTE.speaker]
+====
+*[YSC]* +
+
+* Faites votre veille, soyez curieux et non obtus.
+* Restez humble
+* Mais surtout, tester les, faites de POC
+* Confrontez les à la réalité
+* Parfois sur le papier, c'est géniale, mais la confrontation au réelle, c'est indispensable
+
+Transition : tout ça pour...
+====
+
+[.all]
+== Pour pouvoir les utiliser quand c'est nécessaire
+
+[NOTE.speaker]
+====
+*[YSC]* +
+
+* Plus vous aurez d'outils dans votre malette, plus vous aurez des solutions aux problématiques auquel vous aurez à faire.
+* La connaissance théorie nous permet de ne pas réinventer la roue et d'être plus efficient.
+
+Transition : Mais surtout
+====
+
+[.all]
+== Mais seulement quand c'est nécessaire
+
+[NOTE.speaker]
+====
+*[YSC]* +
+
+
+====
+
+
