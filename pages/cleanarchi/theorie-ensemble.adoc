@@ -560,7 +560,6 @@ Par exemple :
 Transition : un petit disclaimer sur la partie framework et drivers
 ====
 
-[%notitle]
 [.cleanarch-idea-framework]
 == Framework & Drivers : interpretation
 
