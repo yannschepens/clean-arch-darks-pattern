@@ -219,7 +219,7 @@ include::{plantumldir}cleanarchi/theorie/screaming-sample.puml[tag=plantuml]
 
 [NOTE.speaker]
 ====
-*[NGI]* +
+*[TBL]* +
 
 Ici, on va essayer de donner du sens fonctionnel à nos packages. L'idée est de savoir, sans ouvrir le code de quoi traite ce qu'il y a dedans.
 

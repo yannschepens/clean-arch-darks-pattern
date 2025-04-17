@@ -81,5 +81,5 @@ image::together/illustrations/steve-carel.png[]
 
 Plutôt oui, mais à vous d'essayer et d'adapter pour trouver l'archi qui correspond à vos besoins.
 
-Transition : une vrai conclusion à tout ça ? Nico
+Transition : une vrai conclusion à tout ça ?
 ====
