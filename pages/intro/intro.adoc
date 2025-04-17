@@ -77,6 +77,12 @@ image::intro/thomas-logos.png[logos-thomas]
 ====
 *[NGI]* +
 include::../story.adoc[tag=thomas]
+
+* 12 ans chez onepoint en changeant de role et de technos au fil des projets
+* Beaucoup d'instrualisation (CI/CD)
+* Beaucoup de containers et de K8S
+* Et Plus récement du cloud GCP
+
 ====
 
 [.speakers]
