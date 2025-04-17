@@ -348,16 +348,5 @@ Transition : Bref, ça a pas mal d'avantages, et Yann a un dernier point à abor
 * Mais clairement, sur un crud pur, aucun interet de mapper des trucs
 * A la limite faites des DTOs mais vraiment si nécessaire ou pour formater en sortie.
 
-Transition : D'un point de vue code défensif, ça donne quoi Nico
-====
-
-[.together-sample]
-== Découpe modulaire => Nico avec challenge Yann
-
-[NOTE.speaker]
-====
-*[NGI]* +
-
-Transition : Bon, on pourrait débattre des heures autour de comment faire tout ça correctement, mais il est l'heure de conclure. Thomas
-
+Transition :  Bon, on pourrait débattre des heures autour de comment faire tout ça correctement, mais il est l'heure de conclure.
 ====
