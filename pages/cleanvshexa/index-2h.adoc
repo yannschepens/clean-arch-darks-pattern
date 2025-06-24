@@ -1,0 +1,3 @@
+include::intro-2h.adoc[leveloffset=+1]
+include::comparison.adoc[leveloffset=+1]
+include::defensif-2h.adoc[leveloffset=+1]

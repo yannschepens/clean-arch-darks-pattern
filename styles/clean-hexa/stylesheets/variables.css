@@ -73,7 +73,6 @@
 
     /* éléments de fond par défaut */
     --decoration-background-images: none;
-    --event-background-images: url("../images/Devoxx2025_Light.svg");
     --part-background-images: none;
     --type-background-images: url("../images/picto/abeille.svg");
 

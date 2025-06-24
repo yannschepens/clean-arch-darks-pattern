@@ -1,0 +1,34 @@
+[.main-title.background]
+= Démystifions nos clean architectures
+:source-highlighter: highlightjs
+:revealjs_theme: white
+:revealjs_progress: true
+:revealjs_history: true
+:customcss: ./styles/clean-hexa/stylesheets/style-bzh.css
+:revealjsdir: ./node_modules/reveal.js
+:revealjs_defaultTiming: 40
+:docinfo: private
+:revealjs_slideNumber: true
+:imagesdir: ./assets/default/images/
+:plantumldir: ../../assets/attachments/plantuml/
+
+Thomas Blaisot - Nicolas Giraud +
+Yann Schepens
+
+[NOTE.speaker]
+====
+*[YSC]* +
+Bonjour à tous et bienvenu dans cette session grand format autour de nos architectures et leurs effets indésirables.
+====
+
+include::pages/intro/index.adoc[]
+
+include::pages/cleanarchi/index-2h.adoc[]
+
+include::pages/cleanvshexa/index-2h.adoc[]
+
+include::pages/together/index.adoc[]
+
+include::pages/conclusion/index.adoc[]
+
+include::pages/end.adoc[leveloffset=+1]

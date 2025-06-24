@@ -1,0 +1,93 @@
+= La pérennité de nos choix ?
+
+[NOTE.speaker]
+====
+*NGI* +
+Alors oui, nous avons des propositions sans aucun doute, mais avant celà il nous reste une petite question : Comment faire que nos choix soient pérennes ?
+
+Que nous soyons en architecture hexagonale ou sur des patterns de la la clean archi (total ou partiel)  la documentation, ne suffira pas à assurer que votre architecture applicative sera conservée dans le temps.
+
+====
+
+[.hexa-warn]
+== Ne pas se protéger des débordements de couche
+
+[%step]
+* Blocage par module
+* ArchUnit
+
+[NOTE.speaker]
+====
+On vous en a parlé en Clean, mais nous avons le même problème en Hexa. +
+Et probablement les mêmes solutions...
+
+Mais pour vous donner des guides, on vous propose un nouveau petit pas de coté.
+====
+
+[.hexa]
+== Extreme programming
+
+[%step]
+image::cleanvshexa/Extreme_Programming.svg[]
+
+[NOTE.speaker]
+====
+*NGI* +
+Ce sont peut-être des outils aussi extrèmes que les clean Architectures sont propres...
+
+Cette méthode date de la fin des années 90 , soit plus de
+30 ans... Peut-être que certains de vous ici n'étaient pas né, et c'est à coup sûr le cas de vos collègues de bureaux !
+
+Qui parmi-vous connait ce schéma ?
+
+Ici, on va focus sur un des éléments porté par ce schéma : La boucle de rétroaction...
+====
+
+[.hexa]
+== Feedback loop
+
+image::cleanvshexa/Extreme_Programming-delay.svg[]
+
+[NOTE.speaker]
+====
+*NGI* +
+...Et surtout l'objectif sous-jacent de ce schéma à savoir : Réduire au maximum la boucle de rétroaction.
+
+* Réduire au maximum les temps de rétroaction pour identifier les problèmes.
+* On doit avoir le même raisonnement que ce soit sur des fonctionnalités, ou sur des patterns d'architecture.
+
+Donc si on essaie de poser des outils...
+====
+
+[.hexa]
+== Tools loop
+
+image::cleanvshexa/Extreme_Programming-tools.svg[]
+
+[NOTE.speaker]
+====
+*NGI* +
+...Et surtout l'objectif sous-jacent de ce schéma à savoir : Réduire au maximum la boucle de rétroaction.
+
+* Arch unit est donc basé sur les Tests Unitaires, la rétroaction se trouve donc autour de la miniute.
+* Sauf que je parie que vous avez tous croise des collègues qui laisse le pipeline jouer les TUs ...
+* La propositron qui va suivre consiste à s'approcher de la compilation/gestion de dépendance, ce qui va directement positionner la rétroaction au niveau de votre IDE (au pire de la compilation).
+====
+
+[.hexa-sample]
+[%notitle]
+== Utilisation des modules
+
+[plantuml, width=40%]
+....
+include::{plantumldir}styles.puml[]
+include::{plantumldir}cleanvshexa/modules.puml[tag=plantuml]
+....
+
+[NOTE.speaker]
+====
+*[NGI]*
+
+Attention, dans ce schéma on utilise les packages pour indiquer les modules au sens "maven/gradle"
+
+====

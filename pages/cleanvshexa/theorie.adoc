@@ -3,6 +3,7 @@
 = La théorie
 :toc:
 
+//tag::2h[]
 image:cleanvshexa/hexa.png[]
 
 [NOTE.speaker]
@@ -354,6 +355,8 @@ Globalement, la logique est là, et l'exemple représente une bonne partie de ce
 
 Transition : voyons un peu comment faire pour implémenter ça avec springboot. Et pour le coup, je ne fais pas de Java, donc je vous laisse avec un spécialiste
 ====
+
+//end::2h[]
 
 [.hexa-demo]
 [%notitle]

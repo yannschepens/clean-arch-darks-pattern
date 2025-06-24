@@ -17,6 +17,7 @@ const options = {safe: 'safe', backend: 'revealjs', to_dir: distDirPath, mkdirs:
     }
 };
 asciidoctor.convertFile('index.adoc', options);
+asciidoctor.convertFile('index-2h.adoc', options);
 
 fs.cp('./styles', distDirPath + '/styles', {recursive: true}, (err) => console.error);
 fs.cp('./assets', distDirPath + '/assets', {recursive: true}, (err) => console.error);

@@ -1,0 +1,73 @@
+[.hexa]
+= Clean archi VS Hexa
+
+[NOTE.speaker]
+====
+*[YSC]* +
+
+
+Transition : Revenons sur l'architecture hexagonale, que nous avons déjà évoquée dans la partie précédente, et comparons.
+
+====
+
+[.hexa]
+== En opposition à la Clean Architecture ?
+
+[%step]
+* C'est faux
+* Pas incompatible
+* Bien au contraire
+
+[NOTE.speaker]
+====
+*[YSC]* - Déroule les steps
+
+Transition : Par contre, dans le fait de choisir entre l'une ou l'autre des architecture, oui, il y a une différence
+
+====
+
+[.hexa]
+== Deux choix pourtant différents
+
+
+[cols="4,1,4",frame=none,grid=none]
+|===
+<h| Clean
+^h| VS
+>h| Hexagonale
+|===
+
+[%step]
+[cols="4,4",frame=none,grid=none]
+|===
+<a| Approche fonctionnelle
+>a| Approche technique
+|===
+
+[%step]
+[cols="4,4",frame=none,grid=none]
+|===
+<a| Très complexe
+>a| Complexe
+|===
+
+[%step]
+[cols="4,4",frame=none,grid=none]
+|===
+<a| Multi-contexte
+>a| Mono-contexte
+|===
+
+[NOTE.speaker]
+====
+*[YSC]* +
+
+* L'approche principale est différente, Clean archi => approche fonctionnelle (via les use case)
+* L'architecture hexagonale est surtout là pour simplifier l'évolutivité, donc plutôt orienté technique
+
+* Elle est moins complexe et surtout adapté adapté à du mono contexte au sens DDD.
+
+
+Transition : Jetons un coup d'oeil aux principes de base, promis ce sera moins hard core que la clean arch.
+
+====

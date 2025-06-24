@@ -5,7 +5,7 @@ Thomas Blaisot - Nicolas Giraud +
 Yann Schepens
 
 [.left]
-image:qrcode.png[] +
+image:qrcode-breizhcamp.svg[] +
 Feedback
 
 [.right]
